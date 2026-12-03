@@ -13345,9 +13345,9 @@ local interface ORBInitializer {
 
 ## Overview
 
-This clause covers three general topics: Quality of Service, Asynchronous Method Invocations (including Time-
+This clause covers three general topics: Quality of Service, Asynchronous Method Invocations (including Time-Independent or “Persistent” Requests), and the specification of interoperable Routing interfaces to support the transport of requests asynchronously from the handling of their replies.
 
-Independent or “Persistent” Requests), and the specification of interoperable Routing interfaces to support the transport of requests asynchronously from the handling of their replies.
+_Sub clause I - Quality of Service_
 
 Messaging requires clients and servers to have the ability to set the required and supported qualities of service with respect to requests. This specification provides generalized APIs through which such qualities are set in clients and servers. In addition, the set of Messaging-related qualities and the rules for reconciling and using these qualities are defined. Finally, the Messaging-specific IOR Profile Component and Service Context are defined for propagation of QoS information.
 
@@ -13655,6 +13655,8 @@ These policies are reconciled with the effective client-side override when clien
 ### Messaging QoS Service Context
 
 A new **IOP::ServiceContext** is defined for transmission of QoS policies within GIOP requests and replies. The body of this Context is a CDR encapsulation containing a **Messaging::PolicyValueSeq**.
+
+_Sub clause II - Messaging Programming Model_
 
 ## Introduction to the Messaging Programming Model
 
@@ -14853,6 +14855,8 @@ orb->run();
 return 0;
 }
 ```
+
+_Sub clause III - Message Routing Interoperability_
 
 ## Introduction to Message Routing Interoperability
 
