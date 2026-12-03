@@ -64,7 +64,7 @@ For descriptions of the values and exceptions that are permitted, see [Types](#t
 
 ### Object Creation and Destruction
 
-Objects can be created and destroyed. From a client’s point of view, there is no special mechanism for creating or destroying an object. Objects are created and destroyed as an outcome of issuing requests. The outcome of object creation is revealed to the client in the form of an object reference that denotes the new object.
+Objects can be created and destroyed. From a client's point of view, there is no special mechanism for creating or destroying an object. Objects are created and destroyed as an outcome of issuing requests. The outcome of object creation is revealed to the client in the form of an object reference that denotes the new object.
 
 ### Types
 
@@ -80,7 +80,7 @@ Constraints on the data types in this model are shown in this sub clause.
 
 #### Basic types
 
-- 16-bit, 32-bit, and 64-bit signed and unsigned 2’s complement integers.
+- 16-bit, 32-bit, and 64-bit signed and unsigned 2's complement integers.
 - Single-precision (32-bit), double-precision (64-bit), and double-extended (a mantissa of at least 64 bits, a sign bit and an exponent of at least 15 bits) IEEE floating point numbers.
 - Fixed-point decimal numbers of up to 31 significant digits.
 - Characters, as defined in ISO Latin-1 (8859.1) and other single- or multi-byte character sets.
@@ -89,7 +89,7 @@ Constraints on the data types in this model are shown in this sub clause.
 - Enumerated types consisting of ordered sequences of identifiers.
 - A string type, which consists of a variable-length array of characters; the length of the string is a non-negative integer, and is available at run-time. The length may have a maximum bound defined.
 - A wide character string type, which consists of a variable-length array of (fixed width) wide characters; the length of the wide string is a non-negative integer, and is available at run-time. The length may have a maximum bound defined.
-- A container type “any,” which can represent any possible basic or constructed type.
+- A container type "any," which can represent any possible basic or constructed type.
 - Wide characters that may represent characters from any wide character set.
 - Wide character strings, which consist of a length, available at runtime, and a variable-length array of (fixed width) wide characters.
 
@@ -124,11 +124,11 @@ A value type, in addition to the operations and state defined for itself, may al
 
 Value types are specified in IDL.
 
-An *abstract value type* describes a value type that is a “pure” bundle of operations with no state.
+An *abstract value type* describes a value type that is a "pure" bundle of operations with no state.
 
 ### Abstract Interfaces
 
-An *abstract interface* is an entity, which may at runtime represent either a regular interface (see [Interfaces](#interfaces)) or a value type (see [Value Types](#value-types)). Like an abstract value type, it is a pure bundle of operations with no state. Unlike an abstract value type, it does not imply pass-by-value semantics, and unlike a regular interface type, it does not imply pass-by-reference semantics. Instead, the entity’s runtime type determines which of these semantics are used.
+An *abstract interface* is an entity, which may at runtime represent either a regular interface (see [Interfaces](#interfaces)) or a value type (see [Value Types](#value-types)). Like an abstract value type, it is a pure bundle of operations with no state. Unlike an abstract value type, it does not imply pass-by-value semantics, and unlike a regular interface type, it does not imply pass-by-reference semantics. Instead, the entity's runtime type determines which of these semantics are used.
 
 ### Operations
 
@@ -162,7 +162,7 @@ where:
 
 *Parameters*
 
-A parameter is characterized by its mode and its type. The *mode* indicates whether the value should be passed from client to server (**in**), from server to client (**out**), or both (**inout**). The parameter’s type constrains the possible value, which may be passed in the directions dictated by the mode.
+A parameter is characterized by its mode and its type. The *mode* indicates whether the value should be passed from client to server (**in**), from server to client (**out**), or both (**inout**). The parameter's type constrains the possible value, which may be passed in the directions dictated by the mode.
 
 *Return Result*
 
@@ -213,7 +213,7 @@ Code that is executed to perform a service is called a *method*. A method is an 
 
 When a client issues a request, a method of the target object is called. The input parameters passed by the requestor are passed to the method and the output and input-output parameters and return result value (or exception and its parameters) are passed back to the requestor.
 
-Performing a requested service causes a method to execute that may operate upon an object’s persistent state. If the persistent form of the method or state is not accessible to the execution engine, it may be necessary to first copy the method or state into an execution context. This process is called *activation*; the reverse process is called *deactivation*.
+Performing a requested service causes a method to execute that may operate upon an object's persistent state. If the persistent form of the method or state is not accessible to the execution engine, it may be necessary to first copy the method or state into an execution context. This process is called *activation*; the reverse process is called *deactivation*.
 
 ### The Construction Model
 
@@ -233,13 +233,13 @@ The Common Object Request Broker Architecture (CORBA) is structured to allow int
 
 ![A Request Being Sent Through the Object Request Broker](Images/figure6-1.svg)
 
-The ORB is responsible for all of the mechanisms required to find the object implementation for the request, to prepare the object implementation to receive the request, and to communicate the data making up the request. The interface the client sees is completely independent of where the object is located, what programming language it is implemented in, or any other aspect that is not reflected in the object’s interface.
+The ORB is responsible for all of the mechanisms required to find the object implementation for the request, to prepare the object implementation to receive the request, and to communicate the data making up the request. The interface the client sees is completely independent of where the object is located, what programming language it is implemented in, or any other aspect that is not reflected in the object's interface.
 
 [The Structure of Object Request Interfaces](Images/figure6-2.svg) shows the structure of an individual Object Request Broker (ORB). The interfaces to the ORB are shown by striped boxes, and the arrows indicate whether the ORB is called or performs an up-call across the interface.
 
 ![The Structure of Object Request Interfaces](Images/figure6-2.svg)
 
-To make a request, the Client can use the Dynamic Invocation interface (the same interface independent of the target object’s interface) or an IDL stub (the specific stub depending on the interface of the target object). The Client can also directly interact with the ORB for some functions.
+To make a request, the Client can use the Dynamic Invocation interface (the same interface independent of the target object's interface) or an IDL stub (the specific stub depending on the interface of the target object). The Client can also directly interact with the ORB for some functions.
 
 The Object Implementation receives a request as an up-call either through the IDL generated skeleton or through a dynamic skeleton. The Object Implementation may call the Object Adapter and the ORB while processing a request or at other times.
 
@@ -281,11 +281,11 @@ The ORB Core is that part of the ORB that provides the basic representation of o
 
 A client of an object has access to an object reference for the object, and invokes operations on the object. A client knows only the logical structure of the object according to its interface and experiences the behavior of the object through invocations. Although we will generally consider a client to be a program or process initiating requests on an object, it is important to recognize that something is a client relative to a particular object. For example, the implementation of one object may be a client of other objects.
 
-Clients generally see objects and ORB interfaces through the perspective of a language mapping, bringing the ORB right up to the programmer’s level. Clients are maximally portable and should be able to work without source changes on any ORB that supports the desired language mapping with any object instance that implements the desired interface. Clients have no knowledge of the implementation of the object, which object adapter is used by the implementation, or which ORB is used to access it.
+Clients generally see objects and ORB interfaces through the perspective of a language mapping, bringing the ORB right up to the programmer's level. Clients are maximally portable and should be able to work without source changes on any ORB that supports the desired language mapping with any object instance that implements the desired interface. Clients have no knowledge of the implementation of the object, which object adapter is used by the implementation, or which ORB is used to access it.
 
 ### Object Implementations
 
-An object implementation provides the semantics of the object, usually by defining data for the object instance and code for the object’s methods. Often the implementation will use other objects or additional software to implement the behavior of the object. In some cases, the primary function of the object is to have side-effects on other things that are not objects.
+An object implementation provides the semantics of the object, usually by defining data for the object instance and code for the object's methods. Often the implementation will use other objects or additional software to implement the behavior of the object. In some cases, the primary function of the object is to have side-effects on other things that are not objects.
 
 A variety of object implementations can be supported, including separate servers, libraries, a program per method, an encapsulated application, an object-oriented database, etc. Through the use of additional object adapters, it is possible to support virtually any style of object implementation.
 
@@ -311,7 +311,7 @@ IDL is the means by which a particular object implementation tells its potential
 
 Different object-oriented or non-object-oriented programming languages may prefer to access CORBA objects in different ways. For object-oriented languages, it may be desirable to see CORBA objects as programming language objects. Even for non-object-oriented languages, it is a good idea to hide the exact ORB representation of the object reference, method names, etc. A particular mapping of IDL to a programming language should be the same for all ORB implementations. Language mapping includes definition of the language-specific data types and procedure interfaces to access objects through the ORB. It includes the structure of the client stub interface (not required for object-oriented languages), the dynamic invocation interface, the implementation skeleton, the object adapters, and the direct ORB interface.
 
-A language mapping also defines the interaction between object invocations and the threads of control in the client or implementation. The most common mappings provide synchronous calls, in that the routine returns when the object operation completes. Additional mappings may be provided to allow a call to be initiated and control returned to the program. In such cases, additional language-specific routines must be provided to synchronize the program’s threads of control with the object invocation.
+A language mapping also defines the interaction between object invocations and the threads of control in the client or implementation. The most common mappings provide synchronous calls, in that the routine returns when the object operation completes. Additional mappings may be provided to allow a call to be initiated and control returned to the program. In such cases, additional language-specific routines must be provided to synchronize the program's threads of control with the object invocation.
 
 ### Client Stubs
 
@@ -331,7 +331,7 @@ It is possible to write an object adapter that does not use skeletons to invoke 
 
 ### Dynamic Skeleton Interface
 
-An interface is available, which allows dynamic handling of object invocations. That is, rather than being accessed through a skeleton that is specific to a particular operation, an object’s implementation is reached through an interface that provides access to the operation name and parameters in a manner analogous to the client side’s Dynamic Invocation Interface. Purely static knowledge of those parameters may be used, or dynamic knowledge (perhaps determined through an Interface Repository) may also be used, to determine the parameters.
+An interface is available, which allows dynamic handling of object invocations. That is, rather than being accessed through a skeleton that is specific to a particular operation, an object's implementation is reached through an interface that provides access to the operation name and parameters in a manner analogous to the client side's Dynamic Invocation Interface. Purely static knowledge of those parameters may be used, or dynamic knowledge (perhaps determined through an Interface Repository) may also be used, to determine the parameters.
 
 The implementation code must provide descriptions of all the operation parameters to the ORB, and the ORB provides the values of any input parameters for use in performing the operation. The implementation code provides the values of any output parameters, or an exception, to the ORB after performing the operation. The nature of the dynamic skeleton interface may vary substantially from one programming language mapping or object adapter to another, but will typically be an up-call interface.
 
@@ -345,7 +345,7 @@ The wide range of object granularities, lifetimes, policies, implementation styl
 
 ### ORB Interface
 
-The ORB Interface is the interface that goes directly to the ORB, which is the same for all ORBs and does not depend on the object’s interface or object adapter. Because most of the functionality of the ORB is provided through the object adapter, stubs, skeleton, or dynamic invocation, there are only a few operations that are common across all objects. These operations are useful to both clients and implementations of objects.
+The ORB Interface is the interface that goes directly to the ORB, which is the same for all ORBs and does not depend on the object's interface or object adapter. Because most of the functionality of the ORB is provided through the object adapter, stubs, skeleton, or dynamic invocation, there are only a few operations that are common across all objects. These operations are useful to both clients and implementations of objects.
 
 ### Interface Repository
 
@@ -409,7 +409,7 @@ When an invocation occurs, the ORB Core, object adapter, and skeleton arrange th
 
 When a new object is created, the ORB may be notified so that it knows where to find the implementation for that object. Usually, the implementation also registers itself as implementing objects of a particular interface, and specifies how to start up the implementation if it is not already running.
 
-Most object implementations provide their behavior using facilities in addition to the ORB and object adapter. For example, although the Portable Object Adapter provides some persistent data associated with an object (its OID or Object ID), that relatively small amount of data is typically used as an identifier for the actual object data stored in a storage service of the object implementation’s choosing. With this structure, it is not only possible for different object implementations to use the same storage service, it is also possible for objects to choose the service that is most appropriate for them.
+Most object implementations provide their behavior using facilities in addition to the ORB and object adapter. For example, although the Portable Object Adapter provides some persistent data associated with an object (its OID or Object ID), that relatively small amount of data is typically used as an identifier for the actual object data stored in a storage service of the object implementation's choosing. With this structure, it is not only possible for different object implementations to use the same storage service, it is also possible for objects to choose the service that is most appropriate for them.
 
 ## Structure of an Object Adapter
 
@@ -442,7 +442,7 @@ There are a variety of possible object adapters; however, since the object adapt
 
 ### Portable Object Adapter
 
-This specification defines a Portable Object Adapter that can be used for most ORB objects with conventional implementations. (See the [*Portable Object Adapter*](#portable-object-adapter) clause for more information.) The intent of the POA, as its name suggests, is to provide an Object Adapter that can be used with multiple ORBs with a minimum of rewriting needed to deal with different vendors’ implementations.
+This specification defines a Portable Object Adapter that can be used for most ORB objects with conventional implementations. (See the [*Portable Object Adapter*](#portable-object-adapter) clause for more information.) The intent of the POA, as its name suggests, is to provide an Object Adapter that can be used with multiple ORBs with a minimum of rewriting needed to deal with different vendors' implementations.
 
 This specification allows several ways of using servers but it does not deal with the administrative issues of starting server programs. Once started, however, there can be a servant started and ended for a single method call, a separate servant for each object, or a shared servant for all instances of the object type. It allows for groups of objects to be associated by means of being registered with different instances of the POA object and allows implementations to specify their own activation techniques. If the implementation is not active when an invocation is performed, the POA will start one. The POA is specified in IDL, so its mapping to languages is largely automatic, following the language mapping rules. (The primary task left for a language mapping is the definition of the Servant type.)
 
@@ -822,7 +822,7 @@ module CORBA {
 };
 ```
 
-All types defined in this clause are part of the CORBA module. When referenced in IDL, the type names must be prefixed by “**CORBA::**”.
+All types defined in this clause are part of the CORBA module. When referenced in IDL, the type names must be prefixed by "**CORBA::**".
 
 The operations **object_to_string** and **string_to_object** are described in [Converting Object References to Strings](#converting-object-references-to-strings).
 
@@ -872,7 +872,7 @@ Because an object reference is opaque and may differ from ORB to ORB, the object
 
 An object reference may be translated into a string by the operation **object_to_string**. The value may be stored or communicated in whatever ways strings may be manipulated. Subsequently, the **string_to_object** operation will accept a string produced by **object_to_string** and return the corresponding object reference.
 
-To guarantee that an ORB will understand the string form of an object reference, that ORB’s **object_to_string** operation must be used to produce the string. For all conforming ORBs, if **obj** is a valid reference to an object, then **string_to_object(object_to_string(obj))** will return a valid reference to the same object, if the two operations are performed on the same ORB. For all conforming ORB’s supporting IOP, this remains true even if the two operations are performed on different ORBs.
+To guarantee that an ORB will understand the string form of an object reference, that ORB's **object_to_string** operation must be used to produce the string. For all conforming ORBs, if **obj** is a valid reference to an object, then **string_to_object(object_to_string(obj))** will return a valid reference to the same object, if the two operations are performed on the same ORB. For all conforming ORB's supporting IOP, this remains true even if the two operations are performed on different ORBs.
 
 ### Getting Service Information
 
@@ -1136,11 +1136,11 @@ boolean is_a(
 
 An operation is defined to facilitate maintaining type-safety for object references over the scope of an ORB.
 
-The **logical_type_id** is a string denoting a shared type identifier (**RepositoryId**). The operation returns true if the object is really an instance of that type, including if that type is an ancestor of the “most derived” type of that object.
+The **logical_type_id** is a string denoting a shared type identifier (**RepositoryId**). The operation returns true if the object is really an instance of that type, including if that type is an ancestor of the "most derived" type of that object.
 
-Determining whether an object’s type is compatible with the **logical_type_id** may require contacting a remote ORB or interface repository. Such an attempt may fail at either the local or the remote end. If **is_a** cannot make a reliable determination of type compatibility due to failure, it raises an exception in the calling application code. This enables the application to distinguish among the **TRUE**, **FALSE**, and indeterminate cases.
+Determining whether an object's type is compatible with the **logical_type_id** may require contacting a remote ORB or interface repository. Such an attempt may fail at either the local or the remote end. If **is_a** cannot make a reliable determination of type compatibility due to failure, it raises an exception in the calling application code. This enables the application to distinguish among the **TRUE**, **FALSE**, and indeterminate cases.
 
-This operation exposes to application programmers functionality that must already exist in ORBs that support “type safe narrow” and allows programmers working in environments that do not have compile time type checking to explicitly maintain type safety.
+This operation exposes to application programmers functionality that must already exist in ORBs that support "type safe narrow" and allows programmers working in environments that do not have compile time type checking to explicitly maintain type safety.
 
 This operation always returns **TRUE** for the **logical_type_id** **IDL:omg.org/CORBA/Object:1.0**
 
@@ -1152,7 +1152,7 @@ This operation always returns **TRUE** for the **logical_type_id** **IDL:omg.org
 
 The **non_existent** operation may be used to test whether an object (e.g., a proxy object) has been destroyed. It does this without invoking any application level operation on the object, and so will never affect the object itself. It returns true (rather than raising **CORBA::OBJECT_NOT_EXIST**) if the ORB knows authoritatively that the object does not exist; otherwise, it returns false.
 
-Services that maintain state that includes object references, such as bridges, event channels, and base relationship services, might use this operation in their “idle time” to sift through object tables for objects that no longer exist, deleting them as they go, as a form of garbage collection. In the case of proxies, this kind of activity can cascade, such that cleaning up one table allows others then to be cleaned up.
+Services that maintain state that includes object references, such as bridges, event channels, and base relationship services, might use this operation in their "idle time" to sift through object tables for objects that no longer exist, deleting them as they go, as a form of garbage collection. In the case of proxies, this kind of activity can cascade, such that cleaning up one table allows others then to be cleaned up.
 
 Probing for object non-existence may require contacting the ORB that implements the target object. Such an attempt may fail at either the local or the remote end. If non-existent cannot make a reliable determination of object existence due to failure, it raises an exception in the calling application code. This enables the application to distinguish among the true, false, and indeterminate cases.
 
@@ -1178,7 +1178,7 @@ The value of this operation is not guaranteed to be unique; that is, another obj
 
 The **maximum** parameter to the **hash** operation specifies an upper bound on the hash value returned by the ORB. The lower bound of that value is zero. Since a typical use of this feature is to construct and access a collision chained hash table of object references, the more randomly distributed the values are within that range, and the cheaper those values are to compute, the better.
 
-For bridge construction, note that proxy objects are themselves objects, so there could be many proxy objects representing a given “real” object. Those proxies would not necessarily hash to the same value.
+For bridge construction, note that proxy objects are themselves objects, so there could be many proxy objects representing a given "real" object. Those proxies would not necessarily hash to the same value.
 
 #### Equivalence Testing
 
@@ -1196,11 +1196,11 @@ If two object references are identical, they are equivalent. Two different objec
 
 ORBs are allowed, but not required, to attempt determination of whether two distinct object references refer to the same object. In general, the existence of reference translation and encapsulation, in the absence of an omniscient topology service, can make such determination impractically expensive. This means that a **FALSE** return from **is_equivalent** should be viewed as only indicating that the object references are distinct, and not necessarily an indication that the references indicate distinct objects. Setting of local policies on the object reference is not taken into consideration for the purposes of determining object reference equivalence.
 
-A typical application use of this operation is to match object references in a hash table. Bridges could use it to shorten the lengths of chains of proxy object references. Externalization services could use it to “flatten” graphs that represent cyclical relationships between objects. Some might do this as they construct the table, others during idle time.
+A typical application use of this operation is to match object references in a hash table. Bridges could use it to shorten the lengths of chains of proxy object references. Externalization services could use it to "flatten" graphs that represent cyclical relationships between objects. Some might do this as they construct the table, others during idle time.
 
 ### Type Coercion Considerations
 
-Many programming languages map **Object** to programming constructs that support inheritance. Mappings to languages (such as C++ and Java) typically provide a mechanism for narrowing (down-casting) an object reference from a base interface to a more derived interface. To do such down-casting in a type safe way, knowledge of the full inheritance hierarchy of the target interface may be required. The implementation of down-cast must either contact an interface repository or the target itself, to determine whether or not it is safe to down-cast the client’s object reference. This requirement is not acceptable when a client is expecting only asynchronous communication with the target. Therefore, for the appropriate languages an unchecked down-cast operation (also referred to as unchecked narrow operation) shall be provided in the mapping of Object. This unchecked narrow always returns a stub of the requested type without checking that the target really implements that interface.
+Many programming languages map **Object** to programming constructs that support inheritance. Mappings to languages (such as C++ and Java) typically provide a mechanism for narrowing (down-casting) an object reference from a base interface to a more derived interface. To do such down-casting in a type safe way, knowledge of the full inheritance hierarchy of the target interface may be required. The implementation of down-cast must either contact an interface repository or the target itself, to determine whether or not it is safe to down-cast the client's object reference. This requirement is not acceptable when a client is expecting only asynchronous communication with the target. Therefore, for the appropriate languages an unchecked down-cast operation (also referred to as unchecked narrow operation) shall be provided in the mapping of Object. This unchecked narrow always returns a stub of the requested type without checking that the target really implements that interface.
 
 ### Getting Policy Associated with the Object
 
@@ -1244,7 +1244,7 @@ Policy get_client_policy(
 );
 ```
 
-Returns the ***effective overriding*** Policy for the object reference. The effective override is obtained by first checking for an override of the given PolicyType at the Object scope, then at the Current scope, and finally at the ORB scope. If no override is present for the requested PolicyType, a system-dependent default value for that Policy Type may be returned. A nil Policy reference may also be returned to indicate that there is no default for the policy. Portable applications are expected to set the desired “defaults” at the ORB scope since default Policy values are not specified.
+Returns the ***effective overriding*** Policy for the object reference. The effective override is obtained by first checking for an override of the given PolicyType at the Object scope, then at the Current scope, and finally at the ORB scope. If no override is present for the requested PolicyType, a system-dependent default value for that Policy Type may be returned. A nil Policy reference may also be returned to indicate that there is no default for the policy. Portable applications are expected to set the desired "defaults" at the ORB scope since default Policy values are not specified.
 
 #### get_policy_overrides
 
@@ -1368,7 +1368,7 @@ Local interfaces are implemented by using **CORBA::LocalObject**, which derives 
 - Language mappings shall specify server side mechanisms, including base classes and/or skeletons if necessary, for implementing local objects, so that invocation overhead is minimized.
 - The usage of client side language mappings for local types shall be identical to those of equivalent unconstrained types.
 - Invocations on local objects are not ORB mediated. Specifically, parameter copy semantics are not honored, interceptors are not invoked, and the execution context of a local object does not have ORB service **Current** object contexts that are distinct from those of the caller. Implementations of local interfaces are responsible for providing the parameter copy semantics expected by clients.
-- Local objects have no inherent identities beyond their implementations’ identities as programming objects. The lifecycle of the implementation is the same as the lifecycle of the reference.
+- Local objects have no inherent identities beyond their implementations' identities as programming objects. The lifecycle of the implementation is the same as the lifecycle of the reference.
 - Instances of local objects defined as part of OMG specifications to be supplied by ORB products or object service products shall be exposed through the **ORB::resolve_initial_references** operation or through some other local object obtained from **resolve_initial_references**.
 
 ## ValueBase Operations
@@ -1387,7 +1387,7 @@ module CORBA {
 };
 ```
 
-The **get_value_def()** operation returns a description of the value’s definition as described in the interface repository (see [ValueDef](#valuedef)).
+The **get_value_def()** operation returns a description of the value's definition as described in the interface repository (see [ValueDef](#valuedef)).
 
 ## ORB and OA Initialization and Initial References
 
@@ -1406,7 +1406,7 @@ Before an application can enter the CORBA environment, it must first:
 
 When an application requires a CORBA environment it needs a mechanism to get the ORB pseudo-object reference and possibly an OA object reference (such as the root POA). This serves two purposes. First, it initializes an application into the ORB and OA environments. Second, it returns the ORB pseudo-object reference and the OA object reference to the application for use in future ORB and OA operations.
 
-The ORB and OA initialization operations must be ordered with ORB occurring before OA: an application cannot call OA initialization routines until ORB initialization routines have been called for the given ORB. The operation to initialize an application in the ORB and get its pseudo-object reference is not performed on an object. This is because applications do not initially have an object on which to invoke operations. The ORB initialization operation is an application’s bootstrap call into the CORBA world. The **ORB_init** call is part of the CORBA module but not part of the ORB interface.
+The ORB and OA initialization operations must be ordered with ORB occurring before OA: an application cannot call OA initialization routines until ORB initialization routines have been called for the given ORB. The operation to initialize an application in the ORB and get its pseudo-object reference is not performed on an object. This is because applications do not initially have an object on which to invoke operations. The ORB initialization operation is an application's bootstrap call into the CORBA world. The **ORB_init** call is part of the CORBA module but not part of the ORB interface.
 
 Applications can be initialized in one or more ORBs. When an ORB initialization is complete, its pseudo reference is returned and can be used to obtain other references for that ORB.
 
@@ -1422,9 +1422,9 @@ module CORBA {
 
 The identifier for the ORB will be a name of type **CORBA::ORBid**. All **ORBid** strings other than the empty string are allocated by ORB administrators and are not managed by the OMG. ORB administration is the responsibility of each ORB supplier. ORB suppliers may optionally delegate this responsibility. **ORBid** strings other than the empty string are intended to be used to uniquely identify each ORB used within the same address space in a multi-ORB application. These special **ORBid** strings are specific to each ORB implementation and the ORB administrator is responsible for ensuring that the names are unambiguous.
 
-If an empty **ORBid** string is passed to **ORB_init**, then the **arg_list** arguments shall be examined to determine if they indicate an ORB reference that should be returned. This is achieved by searching the **arg_list** parameters for one preceded by “**-ORBid**” for example, “**-ORBid example_orb**” (the white space after the “**-ORBid**” tag is ignored) or “**ORBidMyFavoriteORB**” (with no white space following the “**-ORBid**” tag). Alternatively, two sequential parameters with the first being the string “**-ORBid**” indicates that the second is to be treated as an **ORBid** parameter. If an empty string is passed and no **arg_list** parameters indicate the ORB reference to be returned, the default ORB for the environment will be returned.
+If an empty **ORBid** string is passed to **ORB_init**, then the **arg_list** arguments shall be examined to determine if they indicate an ORB reference that should be returned. This is achieved by searching the **arg_list** parameters for one preceded by "**-ORBid**" for example, "**-ORBid example_orb**" (the white space after the "**-ORBid**" tag is ignored) or "**ORBidMyFavoriteORB**" (with no white space following the "**-ORBid**" tag). Alternatively, two sequential parameters with the first being the string "**-ORBid**" indicates that the second is to be treated as an **ORBid** parameter. If an empty string is passed and no **arg_list** parameters indicate the ORB reference to be returned, the default ORB for the environment will be returned.
 
-Other parameters of significance to the ORB can also be identified in **arg_list**, for example, “**Hostname**,” “**SpawnedServer**,” and so forth. To allow for other parameters to be specified without causing applications to be rewritten, it is necessary to specify the parameter format that ORB parameters may take. In general, parameters shall be formatted as either one single **arg_list** parameter:
+Other parameters of significance to the ORB can also be identified in **arg_list**, for example, "**Hostname**," "**SpawnedServer**," and so forth. To allow for other parameters to be specified without causing applications to be rewritten, it is necessary to specify the parameter format that ORB parameters may take. In general, parameters shall be formatted as either one single **arg_list** parameter:
 
 ```
 -ORB<suffix><optional white space> <value>
@@ -1499,9 +1499,9 @@ Object resolve_initial_references (
 ) raises (InvalidName);
 ```
 
-The **resolve_initial_references** operation is an operation on the ORB rather than the Naming Service’s
+The **resolve_initial_references** operation is an operation on the ORB rather than the Naming Service's
 
-**NamingContext**. The interface differs from the Naming Service’s resolve in that **ObjectId** (a string) replaces the more complex Naming Service construct (a sequence of structures containing string pairs for the components of the name). This simplification reduces the name space to one context.
+**NamingContext**. The interface differs from the Naming Service's resolve in that **ObjectId** (a string) replaces the more complex Naming Service construct (a sequence of structures containing string pairs for the components of the name). This simplification reduces the name space to one context.
 
 **ObjectIds** are strings that identify the object whose reference is required. To maintain the simplicity of the interface for obtaining initial references, only a limited set of objects are expected to have their references found via this route. Unlike the ORB identifiers, the **ObjectId** name space requires careful management. To achieve this, the OMG may, in the future, define which services are required by applications through this interface and specify names for those services.
 
@@ -1533,11 +1533,11 @@ Currently, reserved **ObjectIds** are **RootPOA**, **POACurrent**, **InterfaceRe
 
 To allow an application to determine which objects have references available via the initial references mechanism, the **list_initial_services** operation (also a call on the ORB) is provided. It returns an **ObjectIdList,** which is a sequence of **ObjectIds**. **ObjectIds** are typed as strings. Each object, which may need to be made available at initialization time, is allocated a string value to represent it.
 
-In addition to defining the id, the type of object being returned must be defined; that is, “**InterfaceRepository**” returns an object of type **Repository**, or **ComponentIR::Repository**, which is derived from **Repository**, depending on whether the ORB supports components or not, and “**NameService**” returns a **CosNaming::NamingContext** object.
+In addition to defining the id, the type of object being returned must be defined; that is, "**InterfaceRepository**" returns an object of type **Repository**, or **ComponentIR::Repository**, which is derived from **Repository**, depending on whether the ORB supports components or not, and "**NameService**" returns a **CosNaming::NamingContext** object.
 
 The application is responsible for narrowing the object reference returned from **resolve_initial_references** to the type that was requested in the ObjectId. For example, for **InterfaceRepository** the object returned would be narrowed to **Repository** type or **ComponentIR::Repository** type, depending on whether the ORB supports components.
 
-Specifications for Object Services (see individual service specifications) state whether it is expected that a service’s initial reference be made available via the **resolve_initial_references** operation or not; that is, whether the service is necessary or desirable for bootstrap purposes.
+Specifications for Object Services (see individual service specifications) state whether it is expected that a service's initial reference be made available via the **resolve_initial_references** operation or not; that is, whether the service is necessary or desirable for bootstrap purposes.
 
 ### Configuring Initial Service References
 
@@ -1571,11 +1571,11 @@ Examples of use are:
 
 #### ORBDefaultInitRef
 
-The ORB default initial reference argument, **-ORBDefaultInitRef**, assists in resolution of initial references not explicitly specified with **-ORBInitRef**. **-ORBDefaultInitRef** requires a URL that, after appending a slash ‘/’ character and a stringified object key, forms a new URL to identify an initial object reference. For example:
+The ORB default initial reference argument, **-ORBDefaultInitRef**, assists in resolution of initial references not explicitly specified with **-ORBInitRef**. **-ORBDefaultInitRef** requires a URL that, after appending a slash ‘/' character and a stringified object key, forms a new URL to identify an initial object reference. For example:
 
 ```-ORBDefaultInitRef corbaloc::555objs.com```
 
-A call to **resolve_initial_references (see the “NotificationService”**) with this argument results in a new URL:
+A call to **resolve_initial_references (see the "NotificationService"**) with this argument results in a new URL:
 
 ```corbaloc::555objs.com/NotificationService```
 
@@ -1588,7 +1588,7 @@ Another example is:
 corbaname::555ResolveRefs.com,:555Backup.com#Prod/Local
 ```
 
-After calling **resolve_initial_references(“NameService”)**, one of the **corbaname** URLs
+After calling **resolve_initial_references("NameService")**, one of the **corbaname** URLs
 
 ```corbaname::555ResolveRefs.com#Prod/Local/NameService```
 
@@ -1615,7 +1615,7 @@ The default order for processing a call to **CORBA::ORB::resolve_initial_referen
 
 There are cases where the default resolution order may not be appropriate for all services and use of
 
-**-ORBDefaultInitRef** may have unintended resolution side effects. For example, an ORB may use a proprietary service, such as **ImplementationRepository**, for internal purposes and may want to prevent a client from unknowingly diverting the ORB’s reference to an implementation repository from another vendor. To prevent this, an ORB is allowed to ignore the **-ORBDefaultInitRef** argument for any or all ```<ObjectID>```s for those services that are not OMG-specified services with a well-known service name as accepted by **resolve_initial_references**. An ORB can only ignore the **-ORBDefaultInitRef** argument but must always honor the **-ORBInitRef** argument.
+**-ORBDefaultInitRef** may have unintended resolution side effects. For example, an ORB may use a proprietary service, such as **ImplementationRepository**, for internal purposes and may want to prevent a client from unknowingly diverting the ORB's reference to an implementation repository from another vendor. To prevent this, an ORB is allowed to ignore the **-ORBDefaultInitRef** argument for any or all ```<ObjectID>```s for those services that are not OMG-specified services with a well-known service name as accepted by **resolve_initial_references**. An ORB can only ignore the **-ORBDefaultInitRef** argument but must always honor the **-ORBInitRef** argument.
 
 #### Configuration Effect on list_initial_services
 
@@ -1629,7 +1629,7 @@ The list of ```<ObjectID>```s returned by **list_initial_services** can be a sub
 
 A context object contains a list of properties, each consisting of a name and a string value associated with that name. By convention, context properties represent information about the client, environment, or circumstances of a request that are passed as a single parameter representing that collection of information.
 
-Context properties represent a portion of a client's or application’s environment that is meant to be propagated to (and made available to) a server’s environment (for example, a window identifier, or user preference information). Once an operation has been invoked in the server, the operation implementation may query its context object for these properties.
+Context properties represent a portion of a client's or application's environment that is meant to be propagated to (and made available to) a server's environment (for example, a window identifier, or user preference information). Once an operation has been invoked in the server, the operation implementation may query its context object for these properties.
 
 An operation definition may contain a context clause that specifies the context properties that may be of interest to a particular operation. These context properties (if present for the actual call) are propagated to the server. A client-side ORB may choose to pass more properties than are specified by an operation's context clause. An example of an operation with a context clause is
 
@@ -1639,7 +1639,7 @@ interface Example {
 };
 ```
 
-This context clause specifies that the “USER” property is to be made available to the server, as well as all properties with names beginning with “X.” Note that there is no obligation on the client to actually pass values for these properties at run time; if the client omits one or more properties, the call proceeds normally and the operation implementation simply will not be able to retrieve the corresponding property values.
+This context clause specifies that the "USER" property is to be made available to the server, as well as all properties with names beginning with "X." Note that there is no obligation on the client to actually pass values for these properties at run time; if the client omits one or more properties, the call proceeds normally and the operation implementation simply will not be able to retrieve the corresponding property values.
 
 Property names are non-empty strings that cannot contain the character ```'*'``` - there are no other syntactic restrictions on property names. Property names that differ only in case are distinct names, so the following is a legal context clause that transmits two distinct properties:
 
@@ -1733,7 +1733,7 @@ In this case, the **values** parameter returns the property with the name specif
 
 - A string beginning with one or more characters other than ```'*,'``` followed by a single ```'*'``` at the end, such as ```"XYZ*."```
 
-In this case, the **values** parameter contains the properties that have names beginning with “XYZ” (such as “XYZABC” or “XYZ”).
+In this case, the **values** parameter contains the properties that have names beginning with "XYZ" (such as "XYZABC" or "XYZ").
 
 If **prop_name** is the empty string, the string ```"*,"``` contains more than one ```'*'``` character, or contains a ```'*'``` anywhere but at the end of the string, the operation raises **BAD_PARAM** with minor code 36.
 
@@ -1741,10 +1741,10 @@ The **start_scope** parameter controls the **context** object level at which to 
 
 - The **start_scope** parameter specifies the name of the **context** object in which the search for properties is to start.
 - If the context object on which **get_values** is invoked has a name equal to **start_scope**, that context object becomes the starting **context** object for the search.
-- If **start_scope** is “” the context object on which **get_values** is invoked becomes the starting **context** object for the search.
-- If the **context** object on which **get_values** is invoked does not have a name equal to **start_scope** (and **start_scope** is not “”), the parent context object is retrieved and its name compared to **start_scope**; this process repeats until either a starting **context** object whose name equals **start_scope** is found, or the search terminates because it runs out of parent objects.
+- If **start_scope** is "" the context object on which **get_values** is invoked becomes the starting **context** object for the search.
+- If the **context** object on which **get_values** is invoked does not have a name equal to **start_scope** (and **start_scope** is not ""), the parent context object is retrieved and its name compared to **start_scope**; this process repeats until either a starting **context** object whose name equals **start_scope** is found, or the search terminates because it runs out of parent objects.
 
-The name of the root **context** object created by **get_default_context** is “RootContext.”
+The name of the root **context** object created by **get_default_context** is "RootContext."
 
 If no starting **context** object can be found, the operation raises **BAD_CONTEXT** with minor code 1.
 
@@ -1777,7 +1777,7 @@ void create_child(
 );
 ```
 
-This operation creates an empty child context object. The child context has the name **ctx_name**. **ctx_name** may not be the empty string or “RootContext;” otherwise, the operation raises **BAD_PARAM** with minor code 37. Calling **create_child** more than once with the same name on the same parent context is legal and results in the creation of a new, empty child context for each call.
+This operation creates an empty child context object. The child context has the name **ctx_name**. **ctx_name** may not be the empty string or "RootContext;" otherwise, the operation raises **BAD_PARAM** with minor code 37. Calling **create_child** more than once with the same name on the same parent context is legal and results in the creation of a new, empty child context for each call.
 
 #### delete
 
@@ -1814,7 +1814,7 @@ module CORBA {
 };
 ```
 
-Operations on interfaces derived from **Current** access state associated with the thread in which they are invoked, not state associated with the thread from which the **Current** was obtained. This prevents one thread from manipulating another thread’s state, and avoids the need to obtain and narrow a new **Current** in each method’s thread context.
+Operations on interfaces derived from **Current** access state associated with the thread in which they are invoked, not state associated with the thread from which the **Current** was obtained. This prevents one thread from manipulating another thread's state, and avoids the need to obtain and narrow a new **Current** in each method's thread context.
 
 **Current** objects must not be exported to other processes, or externalized with **ORB::object_to_string**. If any attempt is made to do so, the offending operation will raise a MARSHAL system exception. **Current**s are per-process singleton objects, so no destroy operation is needed.
 
@@ -1962,7 +1962,7 @@ In the following sub clause the association of Policy objects with the Execution
 
 ### Policy Associated with the Execution Environment
 
-Certain policies that pertain to services like security (e.g., QOP, Mechanism, invocation credentials, etc.) are associated by default with the process/capsule(RM-ODP)/ORB instance (hereinafter referred to as “capsule”) when the application is instantiated together with the capsule. By default these policies are applicable whenever an invocation of an operation is attempted by any code executing in the said capsule. The Security service provides operations for modulating these policies on a per-execution thread basis using operations in the **Current** interface. Certain of these policies (e.g., invocation credentials, qop, mechanism, etc.) which pertain to the invocation of an operation through a specific object reference can be further modulated at the client end, using the **set_policy_overrides** operation of the **Object** reference. For a description of this operation see [Overriding Associated Policies on an Object Reference](#overriding-associated-policies-on-an-object-reference). It associates a specified set of policies with a newly created object reference that it returns.
+Certain policies that pertain to services like security (e.g., QOP, Mechanism, invocation credentials, etc.) are associated by default with the process/capsule(RM-ODP)/ORB instance (hereinafter referred to as "capsule") when the application is instantiated together with the capsule. By default these policies are applicable whenever an invocation of an operation is attempted by any code executing in the said capsule. The Security service provides operations for modulating these policies on a per-execution thread basis using operations in the **Current** interface. Certain of these policies (e.g., invocation credentials, qop, mechanism, etc.) which pertain to the invocation of an operation through a specific object reference can be further modulated at the client end, using the **set_policy_overrides** operation of the **Object** reference. For a description of this operation see [Overriding Associated Policies on an Object Reference](#overriding-associated-policies-on-an-object-reference). It associates a specified set of policies with a newly created object reference that it returns.
 
 The association of these overridden policies with the object reference is a purely local phenomenon. These associations are never passed on in any IOR or any other marshaled form of the object reference. the associations last until the object reference in the capsule is destroyed or the capsule in which it exists is destroyed.
 
@@ -1974,8 +1974,8 @@ In general the policy of a specific type that will be used in an invocation thro
 
 When new **PolicyType**s are added to CORBA specifications, the following details must be defined. It must be clearly stated which particular uses of a new policy are legal and which are not:
 
-- Specify the assigned **CORBA::PolicyType** and the policy’s interface definition.
-- If the **Policy** can be created through **CORBA::ORB::create_policy**, specify the allowable values for the any argument ‘val’ and how they correspond to the initial state/behavior of that **Policy** (such as initial values of attributes). For example, if a Policy has multiple attributes and operations, it is most likely that **create_policy** will receive some complex data for the implementation to initialize the state of the specific policy:
+- Specify the assigned **CORBA::PolicyType** and the policy's interface definition.
+- If the **Policy** can be created through **CORBA::ORB::create_policy**, specify the allowable values for the any argument ‘val' and how they correspond to the initial state/behavior of that **Policy** (such as initial values of attributes). For example, if a Policy has multiple attributes and operations, it is most likely that **create_policy** will receive some complex data for the implementation to initialize the state of the specific policy:
 
 ```
 //IDL
@@ -1991,12 +1991,12 @@ interface MyPolicy : Policy {
 };
 ```
 
-If this sample **MyPolicy** can be constructed via create_policy, the specification of **MyPolicy** will have a statement such as: “When instances of **MyPolicy** are created, a value of type **MyPolicyRange** is passed to **CORBA::ORB::create_policy** and the resulting MyPolicy’s attribute ‘low’ has the same value as the
-**MyPolicyRange** member ‘low’ and attribute ‘high’ has the same value as the **MyPolicyRange** member ‘high.’
+If this sample **MyPolicy** can be constructed via create_policy, the specification of **MyPolicy** will have a statement such as: "When instances of **MyPolicy** are created, a value of type **MyPolicyRange** is passed to **CORBA::ORB::create_policy** and the resulting MyPolicy's attribute ‘low' has the same value as the
+**MyPolicyRange** member ‘low' and attribute ‘high' has the same value as the **MyPolicyRange** member ‘high.'
 
-- If the **Policy** can be passed as an argument to **POA::create_POA**, specify the effects of the new policy on that **POA**. Specifically define incompatibilities (or inter-dependencies) with other **POA** policies, effects on the behavior of invocations on objects activated with the **POA**, and whether or not presence of the POA policy implies some **IOR** profile/component contents for object references created with that **POA**. If the **POA** policy implies some addition/ modification to the object reference, it is marked as “client-exposed” and the exact details are specified including which profiles are affected and how the effects are represented.
-- If the component that is used to carry this information can be set within a client to tune the client’s behavior, specify the policy’s effects on the client specifically with respect to (a) establishment of connections and reconnections for an object reference; (b) effects on marshaling of requests; (c) effects on insertion of service contexts into requests; (d) effects upon receipt of service contexts in replies. In addition, incompatibilities (or inter-dependencies) with other client-side policies are stated. For policies that cause service contexts to be added to requests, the exact details of this addition are given.
-- If the **Policy** can be used with **POA** creation to tune **IOR** contents and can also be specified (overridden) in the client, specify how to reconcile the policy’s presence from both the client and server. It is strongly recommended to avoid this case! As an exercise in completeness, most **POA** policies can probably be extended to have some meaning in the client and vice versa, but this does not help make usable systems, it just makes them more complicated without adding really useful features. There are very few cases where a policy is really appropriate to specify in both places, and for these policies the interaction between the two must be described.
+- If the **Policy** can be passed as an argument to **POA::create_POA**, specify the effects of the new policy on that **POA**. Specifically define incompatibilities (or inter-dependencies) with other **POA** policies, effects on the behavior of invocations on objects activated with the **POA**, and whether or not presence of the POA policy implies some **IOR** profile/component contents for object references created with that **POA**. If the **POA** policy implies some addition/ modification to the object reference, it is marked as "client-exposed" and the exact details are specified including which profiles are affected and how the effects are represented.
+- If the component that is used to carry this information can be set within a client to tune the client's behavior, specify the policy's effects on the client specifically with respect to (a) establishment of connections and reconnections for an object reference; (b) effects on marshaling of requests; (c) effects on insertion of service contexts into requests; (d) effects upon receipt of service contexts in replies. In addition, incompatibilities (or inter-dependencies) with other client-side policies are stated. For policies that cause service contexts to be added to requests, the exact details of this addition are given.
+- If the **Policy** can be used with **POA** creation to tune **IOR** contents and can also be specified (overridden) in the client, specify how to reconcile the policy's presence from both the client and server. It is strongly recommended to avoid this case! As an exercise in completeness, most **POA** policies can probably be extended to have some meaning in the client and vice versa, but this does not help make usable systems, it just makes them more complicated without adding really useful features. There are very few cases where a policy is really appropriate to specify in both places, and for these policies the interaction between the two must be described.
 - Pure client-side policies are assumed to be immutable. This allows efficient processing by the runtime that can avoid re-evaluating the policy upon every invocation and instead can perform updates only when new overrides are set (or policies change due to rebind). If the newly specified policy is mutable, it must be clearly stated what happens if nonreadonly attributes are set or operations are invoked that have side-effects.
 - For certain policy types, override operations may be disallowed. If this is the case, the policy specification must clearly state what happens if such overrides are attempted.
 
@@ -2010,8 +2010,8 @@ If this sample **MyPolicy** can be constructed via create_policy, the specificat
 
 Client-side Policy management is performed through operations accessible in the following contexts:
 
-- ORB-level Policies - A locality-constrained PolicyManager is accessible through the ORB interface. This PolicyManager has operations through which a set of Policies can be applied and the current overriding Policy settings can be obtained. Policies applied at the ORB level override any system defaults. The ORB’s PolicyManager is obtained through an invocation of ORB::resolve_initial_references, specifying an identifier of “ORBPolicyManager.”
-- Thread-level Policies - A standard PolicyCurrent is defined with operations for the querying and applying of quality of service values specific to a thread. Policies applied at the thread level override any system defaults or values set at the ORB level. The locality-constrained PolicyCurrent is obtained through an invocation of ORB::resolve_initial_references, specifying an identifier of “PolicyCurrent.” When accessed from a newly spawned thread, the PolicyCurrent initially has no overridden policies. The PolicyCurrent also has no overridden values when a POA with ThreadPolicy of ORB_CONTROL_MODEL dispatches an invocation to a servant. Each time an invocation is dispatched through a SINGLE_THREAD_MODEL POA, the thread-level overrides are reset to have no overridden values.
+- ORB-level Policies - A locality-constrained PolicyManager is accessible through the ORB interface. This PolicyManager has operations through which a set of Policies can be applied and the current overriding Policy settings can be obtained. Policies applied at the ORB level override any system defaults. The ORB's PolicyManager is obtained through an invocation of ORB::resolve_initial_references, specifying an identifier of "ORBPolicyManager."
+- Thread-level Policies - A standard PolicyCurrent is defined with operations for the querying and applying of quality of service values specific to a thread. Policies applied at the thread level override any system defaults or values set at the ORB level. The locality-constrained PolicyCurrent is obtained through an invocation of ORB::resolve_initial_references, specifying an identifier of "PolicyCurrent." When accessed from a newly spawned thread, the PolicyCurrent initially has no overridden policies. The PolicyCurrent also has no overridden values when a POA with ThreadPolicy of ORB_CONTROL_MODEL dispatches an invocation to a servant. Each time an invocation is dispatched through a SINGLE_THREAD_MODEL POA, the thread-level overrides are reset to have no overridden values.
 
 - Object-level Policies - Operations are defined on the base Object interface through which a set of Policies can be applied. Policies applied at the Object level override any system defaults or values set at the ORB or Thread levels. In addition, accessors are defined for querying the current *overriding* Policies set at the Object level, and for obtaining the current *effective client-side* Policy of a given PolicyType. The e*ffective client-side* Policy is the value of a PolicyType that would be in effect if a request were made. This is determined by checking for overrides at the Object level, then at the Thread level, and finally at the ORB level. If no overriding policies are set at any level, the system-dependent default value is returned. Portable applications are expected to override the ORB-level policies since default values are not specified in most cases.
 
@@ -2103,7 +2103,7 @@ Modifies the current set of overrides with the requested list of **Policy** over
 
 #### interface PolicyCurrent
 
-This specific **PolicyManager** provides access to policies overridden at the Thread scope. A reference to a thread’s **PolicyCurrent** is obtained through an invocation of CORBA::ORB::resolve_initial_references.
+This specific **PolicyManager** provides access to policies overridden at the Thread scope. A reference to a thread's **PolicyCurrent** is obtained through an invocation of CORBA::ORB::resolve_initial_references.
 
 ## Management of Policy Domains
 
@@ -2127,7 +2127,7 @@ There may be several policies associated with a domain, with a policy object for
 
 #### Object Membership of Policy Domains
 
-Since the only way to access objects is through object references, associating object references with policy domains, implicitly associates the domain policies with the object associated with the object reference. Care should be taken by the application that is creating object references using **POA** operations to ensure that object references to the same object are not created by the server of that object with different domain associations. Henceforth whenever the concept of “object membership” is used, it actually means the membership of an object reference to the object in question.
+Since the only way to access objects is through object references, associating object references with policy domains, implicitly associates the domain policies with the object associated with the object reference. Care should be taken by the application that is creating object references using **POA** operations to ensure that object references to the same object are not created by the server of that object with different domain associations. Henceforth whenever the concept of "object membership" is used, it actually means the membership of an object reference to the object in question.
 
 An object can simultaneously be a member of more than one policy domain. In that case the object is governed by all policies of its enclosing domains. The reference model allows an object to be a member of multiple domains, which may overlap for the same type of policy (for example, be subject to overlapping access policies). This would require conflicts among policies defined by the multiple overlapping domains to be resolved. The specification does not include explicit support for such overlapping domains and, therefore, the use of policy composition rules required to resolve conflicts at policy enforcement time.
 
@@ -2152,7 +2152,7 @@ When a new object reference is created, the ORB implicitly associates the object
 
     In some cases, when a new object reference is created, it needs to be associated with a new domain. Within a given domain a construction policy can be associated with a specific object type thus causing a new domain; that is, a domain manager object to be created whenever an object reference of that type is created and the newly created object reference associated with the new domain manager. This construction policy is enforced at the same time as the domain membership; that is, by the POA when it creates an object reference.
 
-#### Implementor’s View of Object Creation
+#### Implementor's View of Object Creation
 
 For policy domains, the construction policy of the application or factory creating the object proceeds as follows. The application (which may be a generic factory) calls one of the object reference creation operations of the POA to create the new object reference. The ORB obtains the construction policy associated with the creating object, or the default domain absent a creating object.
 
@@ -2267,7 +2267,7 @@ void make_domain_manager (
 
 **TypeCode**s have a number of uses. They are used in the dynamic invocation interface to indicate the types of the actual arguments. They are used by an Interface Repository to represent the type specifications that are part of many IDL declarations. Finally, they are crucial to the semantics of the **any** type.
 
-Abstractly, **TypeCode**s consist of a “kind” field, and a set of parameters appropriate for that kind. For example, the **TypeCode** describing IDL type **long** has kind **tk_long** and no parameters. The **TypeCode** describing IDL type ```sequence<boolean,10>``` has kind **tk_sequence** and two parameters: **10** and **boolean**.
+Abstractly, **TypeCode**s consist of a "kind" field, and a set of parameters appropriate for that kind. For example, the **TypeCode** describing IDL type **long** has kind **tk_long** and no parameters. The **TypeCode** describing IDL type ```sequence<boolean,10>``` has kind **tk_sequence** and two parameters: **10** and **boolean**.
 
 ### The TypeCode Interface
 
@@ -2454,17 +2454,15 @@ TC_Component = tk_component {CCMObject}<br>
 TC_Home = tk_home {CCMHome}<br>
 TC_EventBase = tk_event {EventBase}<br>
 
-For the **TC_Object** **TypeCode** constant, calling **id** returns “**IDL:omg.org/CORBA/Object:1.0**” and calling **name** returns “**Object.**”
+For the **TC_Object** **TypeCode** constant, calling **id** returns "**IDL:omg.org/CORBA/Object:1.0**" and calling **name** returns "**Object.**"
 
-For the **TC_ValueBase** **TypeCode** constant, calling **id** returns “**IDL:omg.org/CORBA/ValueBase:1.0,**” calling **name** returns “**ValueBase,**” calling **member_count** returns **0**, calling **type_modifier** returns **CORBA::VM_NONE**, and calling **concrete_base_type** returns a **nil** **TypeCode**.
+For the **TC_ValueBase** **TypeCode** constant, calling **id** returns "**IDL:omg.org/CORBA/ValueBase:1.0,**" calling **name** returns "**ValueBase,**" calling **member_count** returns **0**, calling **type_modifier** returns **CORBA::VM_NONE**, and calling **concrete_base_type** returns a **nil** **TypeCode**.
 
-For the **TC_Component** **TypeCode** constant, calling **id** returns “**IDL:omg.org/Components/CCMObject:1.0**” and calling **name** returns “**CCMObject**.”
+For the **TC_Component** **TypeCode** constant, calling **id** returns "**IDL:omg.org/Components/CCMObject:1.0**" and calling **name** returns "**CCMObject**."
 
-For the **TC_Home TypeCode** constant, calling **id** returns “**IDL:omg.org/Components/CCMHome:1.0**” and calling **name** returns “**CCMHome**.”
+For the **TC_Home TypeCode** constant, calling **id** returns "**IDL:omg.org/Components/CCMHome:1.0**" and calling **name** returns "**CCMHome**."
 
-For the **TC_EventBase** **TypeCode** constant, calling **id** returns “**IDL:omg.org/Components/EventBase:1.0**,”
-
-calling **name** returns “**EventBase**,” calling **member_count** returns **0**, calling **type_modifier** returns **CORBA::VM_NONE**, and calling **concrete_base_type** returns a **nil** **TypeCode**.
+For the **TC_EventBase** **TypeCode** constant, calling **id** returns "**IDL:omg.org/Components/EventBase:1.0**," calling **name** returns "**EventBase**," calling **member_count** returns **0**, calling **type_modifier** returns **CORBA::VM_NONE**, and calling **concrete_base_type** returns a **nil** **TypeCode**.
 
 ### Creating TypeCodes
 
@@ -2597,7 +2595,7 @@ in ValueMemberSeq      members
 
 Most of these operations are similar to corresponding IR operations for creating type definitions. **TypeCode**s are used here instead of **IDLType** object references to refer to other types. In the **StructMember**, **UnionMember**, and **ValueMember** structures, only the **type** is used, and the **type_def** should be set to nil.
 
-Typecode creation operations that take **name** as an argument shall check that the name is a valid IDL name or is an empty string. If not, they shall raise the BAD_PARAM exception with standard minor code 15. Operations that take a **RepositoryId** argument shall check that the argument passed in is a string of the form ```<format>:<string>``` and if not, then raise a BAD_PARAM exception with standard minor code 16. Operations that take **content** or **member** types as arguments shall check that they are legitimate (i.e., that they don’t have kinds **tk_null**, **tk_void**, or **tk_exception)**. If not, they shall raise the BAD_TYPECODE exception with standard minor code 2. Operations that take members shall check that the member names are valid IDL names and that they are unique within the member list, and if the name is found to be incorrect, they shall raise a BAD_PARAM with standard minor code 17.
+Typecode creation operations that take **name** as an argument shall check that the name is a valid IDL name or is an empty string. If not, they shall raise the BAD_PARAM exception with standard minor code 15. Operations that take a **RepositoryId** argument shall check that the argument passed in is a string of the form ```<format>:<string>``` and if not, then raise a BAD_PARAM exception with standard minor code 16. Operations that take **content** or **member** types as arguments shall check that they are legitimate (i.e., that they don't have kinds **tk_null**, **tk_void**, or **tk_exception)**. If not, they shall raise the BAD_TYPECODE exception with standard minor code 2. Operations that take members shall check that the member names are valid IDL names and that they are unique within the member list, and if the name is found to be incorrect, they shall raise a BAD_PARAM with standard minor code 17.
 
 The **create_union_tc** operation shall check that there are no duplicate label values. It shall also check that each label **TypeCode** compares equivalent to the discriminator **TypeCode**. If a duplicate label is found, raise BAD_PARAM with standard minor code 18. If the **TypeCode** of a label is not equivalent to the **TypeCode** of the discriminator (other than the **octet** **TypeCode** to indicate the default label), the operation shall raise BAD_PARAM with standard minor code 19. The **create_union_tc** operation shall also check that the supplied discriminator type is legitimate, and if the check fails, raise BAD_PARAM with standard minor code 20.
 
@@ -2653,7 +2651,7 @@ For **create_event_tc** operation, the **concrete_base** parameter is a **TypeCo
 
 ## Exceptions
 
-The terms “system” and “user” exception are defined in this sub clause. Further the terms “standard system exception” and “standard user exception” are defined, and then a list of “standard system exceptions” is provided.
+The terms "system" and "user" exception are defined in this sub clause. Further the terms "standard system exception" and "standard user exception" are defined, and then a list of "standard system exceptions" is provided.
 
 ### Definition of Terms
 
@@ -2700,7 +2698,7 @@ SYSTEM_EXCEPTION
 
 Each system exception includes a minor code to designate the subcategory of the exception.
 
-Minor exception codes are of type **unsigned long** and consist of a 20-bit “Vendor Minor Codeset ID”(**VMCID**), which occupies the high order 20 bits, and the minor code that occupies the low order 12 bits.
+Minor exception codes are of type **unsigned long** and consist of a 20-bit "Vendor Minor Codeset ID"(**VMCID**), which occupies the high order 20 bits, and the minor code that occupies the low order 12 bits.
 
 The standard minor codes for the standard system exceptions are prefaced by the **VMCID** assigned to OMG, defined as the unsigned long constant **CORBA::OMGVMCID**, which has the VMCID allocated to OMG occupying the high order 20 bits. The minor exception codes associated with the standard exceptions that are found in [Exception Codes](A_Annexes.md#exception-codes) are or-ed with **OMGVMCID** to get the minor code value that is returned in the **ex_body** structure (see [Standard System Exception Definitions] and [Standard Minor Exception Codes](#standard-minor-exception-codes)).
 
@@ -2811,7 +2809,7 @@ module CORBA {  // PIDL
 
 #### UNKNOWN
 
-This exception is raised if an operation implementation throws a non-CORBA exception (such as an exception specific to the implementation’s programming language), or if an operation raises a user exception that does not appear in the operation’s raises expression. UNKNOWN is also raised if the server returns a system exception that is unknown to the client. (This can happen if the server uses a later version of CORBA than the client and new system exceptions have been added to the later version.)
+This exception is raised if an operation implementation throws a non-CORBA exception (such as an exception specific to the implementation's programming language), or if an operation raises a user exception that does not appear in the operation's raises expression. UNKNOWN is also raised if the server returns a system exception that is unknown to the client. (This can happen if the server uses a later version of CORBA than the client and new system exceptions have been added to the later version.)
 
 #### BAD_PARAM
 
@@ -2855,7 +2853,7 @@ An ORB has encountered a failure during its initialization, such as failure to a
 
 #### NO_IMPLEMENT
 
-This exception indicates that even though the operation that was invoked exists (it has an IDL definition), no implementation for that operation exists. NO_IMPLEMENT can, for example, be raised by an ORB if a client asks for an object’s type definition from the interface repository, but no interface repository is provided by the ORB.
+This exception indicates that even though the operation that was invoked exists (it has an IDL definition), no implementation for that operation exists. NO_IMPLEMENT can, for example, be raised by an ORB if a client asks for an object's type definition from the interface repository, but no interface repository is provided by the ORB.
 
 #### BAD_TYPECODE
 
@@ -2915,7 +2913,7 @@ This exception is raised if an ORB cannot convert the representation of data as 
 
 #### OBJECT_NOT_EXIST
 
-The OBJECT_NOT_EXIST exception is raised whenever an invocation on a deleted object was performed. It is an authoritative “hard” fault report. Anyone receiving it is allowed (even expected) to delete all copies of this object reference and to perform other appropriate “final recovery” style procedures.
+The OBJECT_NOT_EXIST exception is raised whenever an invocation on a deleted object was performed. It is an authoritative "hard" fault report. Anyone receiving it is allowed (even expected) to delete all copies of this object reference and to perform other appropriate "final recovery" style procedures.
 
 Bridges forward this exception to clients, also destroying any records they may hold (for example, proxy objects used in reference translation). The clients could in turn purge any of their own data structures.
 
@@ -2963,7 +2961,7 @@ The BAD_QOS exception is raised whenever an object cannot support the quality of
 
 #### INVALID_ACTIVITY
 
-The INVALID_ACTIVITY system exception may be raised on the Activity or Transaction services’ resume methods if a transaction or Activity is resumed in a context different to that from which it was suspended. It is also raised when an attempted invocation is made that is incompatible with the Activity’s current state.
+The INVALID_ACTIVITY system exception may be raised on the Activity or Transaction services' resume methods if a transaction or Activity is resumed in a context different to that from which it was suspended. It is also raised when an attempted invocation is made that is incompatible with the Activity's current state.
 
 #### ACTIVITY_COMPLETED
 
@@ -2983,11 +2981,11 @@ Please refer to [IDL Tags and Exceptions (normative)](A_Annexes.md#idl-tags-and-
 
 Objects, more specifically, interface types that objects support, are defined by an IDL interface, allowing arbitrary implementations. There is great value, which is described in great detail elsewhere, in having a distributed object system that places almost no constraints on implementations.
 
-However there are many occasions in which it is desirable to be able to pass an object by value, rather than by reference. This may be particularly useful when an object’s primary “purpose” is to encapsulate data, or an application explicitly wishes to make a “copy” of an object.
+However there are many occasions in which it is desirable to be able to pass an object by value, rather than by reference. This may be particularly useful when an object's primary "purpose" is to encapsulate data, or an application explicitly wishes to make a "copy" of an object.
 
-The semantics of passing an object by value are similar to that of standard programming languages. The receiving side of a parameter passed by value receives a description of the “state” of the object. It then instantiates a new instance with that state but having a separate identity from that of the sending side. Once the parameter passing operation is complete, no relationship is assumed to exist between the two instances.
+The semantics of passing an object by value are similar to that of standard programming languages. The receiving side of a parameter passed by value receives a description of the "state" of the object. It then instantiates a new instance with that state but having a separate identity from that of the sending side. Once the parameter passing operation is complete, no relationship is assumed to exist between the two instances.
 
-Because it is necessary for the receiving side to instantiate an instance, it must necessarily know something about the object’s state and implementation.
+Because it is necessary for the receiving side to instantiate an instance, it must necessarily know something about the object's state and implementation.
 
 **Value** types provide semantics that bridge between CORBA structs and CORBA interfaces:
 
@@ -3000,9 +2998,9 @@ Because it is necessary for the receiving side to instantiate an instance, it mu
 
 ## Architecture
 
-The basic notion is relatively simple. A **value type** is, in some sense, half way between a “regular” IDL interface type and a struct. The use of a value type is a signal from the designer that some additional properties (state) and implementation details be specified beyond that of an interface type. Specification of this information puts some additional constraints on the implementation choices beyond that of interface types. This is reflected in both the semantics specified herein, and in the language mappings.
+The basic notion is relatively simple. A **value type** is, in some sense, half way between a "regular" IDL interface type and a struct. The use of a value type is a signal from the designer that some additional properties (state) and implementation details be specified beyond that of an interface type. Specification of this information puts some additional constraints on the implementation choices beyond that of interface types. This is reflected in both the semantics specified herein, and in the language mappings.
 
-An essential property of value types is that their implementations are always local. That is, the explicit use of value type in a concrete programming language is always guaranteed to use a local implementation, and will not require a remote call. They have no identity (their value is their identity) and they are not “registered” with the ORB.
+An essential property of value types is that their implementations are always local. That is, the explicit use of value type in a concrete programming language is always guaranteed to use a local implementation, and will not require a remote call. They have no identity (their value is their identity) and they are not "registered" with the ORB.
 
 There are two kinds of value types, concrete (or stateful) value types, and abstract (stateless) ones. As explained below the essential characteristics of both are the same. The differences between them result from the differences in the way they are mapped in the language mappings. In this specification the semantics of value types apply to both kinds, unless specifically stated otherwise.
 
@@ -3013,7 +3011,7 @@ Concrete (stateful) values add to the expressive power of (IDL) structs by suppo
 - Arbitrary recursive value type definitions, with sharing semantics providing the ability to define lists, trees, lattices, and more generally arbitrary graphs using value types.
 - Null value semantics.
 
-When an instance of such a type is passed as a parameter, the sending context marshals the state (data) and passes it to the receiving context. The receiving context instantiates a new instance using the information in the GIOP request and unmarshals the state. It is assumed that the receiving context has available to it an implementation that is consistent with the sender’s (i.e., only needs the state information), or that it can somehow download a usable implementation. Provision is made in the on-the-wire format to support the carrying of an optional call back object (**CodeBase**) to the sending context, which enables such downloading when it is appropriate.
+When an instance of such a type is passed as a parameter, the sending context marshals the state (data) and passes it to the receiving context. The receiving context instantiates a new instance using the information in the GIOP request and unmarshals the state. It is assumed that the receiving context has available to it an implementation that is consistent with the sender's (i.e., only needs the state information), or that it can somehow download a usable implementation. Provision is made in the on-the-wire format to support the carrying of an optional call back object (**CodeBase**) to the sending context, which enables such downloading when it is appropriate.
 
 It should be noted that it is possible to define a concrete value type with an empty state as a degenerate case.
 
@@ -3029,7 +3027,7 @@ Operations defined on a value type specify signatures whose implementation can o
 
 The language mappings of such operations require that instances of value types passed into and returned by such local methods are passed by reference (programming language reference semantics, not CORBA object reference semantics) and that a copy is not made. Note, such a (local) invocation is not a CORBA invocation. Hence it is not mediated by the ORB, although the API to be used is specified in the language mapping.
 
-The (copy) semantics for instances of value type are only guaranteed when instances of these value types are passed as a parameter to an operation defined on a CORBA interface, and hence mediated by the ORB. If an instance of a value type is passed as a parameter to a method of another value type in an invocation, then this call is a “normal” programming language call. In this case both of the instances are local programming language constructs. No CORBA style copy semantics are used and programming language reference semantics apply.
+The (copy) semantics for instances of value type are only guaranteed when instances of these value types are passed as a parameter to an operation defined on a CORBA interface, and hence mediated by the ORB. If an instance of a value type is passed as a parameter to a method of another value type in an invocation, then this call is a "normal" programming language call. In this case both of the instances are local programming language constructs. No CORBA style copy semantics are used and programming language reference semantics apply.
 
 Operations on the value type are supported in order to guarantee the portability of the client code for these value types. They have no representation on the wire and hence no impact on interoperability.
 
@@ -3045,13 +3043,13 @@ This sub clause describes semantics when a value instance is passed as parameter
 
 #### Value vs. Reference Semantics
 
-Determination of whether a parameter is to be passed by value or reference is made by examining the parameter’s formal type (i.e., the signature of the operation it is being passed to). If it is a value type, then it is passed by value. If it is an ordinary interface, then it is passed by reference (the case today for all CORBA objects). This rule is simple and consistent with the handling of the same situation in recursive state definitions or in structs.
+Determination of whether a parameter is to be passed by value or reference is made by examining the parameter's formal type (i.e., the signature of the operation it is being passed to). If it is a value type, then it is passed by value. If it is an ordinary interface, then it is passed by reference (the case today for all CORBA objects). This rule is simple and consistent with the handling of the same situation in recursive state definitions or in structs.
 
 In the case of abstract interfaces, the determination is made at runtime. See [Semantics of Abstract Interfaces](#semantics-of-abstract-interfaces) for a description of the rules.
 
 #### Sharing Semantics
 
-In order to be expressive enough to describe arbitrary graphs, lattice, trees, etc., value types support sharing and null semantics. Instances of a value type can be shared by others across or within other instances. They can also be null. This is unlike other IDL data types such as structs, unions, and sequences that can never be shared. The sharing of values within and between the parameters to an operation is preserved across an invocation; that is, the graph that is reconstructed in the receiving context is structurally isomorphic to the sending context’s.
+In order to be expressive enough to describe arbitrary graphs, lattice, trees, etc., value types support sharing and null semantics. Instances of a value type can be shared by others across or within other instances. They can also be null. This is unlike other IDL data types such as structs, unions, and sequences that can never be shared. The sharing of values within and between the parameters to an operation is preserved across an invocation; that is, the graph that is reconstructed in the receiving context is structurally isomorphic to the sending context's.
 
 #### Identity Semantics
 
@@ -3081,7 +3079,7 @@ In this case the receiving context is expecting to receive a value type. If the 
 
 If the receiving context does not currently hold an implementation with which to reconstruct the original type, then the following algorithm is used to find such an implementation:
 
-1. *Load* - Attempt to load (locally in C/C++, possibly remotely in Java and other “portable” languages) the real type of the object (with its methods). If this succeeds, OK.
+1. *Load* - Attempt to load (locally in C/C++, possibly remotely in Java and other "portable" languages) the real type of the object (with its methods). If this succeeds, OK.
 2. *Truncate* - Truncate the type of the object to the base type (if specified as **truncatable** in the IDL). Truncation can never lead to faulty programs because, from a structural point view base types structurally subsume a derived type and an object created in the receiving context bears no relationship with the original one. However, it might be semantically puzzling, as the derived type may completely re-interpret the meaning of the state of the base. For that reason a derived value needs to indicate if it is safe to truncate to its immediate non-abstract parent.
 
 3. *Raise Exception* - If none of these work or are possible, then raise the NO_IMPLEMENT exception with standard minor code 1.
@@ -3119,13 +3117,13 @@ The mapping for other operations, which all value types must support, such as ge
 
 ### Life Cycle issues
 
-Value type instances are always local to their creating context. For example, in a given language mapping an instance of a value type is always created as a local “language” object with no POA semantics attached to it initially.
+Value type instances are always local to their creating context. For example, in a given language mapping an instance of a value type is always created as a local "language" object with no POA semantics attached to it initially.
 
 When passed using a CORBA invocation, a copy of the value is made in the receiving context and that copy starts its life as a local programming language entity with no POA semantics attached to it.
 
 If a value type supports an ordinary interface type, its instances may also be passed by reference when the formal parameter type is an interface type (see [Parameter Passing](#parameter-passing)). In this case they behave like ordinary object implementations and must be associated with a POA policy and also be registered with the ORB (e.g.,
 
-**POA::activate_object()** before they can be passed by reference. Not registering the value as a CORBA object and/or not associating an appropriate policy with it results in an exception when trying to use it as a remote object, the “normal” behavior. The exception raised shall be OBJECT_NOT_EXIST with standard minor code 1.
+**POA::activate_object()** before they can be passed by reference. Not registering the value as a CORBA object and/or not associating an appropriate policy with it results in an exception when trying to use it as a remote object, the "normal" behavior. The exception raised shall be OBJECT_NOT_EXIST with standard minor code 1.
 
 #### Creation and Factories
 
@@ -3137,17 +3135,17 @@ The addition of value types has few impacts on the CORBA security model. In esse
 
 To see this consider how value types are actually used. The IDL definition of a value type in conjunction with a programming language mapping is used to generate the concrete programming language definitions for that type.
 
-Let us consider its life cycle. In order to use it, the programmer uses the mechanisms in the programming language to instantiate an instance. This is instance is a local programming language construct. It is not “registered” with the ORB, object adapter, etc. The programmer may manipulate this programming construct just like any other programming language construct. So far there are no security implications. As long as no ORB-mediated invocations are made, the programmer may manipulate the construct. Note, this includes making “local,” non ORB-mediated calls to any locally implemented operations. Any assignments to the construct are the responsibility of the programmer and have no special security implications.
+Let us consider its life cycle. In order to use it, the programmer uses the mechanisms in the programming language to instantiate an instance. This is instance is a local programming language construct. It is not "registered" with the ORB, object adapter, etc. The programmer may manipulate this programming construct just like any other programming language construct. So far there are no security implications. As long as no ORB-mediated invocations are made, the programmer may manipulate the construct. Note, this includes making "local," non ORB-mediated calls to any locally implemented operations. Any assignments to the construct are the responsibility of the programmer and have no special security implications.
 
 Things get interesting when the program attempts to pass one of these constructs through an orb-mediated invocation (i.e., calls a stub that uses it as a parameter type, or uses the DII). There are two cases to consider: 1) Value as Value and 2) Value as Object Reference.
 
 #### Value as Value
 
-The formal type of the parameter is a value. This case is no different from using any other kind of a value (long, string, struct) in a CORBA invocation, with respect to security. The value (data) is marshaled and delivered to the receiving context. On the receiving context, the knowledge of the type is used (at least implicitly) to find the factory to create the correct local programming language construct. The data is then unmarshaled to fill in the newly created construct. This is similar to using other values (longs, strings, structs) except that the knowledge of the factory is not “built-in” to the ORB’s skeleton/DSI engine.
+The formal type of the parameter is a value. This case is no different from using any other kind of a value (long, string, struct) in a CORBA invocation, with respect to security. The value (data) is marshaled and delivered to the receiving context. On the receiving context, the knowledge of the type is used (at least implicitly) to find the factory to create the correct local programming language construct. The data is then unmarshaled to fill in the newly created construct. This is similar to using other values (longs, strings, structs) except that the knowledge of the factory is not "built-in" to the ORB's skeleton/DSI engine.
 
 #### Value as Object Reference
 
-The formal type of the parameter is an interface type that is supported by a value. The program must have “registered” the value with an object adapter and is really using the returned object reference (see for the specific rules.) Thus this case “reduces” to a regular CORBA invocation, using a regular object reference. An IOR is passed to the receiving context. All the “normal” security considerations apply. From the point of view of the receiving context, the IOR is a “normal” object reference. No “special” rules, with respect to security or otherwise, apply to it. The fact that it is ultimately a reference to an implementation that was created from instantiating and registering a value type implementation is not relevant.
+The formal type of the parameter is an interface type that is supported by a value. The program must have "registered" the value with an object adapter and is really using the returned object reference (see for the specific rules.) Thus this case "reduces" to a regular CORBA invocation, using a regular object reference. An IOR is passed to the receiving context. All the "normal" security considerations apply. From the point of view of the receiving context, the IOR is a "normal" object reference. No "special" rules, with respect to security or otherwise, apply to it. The fact that it is ultimately a reference to an implementation that was created from instantiating and registering a value type implementation is not relevant.
 
 In both of these cases, security considerations are involved with the decision to allow the ORB-mediated invocation to proceed. The fact that a value type is involved is not material.
 
@@ -3166,11 +3164,11 @@ module CORBA {
 
 ### General Requirements
 
-A concrete value is mapped to a concrete usable “class” construct in each programming language, plus possibly some helper classes where appropriate. In Java, C++, and Smalltalk this is a real concrete class. In C it is a struct.
+A concrete value is mapped to a concrete usable "class" construct in each programming language, plus possibly some helper classes where appropriate. In Java, C++, and Smalltalk this is a real concrete class. In C it is a struct.
 
 An abstract value is mapped to some sort of an abstract construct--an interface in Java, and an abstract class with pure virtual function members in C++.
 
-Tools that implement the language mapping are free to “extend” the implementation classes with “extra” data members and methods. When an instance of such a class is used as a parameter, only the portions that correspond directly to the IDL declaration, are marshaled and delivered to the receiving context. This allows freedom of implementations while preserving the notion of contract and type safety in IDL.
+Tools that implement the language mapping are free to "extend" the implementation classes with "extra" data members and methods. When an instance of such a class is used as a parameter, only the portions that correspond directly to the IDL declaration, are marshaled and delivered to the receiving context. This allows freedom of implementations while preserving the notion of contract and type safety in IDL.
 
 ### Language Specific Marshaling
 
@@ -3178,9 +3176,9 @@ Each language mapping defines an appropriate marshaling/unmarshaling API and the
 
 ### Language Specific Value Factory Requirements
 
-Each language mapping specifies the algorithm and means by which RepositoryIDs are used to find the appropriate factory for an instance of a value type so that it may be created as it is unmarshaled “off the wire.”
+Each language mapping specifies the algorithm and means by which RepositoryIDs are used to find the appropriate factory for an instance of a value type so that it may be created as it is unmarshaled "off the wire."
 
-It is desirable, where it makes sense, to specify a “default” policy for automatically using RepositoryIDs that are in common formats to find the appropriate factory. Such a policy can be thought of as an implicit registration.
+It is desirable, where it makes sense, to specify a "default" policy for automatically using RepositoryIDs that are in common formats to find the appropriate factory. Such a policy can be thought of as an implicit registration.
 
 Each language mapping specifies how and when the registration occurs, both explicit and implicit. The registration must occur before an attempt is made to unmarshal an instance of a value type. If the ORB is unable to locate and use the appropriate factory, then a MARSHAL exception with standard minor code 1 is raised.
 
@@ -3196,11 +3194,11 @@ module CORBA {
 
 ### Value Method Implementation
 
-The mapped class must support method bodies (i.e., code) that implement the required IDL operations. The means by which this association is accomplished is a language mapping “detail” in much the same way that an IDL compiler is.
+The mapped class must support method bodies (i.e., code) that implement the required IDL operations. The means by which this association is accomplished is a language mapping "detail" in much the same way that an IDL compiler is.
 
 ## Custom Marshaling
 
-Value types can override the default marshaling/unmarshaling model and provide their own way to encode/decode their state. Custom marshaling is intended to be used to facilitate integration of existing “class libraries” and other legacy systems. It is explicitly not intended to be a standard practice, nor used in other OMG specifications to avoid “standard ORB” marshaling.
+Value types can override the default marshaling/unmarshaling model and provide their own way to encode/decode their state. Custom marshaling is intended to be used to facilitate integration of existing "class libraries" and other legacy systems. It is explicitly not intended to be a standard practice, nor used in other OMG specifications to avoid "standard ORB" marshaling.
 
 The fact that a value type has some custom marshaling code is declared explicitly in the IDL. This explicit declaration has two goals:
 
@@ -3241,7 +3239,7 @@ module CORBA {
 }
 ```
 
-**CustomMarshal** is an abstract value type that is meant to be used by the ORB, not the user. Semantically it is treated as a custom valuetype’s implicit base class, although the custom valuetype does not actually inherit it in IDL. The implementor of a custom value type provides an implementation of the **CustomMarshal** operations. The manner in which this is done is specified for each language mapping. Each custom marshaled value type has its own implementation. The interface is exposed in the CORBA module so that the implementor can use the skeletons generated by the IDL compiler as the basis for the implementation. Hence there is no need for the application to acquire a reference to a Stream.
+**CustomMarshal** is an abstract value type that is meant to be used by the ORB, not the user. Semantically it is treated as a custom valuetype's implicit base class, although the custom valuetype does not actually inherit it in IDL. The implementor of a custom value type provides an implementation of the **CustomMarshal** operations. The manner in which this is done is specified for each language mapping. Each custom marshaled value type has its own implementation. The interface is exposed in the CORBA module so that the implementor can use the skeletons generated by the IDL compiler as the basis for the implementation. Hence there is no need for the application to acquire a reference to a Stream.
 
 Note that while nothing prevents a user from writing IDL that inherits from **CustomMarshal**, doing so will not make the type custom, nor will it cause the ORB to treat it as custom.
 
@@ -3488,27 +3486,27 @@ Note that the Data streams are abstract value types. This ensures that their imp
 
 The **read_** operations that have an inout parameter named seq are expected to extend the sequence to fit the read value.
 
-The ORB (i.e., the CDR encoding engine) is responsible for actually constructing the value’s encoding. The application marshaling code merely calls the above operations. The details of writing the value tag, header information, end tag(s) are specifically not exposed to the application code. In particular the size of the custom data is not written by the application. This guarantees that the custom marshaling (and unmarshaling code) cannot corrupt the other parameters of the call.
+The ORB (i.e., the CDR encoding engine) is responsible for actually constructing the value's encoding. The application marshaling code merely calls the above operations. The details of writing the value tag, header information, end tag(s) are specifically not exposed to the application code. In particular the size of the custom data is not written by the application. This guarantees that the custom marshaling (and unmarshaling code) cannot corrupt the other parameters of the call.
 
 If an inconsistency is detected, then the standard system exception MARSHAL is raised.
 
-A possible implementation might have the engine determine that a custom marshal parameter is “next.” It would then write the value tag and other header information and then return control back to the application defined marshaling policy, which would do the marshaling by calling the **DataOutputStream** operations to write the data as appropriate. (Note the stream takes care of breaking the data into chunks, if necessary.) When control was returned back to the engine, it performs any other cleanup activities to complete the value type, and then proceeds onto the next parameter. How this is actually accomplished is an implementation detail of the ORB.
+A possible implementation might have the engine determine that a custom marshal parameter is "next." It would then write the value tag and other header information and then return control back to the application defined marshaling policy, which would do the marshaling by calling the **DataOutputStream** operations to write the data as appropriate. (Note the stream takes care of breaking the data into chunks, if necessary.) When control was returned back to the engine, it performs any other cleanup activities to complete the value type, and then proceeds onto the next parameter. How this is actually accomplished is an implementation detail of the ORB.
 
 The Data Streams shall test for possible shared or null values and place appropriate indirections or null encodings (even when used from the custom streaming policy).
 
 There are no explicit operations for creating the streams. It is assumed that the ORB implicitly acts as a factory. In a sense they are always available.
 
-For **write_fixed**, the **fixed_value** parameter must be an “any” containing a fixed value. If the “any” passed in does not contain a fixed value, then a BadFixedValue exception is raised with the offset field set to 0.
+For **write_fixed**, the **fixed_value** parameter must be an "any" containing a fixed value. If the "any" passed in does not contain a fixed value, then a BadFixedValue exception is raised with the offset field set to 0.
 
-For **write_fixed_array**, the elements of the **seq** parameter that are specified by the offset and length parameters must be a sequence of “any”s each of which contains a fixed value. If any of these “any”s do not contain a fixed value, or if any of them contain a fixed value whose **digits** and **scale** (as specified by the **TypeCode** in the “any”) differ from those of the first of these “any”s (as specified by its **TypeCode**), then a BadFixedValue exception is raised with the offset field set to a zero-origin ordinal number indicating the position of the first incorrect “any” within the subsequence of fixed values written to the stream.
+For **write_fixed_array**, the elements of the **seq** parameter that are specified by the offset and length parameters must be a sequence of "any"s each of which contains a fixed value. If any of these "any"s do not contain a fixed value, or if any of them contain a fixed value whose **digits** and **scale** (as specified by the **TypeCode** in the "any") differ from those of the first of these "any"s (as specified by its **TypeCode**), then a BadFixedValue exception is raised with the offset field set to a zero-origin ordinal number indicating the position of the first incorrect "any" within the subsequence of fixed values written to the stream.
 
-For both **write_fixed** and **write_fixed_array**, the **TypeCode** within each “any” being written specifies the **digits** and **scale** to be used to write the fixed value contained in the “any.” The **TypeCode** itself is not written to the **DataOutputStream**.
+For both **write_fixed** and **write_fixed_array**, the **TypeCode** within each "any" being written specifies the **digits** and **scale** to be used to write the fixed value contained in the "any." The **TypeCode** itself is not written to the **DataOutputStream**.
 
-The **read_fixed** operation returns an “any” containing the fixed value that was read from the **DataInputStream**. The digits and scale in the **TypeCode** of the returned “any” are set to the **digits** and **scale** parameters passed to **read_fixed**. If the fixed value read from the **DataInputStream** is incompatible with the **digits** and **scale** parameters passed to **read_fixed**, then a BadFixedValue exception is raised with the offset field set to 0.
+The **read_fixed** operation returns an "any" containing the fixed value that was read from the **DataInputStream**. The digits and scale in the **TypeCode** of the returned "any" are set to the **digits** and **scale** parameters passed to **read_fixed**. If the fixed value read from the **DataInputStream** is incompatible with the **digits** and **scale** parameters passed to **read_fixed**, then a BadFixedValue exception is raised with the offset field set to 0.
 
-The **read_fixed_array** operation sets the elements of the **seq** parameter that are specified by the **offset** and **length** parameters. These elements are set to “any”s with **TypeCodes** specifying a fixed value whose **digits** and **scale** are the same as the **digits** and **scale** parameters, and fixed values that were read from the
+The **read_fixed_array** operation sets the elements of the **seq** parameter that are specified by the **offset** and **length** parameters. These elements are set to "any"s with **TypeCodes** specifying a fixed value whose **digits** and **scale** are the same as the **digits** and **scale** parameters, and fixed values that were read from the
 
-**DataInputStream**. The previous contents of these “any”s, including their **TypeCodes**, are destroyed by the **read_fixed_array** operation. Other “any”s in the **seq** parameter (if any) are left unchanged. No **TypeCode** information is read from the **DataInputStream**. If any of the fixed values read from the **DataInputStream** are incompatible with the **digits** and **scale** parameters, then a BadFixedValue exception is raised with the **offset** field set to a zero-origin ordinal number indicating the position of the first incorrect “any” within the subsequence of fixed values read from the stream.
+**DataInputStream**. The previous contents of these "any"s, including their **TypeCodes**, are destroyed by the **read_fixed_array** operation. Other "any"s in the **seq** parameter (if any) are left unchanged. No **TypeCode** information is read from the **DataInputStream**. If any of the fixed values read from the **DataInputStream** are incompatible with the **digits** and **scale** parameters, then a BadFixedValue exception is raised with the **offset** field set to a zero-origin ordinal number indicating the position of the first incorrect "any" within the subsequence of fixed values read from the stream.
 
 The stream representation of a fixed value is considered incompatible if its **digit** and **scale** values do not match the **digits** and **scale** values being used to read it from the stream.
 
@@ -3521,7 +3519,7 @@ There are two cases where a receiving context might want to access the run time 
 
     In order to provide that kind of service a call back object interface is defined. It may optionally be supported by the sending context (it can be seen as a service). If such a callback object is supported, its IOR may be added to an optional service context in the GIOP header passed from the sending context to the receiving context.
 
-    A service context tagged with the ServiceID **SendingContextRunTime** (see *Part 2 of this International Standard*) contains an encapsulation of the IOR for a **SendingContext::RunTime** object. Because ORBs are always free to skip a service context they don’t understand, this addition does not impact IIOP interoperability.
+    A service context tagged with the ServiceID **SendingContextRunTime** (see *Part 2 of this International Standard*) contains an encapsulation of the IOR for a **SendingContext::RunTime** object. Because ORBs are always free to skip a service context they don't understand, this addition does not impact IIOP interoperability.
 
 ```
 module SendingContext {
@@ -3555,9 +3553,9 @@ CORBA::RepositoryIdSeq bases(in CORBA::RepositoryId x);
 };
 ```
 
-Supporting the **CodeBase** interface for a given ORB run time is an issue of quality of service. The point here is that if the sending context does not support a **CodeBase,** then the receiving context will simply raise an exception with which the sending context had to be prepared to deal. There will always be cases where a receiving context will get a value type and won’t be able to interpret it because:
+Supporting the **CodeBase** interface for a given ORB run time is an issue of quality of service. The point here is that if the sending context does not support a **CodeBase,** then the receiving context will simply raise an exception with which the sending context had to be prepared to deal. There will always be cases where a receiving context will get a value type and won't be able to interpret it because:
 
-- It can’t get a legal implementation for it (even if it knows where it is, possibly due to security and/or resource access issues).
+- It can't get a legal implementation for it (even if it knows where it is, possibly due to security and/or resource access issues).
 - Its local version is so radically different that it cannot make sense out of the piece of state being provided.
 
 These two failure modes will be represented by the CORBA system exception NO_IMPLEMENT with identified minor codes, for a missing local value implementation and for incompatible versions (see [Standard Minor Exception Codes](#standard-minor-exception-codes)).
@@ -3602,18 +3600,18 @@ abstract interface foo {
 };
 ```
 
-**x**’s are always passed by reference.
+**x**'s are always passed by reference.
 
-**z**’s are passed as:
+**z**'s are passed as:
 
 - copied values if **foo** refers to an ordinary interface.
 - non-copied values if **foo** refers to a value type.
 
-**y**’s are passed as:
+**y**'s are passed as:
 
-- reference if their concrete type is an ordinary interface subtype of **AnAbstractInterfaceType** (registered with the ORB), no matter what **foo’s** concrete type is.
-- copied values if their concrete type is value and **foo**’s concrete type is ordinary interface.
-- non-copied values if their concrete type is value and **foo**’s concrete type is value.
+- reference if their concrete type is an ordinary interface subtype of **AnAbstractInterfaceType** (registered with the ORB), no matter what **foo's** concrete type is.
+- copied values if their concrete type is value and **foo**'s concrete type is ordinary interface.
+- non-copied values if their concrete type is value and **foo**'s concrete type is value.
 
 ## Usage Guidelines
 
@@ -3621,7 +3619,7 @@ Abstract interfaces are intended for situations where it cannot be known at comp
 
 ## Example
 
-For example, in a business application it is extremely common to need to display a list of objects of a given type, with some identifying attribute like account number and a translated text description such as “Savings Account.” A developer might define an interface such as **Describable** whose methods provide this information, and implement this interface on a wide range of types. This allows the method that displays items to take an argument of type **Describable** and query it for the necessary information. The **Describable** objects passed in to the **display** method may be either CORBA interface types (passed in as object references) or CORBA value types (passed in by value).
+For example, in a business application it is extremely common to need to display a list of objects of a given type, with some identifying attribute like account number and a translated text description such as "Savings Account." A developer might define an interface such as **Describable** whose methods provide this information, and implement this interface on a wide range of types. This allows the method that displays items to take an argument of type **Describable** and query it for the necessary information. The **Describable** objects passed in to the **display** method may be either CORBA interface types (passed in as object references) or CORBA value types (passed in by value).
 
 In this example, **Describable** is used as a polymorphic abstract type. No instances of type **Describable** exist, but many different instances have interfaces that support the **Describable** type abstraction. In C++, **Describable** would be an abstract base class; in Java, an interface. In statically typed languages, the compiler can check that the actual parameter type passed by callers of **display** is a valid subtype of **Describable** and therefore supports the methods defined by **Describable**. The **display** method can simply invoke the methods of **Describable** on the objects that it receives, without concern for any details of their implementation.
 
@@ -3651,23 +3649,23 @@ If **Describable** was defined as a regular interface instead of an abstract int
 
 ## Security Considerations
 
-Security considerations for abstract interfaces are similar to those for regular interfaces and values (see [Security Considerations](#security-considerations)). This is because an abstract interface formal parameter type allows either a regular interface (IOR) or a value to be passed. Likewise, an operation defined in an abstract interface can be implemented by either a regular interface (with “normal” security considerations) or by a value type (in which case it is a local call, not mediated by the ORB). The security implication of making the choice between these alternatives a runtime determination is that the programmer must ensure that for both alternatives, no security violations can occur. For example, a technique similar to that described in [Passing Values to Trusted Domains](#passing-values-to-trusted-domains) could be used to avoid inadvertently passing values outside a domain of trust.
+Security considerations for abstract interfaces are similar to those for regular interfaces and values (see [Security Considerations](#security-considerations)). This is because an abstract interface formal parameter type allows either a regular interface (IOR) or a value to be passed. Likewise, an operation defined in an abstract interface can be implemented by either a regular interface (with "normal" security considerations) or by a value type (in which case it is a local call, not mediated by the ORB). The security implication of making the choice between these alternatives a runtime determination is that the programmer must ensure that for both alternatives, no security violations can occur. For example, a technique similar to that described in [Passing Values to Trusted Domains](#passing-values-to-trusted-domains) could be used to avoid inadvertently passing values outside a domain of trust.
 
 ### Passing Values to Trusted Domains
 
-When a server passes an object reference, it can be sure that access control policies will apply to any attempt to access anything through that object reference. When the underlying object is passed as a value, the granularity and level/ semantics of access control are different. In the “by value” case, all the data for the object is passed, and method invocations on the passed object are local calls that are not mediated by the ORB. Whether the server wants to use the (potentially more permissive) pass by value access control or not could depend on the security domain, which is receiving the said object or object reference.
+When a server passes an object reference, it can be sure that access control policies will apply to any attempt to access anything through that object reference. When the underlying object is passed as a value, the granularity and level/ semantics of access control are different. In the "by value" case, all the data for the object is passed, and method invocations on the passed object are local calls that are not mediated by the ORB. Whether the server wants to use the (potentially more permissive) pass by value access control or not could depend on the security domain, which is receiving the said object or object reference.
 
 Consider the case where the server S has an object O that it is willing to pass only in the form of an object reference Or' to a domain Du that it does not trust, but is willing to pass the object by value Ow to another domain Ot that it trusts.
 
 This flexibility is not possible without abstract interfaces. Signatures would have to be written to either always pass references or always pass values, irrespective of the level of trust of the invocation target domain. However, abstract interfaces provide the necessary flexibility. The formal parameter type **MyType** can be declared as an abstract interface and the method invocation can be coded along the lines of **myExample->foo(security_check(myExample,mydata));**
 
-where the **security_check** function determines the level of trust of **myExample**’s domain and returns a regular interface subtype of **MyType** for untrusted domains and a value subtype of **MyType** for trusted domains. The rules for abstract interfaces will then pass the correct thing in both these cases.
+where the **security_check** function determines the level of trust of **myExample**'s domain and returns a regular interface subtype of **MyType** for untrusted domains and a value subtype of **MyType** for trusted domains. The rules for abstract interfaces will then pass the correct thing in both these cases.
 
 # Dynamic Invocation Interface
 
 ## Overview
 
-The Dynamic Invocation Interface (DII) describes the client’s side of the interface that allows dynamic creation and invocation of request to objects. All types defined in this clause are part of the CORBA module. DII allows dynamic creation and invocation of requests to objects. A client using this interface to send a request to an object obtains the same semantics as a client using the operation stub generated from the type specification.
+The Dynamic Invocation Interface (DII) describes the client's side of the interface that allows dynamic creation and invocation of request to objects. All types defined in this clause are part of the CORBA module. DII allows dynamic creation and invocation of requests to objects. A client using this interface to send a request to an object obtains the same semantics as a client using the operation stub generated from the type specification.
 
 A request consists of an object reference, an operation, and a list of parameters. The ORB applies the implementationhiding (encapsulation) principle to requests.
 
@@ -3723,7 +3721,7 @@ For most data types, **len** is the actual number of bytes that the value occupi
 | wchar| sizeof (CORBA_wchar)|
 | boolean| sizeof (char)|
 | octet| sizeof (CORBA_octet)|
-| string| strlen (string) /*does NOT include ‘\0’ byte!*/|
+| string| strlen (string) /*does NOT include ‘\0' byte!*/|
 | wstring| number of wide characters in string, not including wide null terminator |
 | enum E {};| sizeof (CORBA_enum)|
 | union U { };| sizeof (U)|
@@ -3744,7 +3742,7 @@ The specific usage of **Flags** in other contexts are described as part of the d
 
 ### Memory Usage
 
-The values for output argument data types that are unbounded strings or unbounded sequences are returned as pointers to dynamically allocated memory. In order to facilitate the freeing of all “out-arg memory,” the request routines provide a mechanism for grouping, or keeping track of, this memory. If so specified, out-arg memory is associated with the argument list passed to the create request routine. When the list is deleted, the associated out-arg memory will automatically be freed.
+The values for output argument data types that are unbounded strings or unbounded sequences are returned as pointers to dynamically allocated memory. In order to facilitate the freeing of all "out-arg memory," the request routines provide a mechanism for grouping, or keeping track of, this memory. If so specified, out-arg memory is associated with the argument list passed to the create request routine. When the list is deleted, the associated out-arg memory will automatically be freed.
 
 If the programmer chooses not to associate out-arg memory with an argument list, the programmer is responsible for freeing each out parameter using **CORBA_free()**, which is discussed in the *C Language Mapping* specification (*Mapping for Structure Types* sub clause).
 
@@ -3830,7 +3828,7 @@ Arguments may be associated with a request by passing in an argument list or by 
 
 If specified, the **arg_list** becomes associated with the request; until the **invoke** call has completed (or the request has been deleted), the ORB assumes that **arg_list** (and any values it points to) remains unchanged.
 
-When specifying an argument list, the **value** and **len** for each argument must be specified. An argument’s datatype, name, and usage flags (i.e., in, out, inout) may also be specified; if so indicated, arguments are validated for data type, order, name, and usage correctness against the set of arguments expected for the indicated operation.
+When specifying an argument list, the **value** and **len** for each argument must be specified. An argument's datatype, name, and usage flags (i.e., in, out, inout) may also be specified; if so indicated, arguments are validated for data type, order, name, and usage correctness against the set of arguments expected for the indicated operation.
 
 An implementation of the request services may relax the order constraint (and allow arguments to be specified out of order) by doing ordering based upon argument name.
 
@@ -3848,7 +3846,7 @@ If **OUT_LIST_MEMORY** is *not* specified, then each piece of out-arg memory rem
 
 The implicit object reference operations **non_existent**, **is_a, repository_id and get_interface** may be invoked using DII. No other implicit object reference operations may be invoked via DII.
 
-To create a request for any one of these allowed implicit object reference operations, **create_request** must be passed the name of the operation with a “**_**” prepended, in the parameter “operation.” For example to create a DII request for “**is_a**”, the name passed to **create_request** must be “**_is_a**.” If the name of an implicit operation that is not invocable through DII is passed to **create_request** with a “**_**” prepended, **create_request** shall raise a BAD_PARAM standard system exception with the standard minor code 32. For example, if “**_is_equivalent**” is passed to **create_request** as the “**operation**” parameter will cause **create_request** to raise the BAD_PARAM standard system exception with the standard minor code 32.  
+To create a request for any one of these allowed implicit object reference operations, **create_request** must be passed the name of the operation with a "**_**" prepended, in the parameter "operation." For example to create a DII request for "**is_a**", the name passed to **create_request** must be "**_is_a**." If the name of an implicit operation that is not invocable through DII is passed to **create_request** with a "**_**" prepended, **create_request** shall raise a BAD_PARAM standard system exception with the standard minor code 32. For example, if "**_is_equivalent**" is passed to **create_request** as the "**operation**" parameter will cause **create_request** to raise the BAD_PARAM standard system exception with the standard minor code 32.  
 
 ### add_arg
 
@@ -3864,7 +3862,7 @@ in Flags   arg_flags   // argument flags
 
 **add_arg** incrementally adds arguments to the request.
 
-For each argument, minimally its **value** and **len** must be specified. **len** is the length in octets, of the thing that the **value** parameter refers to. An argument’s data type, name, and usage flags (i.e., in, out, inout) may also be specified. If so indicated, arguments are validated for data type, order, name, and usage correctness against the set of arguments expected for the indicated operation.
+For each argument, minimally its **value** and **len** must be specified. **len** is the length in octets, of the thing that the **value** parameter refers to. An argument's data type, name, and usage flags (i.e., in, out, inout) may also be specified. If so indicated, arguments are validated for data type, order, name, and usage correctness against the set of arguments expected for the indicated operation.
 
 An implementation of the request services may relax the order constraint (and allow arguments to be specified out of order) by doing ordering based upon argument name.
 
@@ -3872,7 +3870,7 @@ The arguments added to the request become associated with the request and are as
 
 Arguments may be associated with a request by specifying them on the **Object::create_request** call or by adding them via calls to **add_arg**. Using both methods for specifying arguments for the same request is not supported.
 
-In addition to the argument modes defined in Common Data Structures, **arg_flags** may also take the flag value **IN_COPY_VALUE**. The argument passing flags defined in “Common Data Structures” may be used here to indicate the intended parameter passing mode of an argument.
+In addition to the argument modes defined in Common Data Structures, **arg_flags** may also take the flag value **IN_COPY_VALUE**. The argument passing flags defined in "Common Data Structures" may be used here to indicate the intended parameter passing mode of an argument.
 
 If the **IN_COPY_VALUE** flag is set, a copy of the argument value is made and used instead. This flag is ignored for inout and out arguments.
 
@@ -3937,17 +3935,17 @@ A request has an associated transaction context if the thread originating the re
 
 **sendp** initiates an operation according to the information in the Request and returns a reference to a
 
-**MessageRouting::PersistentRequest** as a **CORBA::Object**. As with **send**, the results of invocations made with **sendp** will be available once the caller uses **get_response** or **get_next_response**. The out parameters and return value must not be used before the operation is done. A new **CORBA::Request** may be constructed (in this same or a different process) and used to poll for the response to this request by calling **create_request**, properly associating the out arguments and return value with that request and then passing the **PersistentRequest** reference to the new Request’s **prepare** (described below). The caller can then invoke **get_response** or **get_next_response** to obtain the operation results.
+**MessageRouting::PersistentRequest** as a **CORBA::Object**. As with **send**, the results of invocations made with **sendp** will be available once the caller uses **get_response** or **get_next_response**. The out parameters and return value must not be used before the operation is done. A new **CORBA::Request** may be constructed (in this same or a different process) and used to poll for the response to this request by calling **create_request**, properly associating the out arguments and return value with that request and then passing the **PersistentRequest** reference to the new Request's **prepare** (described below). The caller can then invoke **get_response** or **get_next_response** to obtain the operation results.
 
 As with **send**, **sendc** may raise a standard system exception if a failure is detected before control is returned to the client, but this is not guaranteed. All other exceptions will be raised when **get_response** is called.
 
 ### prepare
 
-**prepare** is called to associate an initialized **CORBA::Request** with a previous operation that was initiated via **sendp**. The Request must be created and associated with the operation’s out arguments and return value prior to calling **prepare**. Once **prepare** has been called, it is as if that prepared Request was the one that actually had **sendp** used. Each Request is subject only to one of these operations, which puts it in a valid state for an invocation of **get_response**: **send**, **sendp**, **sendc**, or **prepare**. Invoking **prepare** on a Request that had previously been used for a send (or one of its variants) raises the standard system exception BAD_INV_ORDER. Invoking prepare with an object reference that was not previously returned from an invocation of **sendp** raises the standard system exception BAD_PARAM.
+**prepare** is called to associate an initialized **CORBA::Request** with a previous operation that was initiated via **sendp**. The Request must be created and associated with the operation's out arguments and return value prior to calling **prepare**. Once **prepare** has been called, it is as if that prepared Request was the one that actually had **sendp** used. Each Request is subject only to one of these operations, which puts it in a valid state for an invocation of **get_response**: **send**, **sendp**, **sendc**, or **prepare**. Invoking **prepare** on a Request that had previously been used for a send (or one of its variants) raises the standard system exception BAD_INV_ORDER. Invoking prepare with an object reference that was not previously returned from an invocation of **sendp** raises the standard system exception BAD_PARAM.
 
 ### sendc
 
-**sendc** initiates an operation according to the information in the Request. Unlike **send**, the results of invocations made with **sendc** will be available through the callback **Messaging::ReplyHandler** passed into **sendc** as a base **CORBA::Object**. For an invocation of operation “foo,” the “foo” or “foo_excep” methods of the ReplyHandler is invoked to receive the reply. See [Type-Specific ReplyHandler Mapping](#type-specific-replyhandler-mapping) for details of how the names of the operations to be invoked to return the reply are constructed, as well as the form of the argument lists for the reply invocations. A truly dynamic client can implement this **ReplyHandler** using the DSI. Specifying a nil **ReplyHandler** is equivalent to invoking **send** with a flag of **CORBA::INV_NO_RESPONSE**.
+**sendc** initiates an operation according to the information in the Request. Unlike **send**, the results of invocations made with **sendc** will be available through the callback **Messaging::ReplyHandler** passed into **sendc** as a base **CORBA::Object**. For an invocation of operation "foo," the "foo" or "foo_excep" methods of the ReplyHandler is invoked to receive the reply. See [Type-Specific ReplyHandler Mapping](#type-specific-replyhandler-mapping) for details of how the names of the operations to be invoked to return the reply are constructed, as well as the form of the argument lists for the reply invocations. A truly dynamic client can implement this **ReplyHandler** using the DSI. Specifying a nil **ReplyHandler** is equivalent to invoking **send** with a flag of **CORBA::INV_NO_RESPONSE**.
 
 As with **send**, **sendc** may raise a standard system exception if a failure is detected before control is returned to the client, but this is not guaranteed. All other exceptions will be passed to the **ReplyHandler**.
 
@@ -4015,9 +4013,9 @@ BAD_INV_ORDER with standard minor code 11. If concurrent calls to **get_next_res
 
 ## Polling
 
-There are two types of Polling model invocations that allow a client to proceed before the request finishes: The DII’s **send** (which supports deferred synchronous invocations) and the typed **sendp** variants of the interface stubs (which support both deferred synchronous and asynchronous invocations). This sub clause describes a single mechanism that allows a client to query or block on the completion of outstanding requests.
+There are two types of Polling model invocations that allow a client to proceed before the request finishes: The DII's **send** (which supports deferred synchronous invocations) and the typed **sendp** variants of the interface stubs (which support both deferred synchronous and asynchronous invocations). This sub clause describes a single mechanism that allows a client to query or block on the completion of outstanding requests.
 
-- For the typed polling model (**sendp**), a client invokes the request’s type-specific **Poller** to receive the response. This poll can either block (wait for the completion) or return immediately if the request isn’t finished yet, depending on the value of the first parameter. Alternately, a client can simply query whether the request has completed by using the generic non-blocking **CORBA::Pollable::is_ready( )** operation defined on the base interface that is inherited by all type-specific pollers. For the sake of efficiency, it must be possible to query or block on multiple async pollers in a single operation. To do this, it is necessary to identify precisely, which such pollers are to be polled.
+- For the typed polling model (**sendp**), a client invokes the request's type-specific **Poller** to receive the response. This poll can either block (wait for the completion) or return immediately if the request isn't finished yet, depending on the value of the first parameter. Alternately, a client can simply query whether the request has completed by using the generic non-blocking **CORBA::Pollable::is_ready( )** operation defined on the base interface that is inherited by all type-specific pollers. For the sake of efficiency, it must be possible to query or block on multiple async pollers in a single operation. To do this, it is necessary to identify precisely, which such pollers are to be polled.
 - A client might want to mix deferred typed and dynamic operations. Deferred DII (in some unholy combination of language mappings) has operations somewhat similar to those of the typed **Poller: ORB::poll_next_response** and **ORB::get_next_response**. It should be possible to mix the two kinds of polling: typed and dynamic.
 - Other potential happenings might occur that are susceptible to polling in current or future CORBA. This mechanism is designed for extensibility so that other ORB services can perform a poll as a part of the single poll operation described here.
 
@@ -4127,9 +4125,9 @@ The **get_ready_pollable** operation asks the **PollableSet** if any of its pote
 
 If the **PollableSet** contains no potential happenings, the NoPossiblePollable exception is raised. If an actual happening is returned, the **PollableSet** removes that happening from the set. For the typed **Poller**, removing the happening is necessary since its usefulness ends once the **Poller** completes. In the case of a DII happening, there may still be deferred requests outstanding; if this is the case, the client application must add the **DIIPollable** again to the **PollableSet**.
 
-When the **get_ready_pollable** operation blocks, the ORB has control of the thread and can process any work it has (such as receiving and dispatching requests through its Object Adapter). The **get_ready_pollable** operation can be used in an “event-style main loop” using **ORB::work_pending** and **ORB::perform_work**.
+When the **get_ready_pollable** operation blocks, the ORB has control of the thread and can process any work it has (such as receiving and dispatching requests through its Object Adapter). The **get_ready_pollable** operation can be used in an "event-style main loop" using **ORB::work_pending** and **ORB::perform_work**.
 
-If the ORB supports multiple threads, one thread may be blocking on a **PollableSet** while another is adding and removing potential happenings from the set. It is valid for the **PollableSet** to change dynamically while a **poll** is in progress. If another thread’s **PollableSet::remove** operation leaves the **PollableSet** empty, any blocked threads raise the NoPossiblePollable exception.
+If the ORB supports multiple threads, one thread may be blocking on a **PollableSet** while another is adding and removing potential happenings from the set. It is valid for the **PollableSet** to change dynamically while a **poll** is in progress. If another thread's **PollableSet::remove** operation leaves the **PollableSet** empty, any blocked threads raise the NoPossiblePollable exception.
 
 #### remove
 
@@ -4183,7 +4181,7 @@ void create_list (        //PIDL
 );
 ```
 
-This operation allocates a list and clears it for initial use. The specified count is a “hint” to help with the storage allocation. List items may be added to the list using the **add_item** routine. Items are added starting with the “**slot()**,” in the next available slot.
+This operation allocates a list and clears it for initial use. The specified count is a "hint" to help with the storage allocation. List items may be added to the list using the **add_item** routine. Items are added starting with the "**slot()**," in the next available slot.
 
 An **NVList** is a partially opaque structure. It may only be allocated via a call to **create_list**.
 
@@ -4205,7 +4203,7 @@ In addition to the argument modes defined in Common Data Structures, **item_flag
 
 If the **IN_COPY_VALUE** flag is set, a copy of the argument value is made and used instead.
 
-If a list structure is added as an item (e.g., a “sublist”), the **DEPENDENT_LIST** flag may be specified to indicate that the sublist should be freed when the parent list is freed.
+If a list structure is added as an item (e.g., a "sublist"), the **DEPENDENT_LIST** flag may be specified to indicate that the sublist should be freed when the parent list is freed.
 
 ### free
 
@@ -4248,11 +4246,11 @@ The list **free** operation is used to free the returned information.
 
 ## Introduction
 
-The Dynamic Skeleton Interface (DSI) allows dynamic handling of object invocations. That is, rather than being accessed through a skeleton that is specific to a particular operation, an object’s implementation is reached through an interface that provides access to the operation name and parameters in a manner analogous to the client side’s Dynamic Invocation Interface. Purely static knowledge of those parameters may be used, or dynamic knowledge (perhaps determined through an Interface Repository) may also be used, to determine the parameters.
+The Dynamic Skeleton Interface (DSI) allows dynamic handling of object invocations. That is, rather than being accessed through a skeleton that is specific to a particular operation, an object's implementation is reached through an interface that provides access to the operation name and parameters in a manner analogous to the client side's Dynamic Invocation Interface. Purely static knowledge of those parameters may be used, or dynamic knowledge (perhaps determined through an Interface Repository) may also be used, to determine the parameters.
 
 DSI is a way to deliver requests from an ORB to an object implementation that does not have compile-time knowledge of the type of the object it is implementing. This contrasts with the type-specific, IDL-based skeletons, but serves the same architectural role.
 
-DSI is the server side’s analogue to the client side’s Dynamic Invocation Interface (DII). Just as the implementation of an object cannot distinguish whether its client is using type-specific stubs or the DII, the client who invokes an object cannot determine whether the implementation is using a type-specific skeleton or the DSI to connect the implementation to the ORB.
+DSI is the server side's analogue to the client side's Dynamic Invocation Interface (DII). Just as the implementation of an object cannot distinguish whether its client is using type-specific stubs or the DII, the client who invokes an object cannot determine whether the implementation is using a type-specific skeleton or the DSI to connect the implementation to the ORB.
 
 ![Requests are delivered through skeletons, including dynamic ones](Images/figure12-1.svg)
 
@@ -4285,17 +4283,17 @@ module CORBA {
 
 The identity and/or reference of the target object of the invocation is provided by the object adapter and its language mapping. In the context of a bridge, the target object will typically be a proxy for an object in some other ORB.
 
-The **operation** attribute provides the identifier naming the operation being invoked; according to IDL’s rules, these names must be unique among all operations supported by the object’s “most-derived” interface. Note that the operation names for getting and setting attributes are ```_get_<attribute_name>``` and ```_set_<attribute_name>```, respectively. The operation attribute can be accessed by the DIR at any time.
+The **operation** attribute provides the identifier naming the operation being invoked; according to IDL's rules, these names must be unique among all operations supported by the object's "most-derived" interface. Note that the operation names for getting and setting attributes are ```_get_<attribute_name>``` and ```_set_<attribute_name>```, respectively. The operation attribute can be accessed by the DIR at any time.
 
-Operation parameter types will be specified, and “in” and “inout” argument values will be retrieved, with **arguments**. Unless it calls **set_exception**, the DIR must call **arguments** exactly once, even if the operation signature contains no parameters. Once **arguments** or **set_exception** has been called, calling **arguments** on the same **ServerRequest** will result in a BAD_INV_ORDER system exception with standard minor code 7. The DIR must pass in to **arguments** an **NVList** initialized with **TypeCodes** and **Flags** describing the parameter types for the operation, in the order in which they appear in the IDL specification (left to right). A potentially-different **NVList** will be returned from **arguments**, with the “in” and “inout” argument values supplied. If it does not call **set_exception**, the DIR must supply the returned **NVList** with return values for any “out” arguments before returning, and may also change the return values for any “inout” arguments.
+Operation parameter types will be specified, and "in" and "inout" argument values will be retrieved, with **arguments**. Unless it calls **set_exception**, the DIR must call **arguments** exactly once, even if the operation signature contains no parameters. Once **arguments** or **set_exception** has been called, calling **arguments** on the same **ServerRequest** will result in a BAD_INV_ORDER system exception with standard minor code 7. The DIR must pass in to **arguments** an **NVList** initialized with **TypeCodes** and **Flags** describing the parameter types for the operation, in the order in which they appear in the IDL specification (left to right). A potentially-different **NVList** will be returned from **arguments**, with the "in" and "inout" argument values supplied. If it does not call **set_exception**, the DIR must supply the returned **NVList** with return values for any "out" arguments before returning, and may also change the return values for any "inout" arguments.
 
-When the operation is not an attribute access, and the operation’s IDL definition contains a context expression, **ctx** will return the context information specified in IDL for the operation. Otherwise it will return a nil **Context** reference. Calling **ctx** before **arguments** has been called or after **ctx**, **set_result,** or **set_exception** has been called will result in a BAD_INV_ORDER system exception with standard minor code 8.
+When the operation is not an attribute access, and the operation's IDL definition contains a context expression, **ctx** will return the context information specified in IDL for the operation. Otherwise it will return a nil **Context** reference. Calling **ctx** before **arguments** has been called or after **ctx**, **set_result,** or **set_exception** has been called will result in a BAD_INV_ORDER system exception with standard minor code 8.
 
 The **set_result** operation is used to specify any return value for the call. Unless **set_exception** is called, if the invoked operation has a non-void result type, **set_result** must be called exactly once before the DIR returns. If the operation has a void result type, **set_result** may optionally be called once with an **Any** whose type is **tk_void**. Calling **set_result** before
 
 **arguments** has been called or after **set_result** or **set_exception** has been called will result in a BAD_INV_ORDER system exception with standard minor code 8. Calling **set_result** without having previously called ctx when the operation IDL contains a context expression will result in a MARSHAL system exception with standard minor code 2. If the **NVList** passed to arguments did not describe all parameters passed by the client, it may result in a MARSHAL system exception with standard minor code 3.
 
-The DIR may call **set_exception** at any time to return an exception to the client. The **Any** passed to **set_exception** must contain either a system exception or one of the user exceptions specified in the **raises** expression of the invoked operation’s IDL definition. Passing in an **Any** that does not contain an exception will result in a BAD_PARAM system exception with standard minor code 21. Passing in an unlisted user exception will result in either the DIR receiving a BAD_PARAM system exception with standard minor code 22 or in the client receiving an UNKNOWN system exception with standard minor code 1.
+The DIR may call **set_exception** at any time to return an exception to the client. The **Any** passed to **set_exception** must contain either a system exception or one of the user exceptions specified in the **raises** expression of the invoked operation's IDL definition. Passing in an **Any** that does not contain an exception will result in a BAD_PARAM system exception with standard minor code 21. Passing in an unlisted user exception will result in either the DIR receiving a BAD_PARAM system exception with standard minor code 22 or in the client receiving an UNKNOWN system exception with standard minor code 1.
 
 See each language mapping for a description of the memory management aspects of the parameters to the **ServerRequest** operations.
 
@@ -4303,11 +4301,11 @@ See each language mapping for a description of the memory management aspects of 
 
 Because DSI is defined in terms of a pseudo-object, special attention must be paid to it in the language mapping. This sub clause provides general information about mapping the Dynamic Skeleton Interface to programming languages. Each language provides its own mapping for DSI.
 
-### ServerRequest’s Handling of Operation Parameters
+### ServerRequest's Handling of Operation Parameters
 
-There is no requirement that a **ServerRequest** pseudo-object be usable as a general argument in IDL operations, or listed in “orb.idl.”
+There is no requirement that a **ServerRequest** pseudo-object be usable as a general argument in IDL operations, or listed in "orb.idl."
 
-The client-side memory management rules normally applied to pseudo-objects do not strictly apply to a ServerRequest’s handling of operation parameters. Instead, the memory associated with parameters follows the memory management rules applied to data passed from skeletons into statically typed implementation routines, and vice versa.
+The client-side memory management rules normally applied to pseudo-objects do not strictly apply to a ServerRequest's handling of operation parameters. Instead, the memory associated with parameters follows the memory management rules applied to data passed from skeletons into statically typed implementation routines, and vice versa.
 
 ### Registering Dynamic Implementation Routines
 
@@ -4317,13 +4315,13 @@ In an ORB implementation, the Dynamic Skeleton Interface is supported entirely t
 
 ## Overview
 
-An **any** can be passed to a program that doesn’t have any static information for the type of the **any** (code generated for the type by an IDL compiler has not been compiled with the object implementation). As a result, the object receiving the **any** does not have a portable method of using it.
+An **any** can be passed to a program that doesn't have any static information for the type of the **any** (code generated for the type by an IDL compiler has not been compiled with the object implementation). As a result, the object receiving the **any** does not have a portable method of using it.
 
 The facility presented here enables traversal of the data value associated with an **any** at runtime and extraction of the primitive constituents of the data value. This is especially helpful for writing powerful generic servers (bridges, event channels supporting filtering).
 
 Similarly, this facility enables the construction of an **any** at runtime, without having static knowledge of its type. This is especially helpful for writing generic clients (bridges, browsers, debuggers, user interface tools).
 
-Unless explicitly stated otherwise, all IDL presented in this *“Overview”* through *“Usage in C++ Language”* is part of the **DynamicAny** module.
+Unless explicitly stated otherwise, all IDL presented in this *"Overview"* through *"Usage in C++ Language"* is part of the **DynamicAny** module.
 
 **Any** values can be dynamically interpreted (traversed) and constructed through **DynAny** objects. A **DynAny** object is associated with a data value, which corresponds to a copy of the value inserted into an **any**.
 
@@ -4662,7 +4660,7 @@ A **DynAny** object can be created as a result of:
 
 A constructed **DynAny** object supports operations that enable the creation of new **DynAny** objects encapsulating access to the value of some constituent. **DynAny** objects also support the **copy** operation for creating new **DynAny** objects.
 
-In addition, **DynAny** objects can be created by invoking operations on the **DynAnyFactory** object. A reference to the **DynAnyFactory** object is obtained by calling **CORBA::ORB::resolve_initial_references** with the **identifier** parameter set to **“DynAnyFactory**.**”**
+In addition, **DynAny** objects can be created by invoking operations on the **DynAnyFactory** object. A reference to the **DynAnyFactory** object is obtained by calling **CORBA::ORB::resolve_initial_references** with the **identifier** parameter set to **"DynAnyFactory**.**"**
 
 ```
 local interface DynAnyFactory {
@@ -4890,9 +4888,9 @@ The **get_as_string** operation returns the value of the **DynEnum** as an IDL i
 
 The **set_as_string** operation sets the value of the **DynEnum** to the enumerated value whose IDL identifier is passed in the **value** parameter. If **value** contains a string that is not a valid IDL identifier for the corresponding enumerated type, the operation raises InvalidValue.
 
-The **get_as_ulong** operation returns the value of the **DynEnum** as the enumerated value’s ordinal value. Enumerators have ordinal values 0 to n--, as they appear from left to right in the corresponding IDL definition.
+The **get_as_ulong** operation returns the value of the **DynEnum** as the enumerated value's ordinal value. Enumerators have ordinal values 0 to n--, as they appear from left to right in the corresponding IDL definition.
 
-The **set_as_ulong** operation sets the value of the **DynEnum** as the enumerated value’s ordinal value. If **value** contains
+The **set_as_ulong** operation sets the value of the **DynEnum** as the enumerated value's ordinal value. If **value** contains
 
 a value that is outside the range of ordinal values for the corresponding enumerated type, the operation raises InvalidValue.
 
@@ -4948,7 +4946,7 @@ CORBA::TCKind current_member_kind()
 
 **NameValuePairSeq get_members();**
 
-The **get_members** operation returns a sequence of name/value pairs describing the name and the value of each member in the struct associated with a **DynStruct** object. The sequence contains members in the same order as the declaration order of members as indicated by the **DynStruct**’s **TypeCode**. The current position is not affected. The member names in the returned sequence will be empty strings if the **DynStruct**’s **TypeCode** does not contain member names.
+The **get_members** operation returns a sequence of name/value pairs describing the name and the value of each member in the struct associated with a **DynStruct** object. The sequence contains members in the same order as the declaration order of members as indicated by the **DynStruct**'s **TypeCode**. The current position is not affected. The member names in the returned sequence will be empty strings if the **DynStruct**'s **TypeCode** does not contain member names.
 
 ```
 void set_members(in NameValuePairSeq value)
@@ -4957,9 +4955,9 @@ void set_members(in NameValuePairSeq value)
 
 The **set_members** operation initializes the struct data value associated with a **DynStruct** object from a sequence of name value pairs. The operation sets the current position to zero if the passed sequences has non-zero length; otherwise, if an empty sequence is passed, the current position is set to -1.
 
-Members must appear in the **NameValuePairSeq** in the order in which they appear in the IDL specification of the struct. If one or more sequence elements have a type that is not equivalent to the **TypeCode** of the corresponding member, the operation raises TypeMismatch. If the passed sequence has a number of elements that disagrees with the number of members as indicated by the **DynStruct**’s **TypeCode**, the operation raises InvalidValue.
+Members must appear in the **NameValuePairSeq** in the order in which they appear in the IDL specification of the struct. If one or more sequence elements have a type that is not equivalent to the **TypeCode** of the corresponding member, the operation raises TypeMismatch. If the passed sequence has a number of elements that disagrees with the number of members as indicated by the **DynStruct**'s **TypeCode**, the operation raises InvalidValue.
 
-If member names are supplied in the passed sequence, they must either match the corresponding member name in the **DynStruct**’s **TypeCode** or must be empty strings, otherwise, the operation raises TypeMismatch. Members must be supplied in the same order as indicated by the **DynStruct**’s **TypeCode**. (The operation makes no attempt to assign member values based on member names.)
+If member names are supplied in the passed sequence, they must either match the corresponding member name in the **DynStruct**'s **TypeCode** or must be empty strings, otherwise, the operation raises TypeMismatch. Members must be supplied in the same order as indicated by the **DynStruct**'s **TypeCode**. (The operation makes no attempt to assign member values based on member names.)
 
 The **get_members_as_dyn_any** and **set_members_as_dyn_any** operations have the same semantics as their **Any** counterparts, but accept and return values of type **DynAny** instead of **Any**.
 
@@ -5004,7 +5002,7 @@ void set_discriminator(in DynAny d)
  raises(TypeMismatch);
 ```
 
-The **set_discriminator** operation sets the discriminator of the **DynUnion** to the specified value. If the **TypeCode** of the **d** parameter is not equivalent to the **TypeCode** of the union’s discriminator, the operation raises TypeMismatch.
+The **set_discriminator** operation sets the discriminator of the **DynUnion** to the specified value. If the **TypeCode** of the **d** parameter is not equivalent to the **TypeCode** of the union's discriminator, the operation raises TypeMismatch.
 
 Setting the discriminator to a value that is consistent with the currently active union member does not affect the currently active member. Setting the discriminator to a value that is inconsistent with the currently active member deactivates the member and activates the member that is consistent with the new discriminator value (if there is a member for that value) by initializing the member to its default value.
 
@@ -5022,22 +5020,22 @@ void set_to_no_active_member()
  raises(TypeMismatch);
 ```
 
-The **set_to_no_active_member** operation sets the discriminator to a value that does not correspond to any of the union’s case labels; it sets the current position to zero and causes **component_count** to return 1. Calling **set_to_no_active_member** on a union that has an explicit **default** case or on a union that uses the entire range of discriminator values for explicit **case** labels raises TypeMismatch.
+The **set_to_no_active_member** operation sets the discriminator to a value that does not correspond to any of the union's case labels; it sets the current position to zero and causes **component_count** to return 1. Calling **set_to_no_active_member** on a union that has an explicit **default** case or on a union that uses the entire range of discriminator values for explicit **case** labels raises TypeMismatch.
 
 ```boolean has_no_active_member();```
 
-The **has_no_active_member** operation returns true if the union has no active member (that is, the union’s value consists solely of its discriminator because the discriminator has a value that is not listed as an explicit **case** label). Calling this operation on a union that has a **default** case returns false. Calling this operation on a union that uses the entire range of discriminator values for explicit **case** labels returns false.
+The **has_no_active_member** operation returns true if the union has no active member (that is, the union's value consists solely of its discriminator because the discriminator has a value that is not listed as an explicit **case** label). Calling this operation on a union that has a **default** case returns false. Calling this operation on a union that uses the entire range of discriminator values for explicit **case** labels returns false.
 
 ```CORBA::TCKind discriminator_kind();```
 
-The **discriminator_kind** operation returns the **TCKind** value of the discriminator’s **TypeCode**.
+The **discriminator_kind** operation returns the **TCKind** value of the discriminator's **TypeCode**.
 
 ```
 CORBA::TCKind member_kind()
  raises(InvalidValue);
 ```
 
-The **member_kind** operation returns the **TCKind** value of the currently active member’s **TypeCode**. Calling this operation on a union that does not have a currently active member raises InvalidValue.
+The **member_kind** operation returns the **TCKind** value of the currently active member's **TypeCode**. Calling this operation on a union that does not have a currently active member raises InvalidValue.
 
 ```
 FieldName member_name()
@@ -5051,11 +5049,11 @@ FieldName member_name()
  raises(InvalidValue);
 ```
 
-The **member_name** operation returns the name of the currently active member. If the union’s **TypeCode** does not contain a member name for the currently active member, the operation returns an empty string. Calling **member_name** on a union without an active member raises InvalidValue.
+The **member_name** operation returns the name of the currently active member. If the union's **TypeCode** does not contain a member name for the currently active member, the operation returns an empty string. Calling **member_name** on a union without an active member raises InvalidValue.
 
 ```boolean is_set_to_default_member();```
 
-The **is_set_to_default_member** operation returns TRUE if a union has an explicit default label and the discriminator value does not match any of the union’s other case labels.
+The **is_set_to_default_member** operation returns TRUE if a union has an explicit default label and the discriminator value does not match any of the union's other case labels.
 
 ### The DynSequence Interface
 
@@ -5139,7 +5137,7 @@ void set_elements(in DynAnySeq value)
  raises(TypeMismatch, InvalidValue);
 ```
 
-The **set_elements** operation sets the **DynArray** to contain the passed elements. If the sequence does not contain the same number of elements as the array dimension, the operation raises InvalidValue. If one or more elements have a type that is inconsistent with the **DynArray**’s **TypeCode**, the operation raises TypeMismatch.
+The **set_elements** operation sets the **DynArray** to contain the passed elements. If the sequence does not contain the same number of elements as the array dimension, the operation raises InvalidValue. If one or more elements have a type that is inconsistent with the **DynArray**'s **TypeCode**, the operation raises TypeMismatch.
 
 The **get_elements_as_dyn_any** and **set_elements_as_dyn_any** operations have the same semantics as their **Any** counterparts, but accept and return values of type **DynAny** instead of **Any**.
 
@@ -5192,7 +5190,7 @@ local interface DynValue : DynValueCommon {
 };
 ```
 
-The **DynValue** interface can represent both null and non-null valuetypes. For a **DynValue** representing a non-null valuetype, the **DynValue**’s components comprise the public and private members of the valuetype, including those inherited from concrete base valuetypes, in the order of definition. A **DynValue** representing a null valuetype has no components and a current position of **-1**.
+The **DynValue** interface can represent both null and non-null valuetypes. For a **DynValue** representing a non-null valuetype, the **DynValue**'s components comprise the public and private members of the valuetype, including those inherited from concrete base valuetypes, in the order of definition. A **DynValue** representing a null valuetype has no components and a current position of **-1**.
 
 The remaining operations on the **DynValue** interface generally have equivalent semantics to the same operations on **DynStruct**. When invoked on a **DynValue** representing a null valuetype, **get_members** and
 
@@ -5345,7 +5343,7 @@ return success;
 
 The Interface Repository is the component of the ORB that provides persistent storage of interface definitions—it manages and provides access to a collection of object definitions specified in IDL.
 
-An ORB provides distributed access to a collection of objects using the objects’ publicly defined interfaces specified in IDL. The Interface Repository provides for the storage, distribution, and management of a collection of related objects’ interface definitions.
+An ORB provides distributed access to a collection of objects using the objects' publicly defined interfaces specified in IDL. The Interface Repository provides for the storage, distribution, and management of a collection of related objects' interface definitions.
 
 For an ORB to correctly process requests, it must have access to the definitions of the objects it is handling. Object definitions can be made available to an ORB in one of two forms:
 
@@ -5375,7 +5373,7 @@ In addition, the interface repository stores constant values, which might be use
 
 The Interface Repository uses modules as a way to group interfaces and to navigate through those groups by name. Modules can contain constants, typedefs, exceptions, interface/ component/home definitions, and other modules. Modules may, for example, correspond to the organization of IDL definitions. They may also be used to represent organizations defined for administration or other purposes.
 
-The Interface Repository consists of a set of *interface repository objects* that represent the information in it. There are operations that operate on this apparent object structure. It is an implementation’s choice whether these objects exist persistently or are created when referenced in an operation on the repository. There are also operations that extract information in an efficient form, obtaining a block of information that describes a whole interface or a whole operation.
+The Interface Repository consists of a set of *interface repository objects* that represent the information in it. There are operations that operate on this apparent object structure. It is an implementation's choice whether these objects exist persistently or are created when referenced in an operation on the repository. There are also operations that extract information in an efficient form, obtaining a block of information that describes a whole interface or a whole operation.
 
 An ORB may have access to multiple Interface Repositories. This may occur because:
 
@@ -5412,7 +5410,7 @@ A coherent repository is one whose contents can be expressed as a valid collecti
 
 Replication is one technique to increase the availability and performance of a shared database. It is likely that the same interface information will be stored in multiple repositories in a computing environment. Using repository IDs, the repositories can establish the identity of the interfaces and other information across the repositories.
 
-Multiple repositories might also be used to insulate production environments from development activity. Developers might be permitted to make arbitrary updates to their repositories, but administrators may control updates to widely used repositories. Some repository implementations might permit sharing of information, for example, several developers’ repositories may refer to parts of a shared repository. Other repository implementations might instead copy the common information. In any case, the result should be a repository facility that creates the impression of a single, coherent repository.
+Multiple repositories might also be used to insulate production environments from development activity. Developers might be permitted to make arbitrary updates to their repositories, but administrators may control updates to widely used repositories. Some repository implementations might permit sharing of information, for example, several developers' repositories may refer to parts of a shared repository. Other repository implementations might instead copy the common information. In any case, the result should be a repository facility that creates the impression of a single, coherent repository.
 
 The interface repository itself cannot make all repositories have coherent information, and it may be possible to enter information that does not make sense. The repository will report errors that it detects (e.g., defining two attributes with the same name) but might not report all errors, for example, adding an attribute to a base interface may or may not detect a name conflict with a derived interface. Despite these limitations, the expectation is that a combination of conventions, administrative controls, and tools that add information to the repository will work to create a coherent view of the repository information.
 
@@ -5476,11 +5474,11 @@ Information about the entities that are managed in an Interface Repository is ma
 
 The interface specifications for each *interface repository object* lists the attributes maintained by that object (see [Interface Repository Interfaces](#interface-repository-interfaces)). Many of these attributes correspond directly to IDL statements. An implementation can choose to maintain additional attributes to facilitate managing the Repository or to record additional (proprietary) information about an interface. Implementations that extend the IR interfaces shall do so by deriving new interfaces, not by modifying the standard interfaces.
 
-The *CORBA* specification defines a minimal set of operations for *interface repository objects*. Additional operations that an implementation of the Interface Repository may provide could include operations that provide for the versioning of entities and for the reverse compilation of specifications (i.e., the generation of a file containing an object’s IDL specification).
+The *CORBA* specification defines a minimal set of operations for *interface repository objects*. Additional operations that an implementation of the Interface Repository may provide could include operations that provide for the versioning of entities and for the reverse compilation of specifications (i.e., the generation of a file containing an object's IDL specification).
 
 ### Structure and Navigation of the Interface Repository
 
-The definitions in the Interface Repository are structured as a set of *interface repository objects*. These objects are structured the same way definitions are structured—some objects (definitions) “contain” other objects.
+The definitions in the Interface Repository are structured as a set of *interface repository objects*. These objects are structured the same way definitions are structured—some objects (definitions) "contain" other objects.
 
 The containment relationships for the *interface repository objects* types in the Interface Repository are shown in [Interface Repository Object Containment](Images/figure14-2.svg)
 
@@ -5574,11 +5572,11 @@ module CORBA {
 
 **Identifiers** are the simple names that identify modules, interfaces, components, homes, value and event types, value members, value boxes, constants, typedefs, exceptions, attributes, operations, ports, and native types. They correspond exactly to IDL identifiers. An **Identifier** is not necessarily unique within an entire Interface Repository; it is unique only within a particular **Repository,** **ModuleDef**, **InterfaceDef**, **ComponentDef**, **HomeDef**, **ValueDef** , **EventDef**, **OperationDef, FactoryDef**, or **FinderDef**.
 
-A **ScopedName** is a name made up of one or more **Identifiers** separated by the characters “::”. They correspond to IDL scoped names.
+A **ScopedName** is a name made up of one or more **Identifiers** separated by the characters "::". They correspond to IDL scoped names.
 
-An *absolute* **ScopedName** is one that begins with “::” and unambiguously identifies a definition in a **Repository**. An *absolute* **ScopedName** in a **Repository** corresponds to a *global name* in an IDL file. A *relative* **ScopedName** does not begin with “**::**” and must be resolved relative to some context.
+An *absolute* **ScopedName** is one that begins with "::" and unambiguously identifies a definition in a **Repository**. An *absolute* **ScopedName** in a **Repository** corresponds to a *global name* in an IDL file. A *relative* **ScopedName** does not begin with "**::**" and must be resolved relative to some context.
 
-A **RepositoryId** is an identifier used to uniquely and globally identify a module, interface, component, home, value type, event type, value member, value box, native type, constant, typedef, exception, attribute, or operation. As **RepositoryId**s are defined as strings, they can be manipulated (e.g., copied and compared) using a language binding’s string manipulation routines.
+A **RepositoryId** is an identifier used to uniquely and globally identify a module, interface, component, home, value type, event type, value member, value box, native type, constant, typedef, exception, attribute, or operation. As **RepositoryId**s are defined as strings, they can be manipulated (e.g., copied and compared) using a language binding's string manipulation routines.
 
 A **DefinitionKind** identifies the type of an IR object.
 
@@ -5651,25 +5649,25 @@ An object that is contained by another object has an **id** attribute that ident
 
 **Contained** objects also have a **defined_in** attribute that identifies the **Container** within which they are defined. Objects can be contained either because they are defined within the containing object (for example, an interface is defined within a module) or because they are inherited by the containing object (for example, an operation may be contained by an interface because the interface inherits the operation from another interface). If an object is contained through inheritance, the **defined_in** attribute identifies the **InterfaceDef** or **ValueDef** from which the object is inherited.
 
-The **absolute_name** attribute is an absolute **ScopedName** that identifies a **Contained** object uniquely within its enclosing **Repository**. If this object’s **defined_in** attribute references a **Repository**, the **absolute_name** is formed by concatenating the string “::” and this object’s **name** attribute. Otherwise, the **absolute_name** is formed by concatenating the **absolute_name** attribute of the object referenced by this object’s **defined_in** attribute, the string “**::**”, and this object’s **name** attribute.
+The **absolute_name** attribute is an absolute **ScopedName** that identifies a **Contained** object uniquely within its enclosing **Repository**. If this object's **defined_in** attribute references a **Repository**, the **absolute_name** is formed by concatenating the string "::" and this object's **name** attribute. Otherwise, the **absolute_name** is formed by concatenating the **absolute_name** attribute of the object referenced by this object's **defined_in** attribute, the string "**::**", and this object's **name** attribute.
 
-The **containing_repository** attribute identifies the **Repository** that is eventually reached by recursively following the object’s **defined_in** attribute.
+The **containing_repository** attribute identifies the **Repository** that is eventually reached by recursively following the object's **defined_in** attribute.
 
 The **within** operation returns the list of objects that contain the object. If the object is an interface or module it can be contained only by the object that defines it. Other objects can be contained by the objects that define them and by the objects that inherit them.
 
-The **describe** operation returns a structure containing information about the interface. The description structure associated with each interface is provided below with the interface’s definition. The kind of definition described by name of the structure returned is provided with the returned structure. The **kind** field of the returned **Description** struct shall give the **DefinitionKind** for the most derived type of the object. For example, if the **describe** operation is invoked on an attribute object, the **kind** field contains **dk_Attribute** **name** field contains “AttributeDescription” and the **value** field contains an **any**, which contains the **AttributeDescription** structure. The **kind** field in this must contain **dk_attribute** and not the kind of any **IRObject** from which the **attribute** object is derived. For example returning **dk_all** would be an error.
+The **describe** operation returns a structure containing information about the interface. The description structure associated with each interface is provided below with the interface's definition. The kind of definition described by name of the structure returned is provided with the returned structure. The **kind** field of the returned **Description** struct shall give the **DefinitionKind** for the most derived type of the object. For example, if the **describe** operation is invoked on an attribute object, the **kind** field contains **dk_Attribute** **name** field contains "AttributeDescription" and the **value** field contains an **any**, which contains the **AttributeDescription** structure. The **kind** field in this must contain **dk_attribute** and not the kind of any **IRObject** from which the **attribute** object is derived. For example returning **dk_all** would be an error.
 
 #### Write Interface
 
-Setting the **id** attribute changes the global identity of this definition. A BAD_PARAM exception is raised with minor code 2 if an object with the specified **id** attribute already exists within this object’s **Repository**.
+Setting the **id** attribute changes the global identity of this definition. A BAD_PARAM exception is raised with minor code 2 if an object with the specified **id** attribute already exists within this object's **Repository**.
 
-Setting the **name** attribute changes the identity of this definition within its **Container**. A BAD_PARAM exception is raised with minor code 1 if an object with the specified **name** attribute already exists within this object’s **Container**. The **absolute_name** attribute is also updated, along with any other attributes that reflect the name of the object. If this object is a **Container**, the **absolute_name** attribute of any objects it contains are also updated.
+Setting the **name** attribute changes the identity of this definition within its **Container**. A BAD_PARAM exception is raised with minor code 1 if an object with the specified **name** attribute already exists within this object's **Container**. The **absolute_name** attribute is also updated, along with any other attributes that reflect the name of the object. If this object is a **Container**, the **absolute_name** attribute of any objects it contains are also updated.
 
 The **move** operation atomically removes this object from its current **Container**, and adds it to the **Container** specified by **new_container** must satisfy the following conditions:
 
 - It must be in the same **Repository.** If it is not, then BAD_PARAM exception is raised with minor code 4.
-- It must be capable of containing this object’s type (see [Structure and Navigation of the Interface Repository](#structure-and-navigation-of-the-interface-repository)). If it is not, then BAD_PARAM exception is raised with minor code 4.
-- It must not already contain an object with this object’s name (unless multiple versions are supported by the IR). If this condition is not satisfied, then BAD_PARAM exception is raised with minor code 3.
+- It must be capable of containing this object's type (see [Structure and Navigation of the Interface Repository](#structure-and-navigation-of-the-interface-repository)). If it is not, then BAD_PARAM exception is raised with minor code 4.
+- It must not already contain an object with this object's name (unless multiple versions are supported by the IR). If this condition is not satisfied, then BAD_PARAM exception is raised with minor code 3.
 
 The **name** attribute is changed to **new_name**, and the **version** attribute is changed to **new_version**.
 
@@ -5831,13 +5829,13 @@ ExtValueDef create_ext_value (
 
 #### Read Interface
 
-The **lookup** operation locates a definition relative to this container given a scoped name using IDL’s name scoping rules. An absolute scoped name (beginning with “::”) locates the definition relative to the enclosing **Repository**. If no object is found, a nil object reference is returned.
+The **lookup** operation locates a definition relative to this container given a scoped name using IDL's name scoping rules. An absolute scoped name (beginning with "::") locates the definition relative to the enclosing **Repository**. If no object is found, a nil object reference is returned.
 
 The **contents** operation returns the list of objects directly contained by or inherited into the object. The operation is used to navigate through the hierarchy of objects. Starting with the Repository object, a client uses this operation to list all of the objects contained by the Repository, all of the objects contained by the modules within the Repository, and then all of the interfaces and value types within a specific module, and so on.
 
 **limit_type**
 
-If limit_type is set to dk_all “all,” objects of all interface types are returned. For example, if this is an InterfaceDef, the attribute, operation, and exception objects are all returned. If limit_type is set to a specific interface, only objects of that interface type are returned. For example, only attribute objects are returned if limit_type is set to dk_Attribute “AttributeDef.”
+If limit_type is set to dk_all "all," objects of all interface types are returned. For example, if this is an InterfaceDef, the attribute, operation, and exception objects are all returned. If limit_type is set to a specific interface, only objects of that interface type are returned. For example, only attribute objects are returned if limit_type is set to dk_Attribute "AttributeDef."
 
 **exclude_inherited**
 
@@ -5855,7 +5853,7 @@ Controls whether the lookup is constrained to the object the operation is invoke
 
 Setting levels_to_search to -1 searches the current object and all contained objects. Setting levels_to_search to 1 searches only the current object. Use of values of levels_to_search of 0 or of negative numbers other than 1 is undefined.
 
-The describe_contents operation combines the contents operation and the describe operation. For each object returned by the contents operation, the description of the object is returned (i.e., the object’s describe operation is invoked and the results returned).
+The describe_contents operation combines the contents operation and the describe operation. For each object returned by the contents operation, the description of the object is returned (i.e., the object's describe operation is invoked and the results returned).
 
 **max_returned_objs**
 
@@ -5967,7 +5965,7 @@ The **get_primitive** operation returns a reference to a **PrimitiveDef** (see [
 
 #### Write Interface
 
-The five ```create_<type>``` operations that create new IR objects defining anonymous types. As these interfaces are not derived from **Contained**, it is the caller’s responsibility to invoke **destroy** on the returned object if it is not successfully used in creating a definition that is derived from **Contained**. Each anonymous type definition must be used in defining exactly one other object.
+The five ```create_<type>``` operations that create new IR objects defining anonymous types. As these interfaces are not derived from **Contained**, it is the caller's responsibility to invoke **destroy** on the returned object if it is not successfully used in creating a definition that is derived from **Contained**. Each anonymous type definition must be used in defining exactly one other object.
 
 1. The **create_string** operation returns a new **StringDef** with the specified **bound**, which must be non-zero. The **get_primitive** operation is used for unbounded strings.
 2. The **create_wstring** operation returns a new **WstringDef** with the specified **bound**, which must be non-zero. The **get_primitive** operation is used for unbounded strings.
@@ -6019,7 +6017,7 @@ struct ConstantDescription {
 
 The **type** attribute specifies the **TypeCode** describing the type of the constant. The type of a constant must be one of the primitive types allowed in constant declarations (see [Constant Declaration](#constant-declaration)). The **type_def** attribute identifies the definition of the type of the constant.
 
-The **value** attribute contains the value of the constant, not the computation of the value (e.g., the fact that it was defined as “1+2”).
+The **value** attribute contains the value of the constant, not the computation of the value (e.g., the fact that it was defined as "1+2").
 
 The **describe** operation for a **ConstantDef** object returns a **ConstantDescription**.
 
@@ -6105,7 +6103,7 @@ interface UnionDef : TypedefDef, Container {
 
 #### Read Interface
 
-The **discriminator_type** and **discriminator_type_def** attributes describe and identify the union’s discriminator type.
+The **discriminator_type** and **discriminator_type_def** attributes describe and identify the union's discriminator type.
 
 The **members** attribute contains a description of each union member. The **label** of each **UnionMemberDescription** is a distinct value of the **discriminator_type**. Adjacent members can have the same **name**. Members with the same **name** must also have the same **type**. A **label** with type **octet** and value 0 indicates the default union member.
 
@@ -6446,7 +6444,7 @@ The **params** attribute describes the parameters of the operation. It is a sequ
 
 The order of the **ParameterDescription**s in the sequence is significant. The **name** member of each structure provides the parameter name. The **type** member is a **TypeCode** describing the type of the parameter. The **type_def** member identifies the definition of the type of the parameter. The **mode** member indicates whether the parameter is an in, out, or inout parameter.
 
-The operation’s **mode** is either oneway (i.e., no output is returned) or normal.
+The operation's **mode** is either oneway (i.e., no output is returned) or normal.
 
 The **contexts** attribute specifies the list of context identifiers that apply to the operation.
 
@@ -6891,7 +6889,7 @@ The **is_abstract** attribute is **TRUE** if the value is an abstract value type
 
 The **is_custom** attribute is **TRUE** if the value uses custom marshaling.
 
-The **is_truncatable** attribute is **TRUE** if the value inherits “safely” (i.e., supports truncation) from another value.
+The **is_truncatable** attribute is **TRUE** if the value inherits "safely" (i.e., supports truncation) from another value.
 
 The **is_a** operation returns **TRUE** if the value on which it is invoked either is identical to or inherits, directly or indirectly, from the interface or value identified by its **id** parameter or if the value of **id** is **IDL:omg.org/CORBA/ ValueBase:1.0.** Otherwise it returns **FALSE**.
 
@@ -6989,7 +6987,7 @@ The **create_ext_attribute** operation returns a new **ExtAttributeDef** contain
 
 ### ValueBoxDef
 
-A **ValueBoxDef** object represents a value box definition. It merely identifies the IDL **type_def** that is being “boxed.”
+A **ValueBoxDef** object represents a value box definition. It merely identifies the IDL **type_def** that is being "boxed."
 
 ```
 module CORBA {
@@ -7439,7 +7437,7 @@ The **params** attribute describes the parameters of the operation. It is a sequ
 
 The order of the **ParameterDescription**s in the sequence is significant. The **name** member of each structure provides the parameter name. The **type** member is a **TypeCode** describing the type of the parameter. The **type_def** member identifies the definition of the type of the parameter. The **mode** member indicates whether the parameter is an in, out, or inout parameter. For **FactoryDef** the value of mode for all parameters is **PARAM_IN**.
 
-The operation’s **mode** is always **normal** for **FactoryDef**.
+The operation's **mode** is always **normal** for **FactoryDef**.
 
 The **kind** attribute is always **OP_IDL** for **FactoryDef**.
 
@@ -7477,7 +7475,7 @@ The **params** attribute describes the parameters of the operation. It is a sequ
 
 The order of the **ParameterDescription**s in the sequence is significant. The **name** member of each structure provides the parameter name. The **type** member is a **TypeCode** describing the type of the parameter. The **type_def** member identifies the definition of the type of the parameter. The **mode** member indicates whether the parameter is an in, out, or inout parameter. For **FinderDef** the value of mode for all parameters is **PARAM_IN**.
 
-The operation’s **mode** is always **normal** for **FinderDef**.
+The operation's **mode** is always **normal** for **FinderDef**.
 
 The **kind** attribute is always **OP_IDL** for **FinderDef**.
 
@@ -7586,7 +7584,7 @@ A **HomeDef** used as a **Container** may only contain **TypedefDef** (including
 
 **RepositoryId**s may be associated with IDL definitions in a variety of ways. Installation tools might generate them, they might be defined with pragmas in IDL source, or they might be supplied with the package to be installed. Ensuring consistency of **RepositoryId**s with the IDL source or the IR contents is the responsibility of the programmer allocating **Repositoryid**s.
 
-The format of the id is a short format name followed by a colon (“:”) followed by characters according to the format. This specification defines four formats:
+The format of the id is a short format name followed by a colon (":") followed by characters according to the format. This specification defines four formats:
 
 1. one derived from IDL names,
 2. one that uses Java class names and Java serialization version UIDs,
@@ -7605,11 +7603,11 @@ The version and prefix pragmas only affect default repository IDs that are gener
 
 The IDL format for **RepositoryIds** primarily uses IDL scoped names to distinguish between definitions. It also includes an optional unique prefix, and major and minor version numbers.
 
-The **RepositoryId** consists of three components, separated by colons, (“:”)
+The **RepositoryId** consists of three components, separated by colons, (":")
 
-1. The first component is the format name, “IDL.”
-2. (".").The second component is a list of identifiers, separated by “/” characters. These identifiers are arbitrarily long sequences of alphabetic, digit, underscore (“*”), hyphen (“-”), and period (“.”) characters. Typically, the first identifier is a unique prefix, and the rest are the IDL Identifiers that make up the scoped name of the definition. The second component shall not contain a trailing slash ("/") and it shall not begin with the characters underscore ("*"), hyphen ("-"), or period (".").
-3. The third component is made up of major and minor version numbers, in decimal format, separated by a “.”. When two interfaces have **RepositoryId**s differing only in minor version number it can be assumed that the definition with the higher version number is upwardly compatible with (i.e., can be treated as derived from) the one with the lower minor version number.
+1. The first component is the format name, "IDL."
+2. (".").The second component is a list of identifiers, separated by "/" characters. These identifiers are arbitrarily long sequences of alphabetic, digit, underscore ("*"), hyphen ("-"), and period (".") characters. Typically, the first identifier is a unique prefix, and the rest are the IDL Identifiers that make up the scoped name of the definition. The second component shall not contain a trailing slash ("/") and it shall not begin with the characters underscore ("*"), hyphen ("-"), or period (".").
+3. The third component is made up of major and minor version numbers, in decimal format, separated by a ".". When two interfaces have **RepositoryId**s differing only in minor version number it can be assumed that the definition with the higher version number is upwardly compatible with (i.e., can be treated as derived from) the one with the lower minor version number.
 
 ### RMI Hashed Format
 
@@ -7621,7 +7619,7 @@ An RMI Hashed **RepositoryId** consists of either three or four components, sepa
 
 ```RMI: <class name> : <hash code> [ : <serialization version UID> ]```
 
-The class name is a Java class name as returned by the **getName** method of **java.lang.Class**. Any characters not in *ISO Latin 1* are replaced by “**\\U**” followed by the 4 hexadecimal characters (in upper case) representing the *Unicode* value.
+The class name is a Java class name as returned by the **getName** method of **java.lang.Class**. Any characters not in *ISO Latin 1* are replaced by "**\\U**" followed by the 4 hexadecimal characters (in upper case) representing the *Unicode* value.
 
 For classes that do not implement **java.io.Serializable**, and for interfaces, the hash code is always zero, and the **RepositoryID** does not contain a *serial version UID*.
 
@@ -7667,11 +7665,11 @@ A conforming implementation that uses this format shall implement the standard h
 
 ### DCE UUID Format
 
-DCE UUID format **RepositoryId**s start with the characters “DCE:” and are followed by the printable form of the UUID, a colon, and a decimal minor version number, for example: “DCE:700dc518-0110-11ce-ac8f-0800090b5d3e:1.”
+DCE UUID format **RepositoryId**s start with the characters "DCE:" and are followed by the printable form of the UUID, a colon, and a decimal minor version number, for example: "DCE:700dc518-0110-11ce-ac8f-0800090b5d3e:1."
 
 ### LOCAL Format
 
-Local format **RepositoryId**s start with the characters “LOCAL:” and are followed by an arbitrary string. Local format IDs are not intended for use outside a particular repository, and thus do not need to conform to any particular convention. Local IDs that are just consecutive integers might be used within a development environment to have a very cheap way to manufacture the IDs while avoiding conflicts with well-known interfaces.
+Local format **RepositoryId**s start with the characters "LOCAL:" and are followed by an arbitrary string. Local format IDs are not intended for use outside a particular repository, and thus do not need to conform to any particular convention. Local IDs that are just consecutive integers might be used within a development environment to have a very cheap way to manufacture the IDs while avoiding conflicts with well-known interfaces.
 
 ### Pragma Directives for RepositoryId
 
@@ -7705,13 +7703,13 @@ An IDL pragma is of the form:
 
 ```#pragma prefix "<string>"```
 
-This sets the current prefix used in generating IDL format **RepositoryId**s. For example, the **RepositoryId** for the initial version of interface **Printer** defined on module **Office** by an organization known as “SoftCo” might be “IDL:SoftCo/Office/Printer:1.0.”
+This sets the current prefix used in generating IDL format **RepositoryId**s. For example, the **RepositoryId** for the initial version of interface **Printer** defined on module **Office** by an organization known as "SoftCo" might be "IDL:SoftCo/Office/Printer:1.0."
 
-Since the “prefix” pragma applies to Repository Ids of the IDL format, the ```<string>``` above shall be a list of one or more identifiers, separated by the “/” characters. These identifiers are arbitrarily long sequences of alphabetic, digit, underscore (“*”), hyphen (“-”), and period (“.”) characters. The string shall not contain a trailing slash ("/") and it shall not begin with the characters underscore ("*"), hyphen ("-"), or period (".").
+Since the "prefix" pragma applies to Repository Ids of the IDL format, the ```<string>``` above shall be a list of one or more identifiers, separated by the "/" characters. These identifiers are arbitrarily long sequences of alphabetic, digit, underscore ("*"), hyphen ("-"), and period (".") characters. The string shall not contain a trailing slash ("/") and it shall not begin with the characters underscore ("*"), hyphen ("-"), or period (".").
 
-This format makes it convenient to generate and manage a set of IDs for a collection of IDL definitions. The person creating the definitions sets a prefix (“SoftCo”), and the IDL compiler or other tool can synthesize all the needed IDs.
+This format makes it convenient to generate and manage a set of IDs for a collection of IDL definitions. The person creating the definitions sets a prefix ("SoftCo"), and the IDL compiler or other tool can synthesize all the needed IDs.
 
-Because **RepositoryId**s may be used in many different computing environments and ORBs, as well as over a long period of time, care must be taken in choosing them. Prefixes that are distinct, such as trademarked names, domain names, UUIDs, and so forth, are preferable to generic names such as “document.”
+Because **RepositoryId**s may be used in many different computing environments and ORBs, as well as over a long period of time, care must be taken in choosing them. Prefixes that are distinct, such as trademarked names, domain names, UUIDs, and so forth, are preferable to generic names such as "document."
 
 The specified prefix applies to **RepositoryId**s generated after the pragma until the end of the current scope is reached or another prefix pragma is encountered. An IDL file forms a scope for this purpose, so a prefix resets to the previous prefix at the end of the scope of an included file:
 
@@ -7771,7 +7769,7 @@ IDL:M:1.0
 IDL:E:1.0
 ```
 
-If a #include directive appears at non-global scope and the included file contains a prefix pragma, the included file’s
+If a #include directive appears at non-global scope and the included file contains a prefix pragma, the included file's
 prefix takes precedence, for example:
 
 ```
@@ -7896,7 +7894,7 @@ interface B {};
 
 A definition is globally identified by an IDL - format **RepositoryId** if no ID pragma is encountered for it.
 
-The ID string shall be generated by starting with the string “IDL:”. Then, if the current prefix pragma is a non-empty string, it is appended, followed by a “/” character. Next, the components of the scoped name of the definition, relative to the scope in which any prefix that applies was encountered, are appended, separated by “/” characters. Finally, a “:” and the version specification are appended.
+The ID string shall be generated by starting with the string "IDL:". Then, if the current prefix pragma is a non-empty string, it is appended, followed by a "/" character. Next, the components of the scoped name of the definition, relative to the scope in which any prefix that applies was encountered, are appended, separated by "/" characters. Finally, a ":" and the version specification are appended.
 
 For example, the following IDL:
 
@@ -7959,9 +7957,9 @@ Interoperability between implementations of official OMG specifications, includi
 
 All official IDL files shall contain the following pragma prefix directive:
 
-**#pragma prefix “omg.org”**
+**#pragma prefix "omg.org"**
 
-unless said file already contains a pragma prefix identifying the original source of the file (e.g., “**w3c.org**”).
+unless said file already contains a pragma prefix identifying the original source of the file (e.g., "**w3c.org**").
 
 Revisions to existing OMG specifications must not change the definition of an existing type in any way. Two types with different repository Ids are considered different types, regardless of which part of the repository Id differs.
 
@@ -9001,7 +8999,7 @@ The POA is designed to meet the following goals:
 - Allow multiple distinct instances of the POA to exist in a server.
 - Provide support for transient objects with minimal programming effort and overhead.
 - Provide support for implicit activation of servants with POA-allocated Object Ids.
-- Allow object implementations to be maximally responsible for an object’s behavior. Specifically, an implementation can control an object’s behavior by establishing the datum that defines an object’s identity, determining the relationship between the object’s identity and the object’s state, managing the storage and retrieval of the object’s state, providing the code that will be executed in response to requests, and determining whether or not the object exists at any point in time.
+- Allow object implementations to be maximally responsible for an object's behavior. Specifically, an implementation can control an object's behavior by establishing the datum that defines an object's identity, determining the relationship between the object's identity and the object's state, managing the storage and retrieval of the object's state, providing the code that will be executed in response to requests, and determining whether or not the object exists at any point in time.
 - Avoid requiring the ORB to maintain persistent state describing individual objects, their identities, where their state is stored, whether certain identity values have been previously used or not, whether an object has ceased to exist or not, and so on.
 - Provide an extensible mechanism for associating policy information with objects implemented in the POA.
 - Allow programmers to construct object implementations that inherit from static skeleton classes, generated by IDL compilers, or a DSI implementation.
@@ -9018,8 +9016,8 @@ The model supported by the POA is a specialization of the general object model d
 
 - *Client*—A client is a computational context that makes requests on an object through one of its references.
 - *Server*—A server is a computational context in which the implementation of an object exists. Generally, a server corresponds to a process. Note that *client* and *server* are roles that programs play with respect to a given object. A program that is a client for one object may be the server for another. The same process may be both client and server for a single object.
-- *Object*—In this discussion, we use *object* to indicate a CORBA object in the abstract sense, that is, a programming entity with an identity, an interface, and an implementation. From a client’s perspective, the object’s identity is encapsulated in the object’s reference. This specification defines the server’s view of object identity, which is explicitly managed by object implementations through the POA interface.
-- *Servant*—A servant is a programming language object or entity that implements requests on one or more objects. Servants generally exist within the context of a server process. Requests made on an object’s references are mediated by the ORB and transformed into invocations on a particular servant. In the course of an object’s lifetime it may be associated with (that is, requests on its references will be targeted at) multiple servants.
+- *Object*—In this discussion, we use *object* to indicate a CORBA object in the abstract sense, that is, a programming entity with an identity, an interface, and an implementation. From a client's perspective, the object's identity is encapsulated in the object's reference. This specification defines the server's view of object identity, which is explicitly managed by object implementations through the POA interface.
+- *Servant*—A servant is a programming language object or entity that implements requests on one or more objects. Servants generally exist within the context of a server process. Requests made on an object's references are mediated by the ORB and transformed into invocations on a particular servant. In the course of an object's lifetime it may be associated with (that is, requests on its references will be targeted at) multiple servants.
 - *Object Id*—An Object Id is a value that is used by the POA and by the user-supplied implementation to identify a particular abstract CORBA object. Object Id values may be assigned and managed by the POA, or they may be assigned and managed by the implementation. Object Id values are hidden from clients, encapsulated by references. Object Ids have no standard form; they are managed by the POA as uninterpreted octet sequences.
 
 Note that the Object Id defined in this specification is a mechanical device used by an object implementation to correlate incoming requests with references it has previously created and exposed to clients. It does not constitute a unique logical identity for an object in any larger sense. The assignment and interpretation of Object Id values is primarily the responsibility of the application developer, although the **SYSTEM_ID** policy enables the POA to generate Object Id values for the application.
@@ -9029,7 +9027,7 @@ Note that the Object Id defined in this specification is a mechanical device use
 Note that a concrete reference in a specific ORB implementation will contain more information, such as the location of the server and POA in question. For example, it might contain the full name of the POA (the names of all POAs starting from the root and ending with the specific POA). The reference might not, in fact, actually contain the Object Id, but instead contain more compact values managed by the ORB that can be mapped to the Object Id. This is a description of the abstract information model implied by the POA. Whatever encoding is used to represent the POA name and the Object Id must not restrict the ability to use any legal character in a POA name or any legal octet in an Object Id.
 
 - *POA*—A POA is an identifiable entity within the context of a server. Each POA provides a namespace for Object Ids and a namespace for other (nested or child) POAs. Policies associated with a POA describe characteristics of the objects implemented in that POA. Nested POAs form a hierarchical name space for objects within a server.
-- *Policy*—A Policy is an object associated with a POA by an application in order to specify a characteristic shared by the objects implemented in that POA. This specification defines policies controlling the POA’s threading model as well as a variety of other options related to the management of objects. Other specifications may define other policies that affect how an ORB processes requests on objects implemented in the POA.
+- *Policy*—A Policy is an object associated with a POA by an application in order to specify a characteristic shared by the objects implemented in that POA. This specification defines policies controlling the POA's threading model as well as a variety of other options related to the management of objects. Other specifications may define other policies that affect how an ORB processes requests on objects implemented in the POA.
 - *POA Manager*—A POA manager is an object that encapsulates the processing state of one or more POAs. Using operations on a POA manager, the developer can cause requests for the associated POAs to be queued or discarded. The developer can also use the POA manager to deactivate the POAs.
 - *POA Manger Factory --* A POA Manager Factory allows explicit creation of POA managers and lookup of existing POA managers. With explicit creation, the developer can control the identity (the name) of a POA manager as well as pass configuration policies to the factory operation.
 - *Servant Manager*—A servant manager is an object that the application developer can associate with a POA. The ORB will invoke operations on servant managers to activate servants on demand, and to deactivate servants. Servant managers are responsible for managing the association of an object (as characterized by its Object Id value) with a particular servant, and for determining whether an object exists or not. There are two kinds of servant managers, called **ServantActivator** and **ServantLocator**; the type used in a particular situation depends on policies in the POA.
@@ -9045,13 +9043,13 @@ This sub clause describes the architecture of the abstract model implied by the 
 
 If the POA supports the **RETAIN** policy, it maintains a map, labeled *Active Object Map*, that associates Object Ids with active servants, each association constituting an active object. If the POA has the **USE_DEFAULT_SERVANT** policy, a default servant may be registered with the POA. Alternatively, if the POA has the **USE_SERVANT_MANAGER** policy, a user-written servant manager may be registered with the POA. If the Active Object Map is not used, or a request arrives for an object not present in the Active Object Map, the POA either uses the default servant to perform the request or it invokes the servant manager to obtain a servant to perform the request. If the **RETAIN** policy is used, the servant returned by a servant manager is retained in the Active Object Map. Otherwise, the servant is used only to process the one request.
 
-In this specification, the term *active* is applied equally to servants, Object Ids, and objects. An object is active in a POA if the POA’s Active Object Map contains an entry that associates an Object Id with an existing servant. When this specification refers to *active Object Ids* and *active servants*, it means that the Object Id value or servant in question is part of an entry in the Active Object Map. An Object Id can appear in a POA’s Active Object Map only once.
+In this specification, the term *active* is applied equally to servants, Object Ids, and objects. An object is active in a POA if the POA's Active Object Map contains an entry that associates an Object Id with an existing servant. When this specification refers to *active Object Ids* and *active servants*, it means that the Object Id value or servant in question is part of an entry in the Active Object Map. An Object Id can appear in a POA's Active Object Map only once.
 
 ![POA Architecture](Images/figure15-2.svg)
 
 ### POA Creation
 
-To implement an object using the POA requires that the server application obtain a POA object. A distinguished POA object, called the *root POA*, is managed by the ORB and provided to the application using the ORB initialization interface under the initial object name “RootPOA.” The application developer can create objects using the root POA if those default policies are suitable.
+To implement an object using the POA requires that the server application obtain a POA object. A distinguished POA object, called the *root POA*, is managed by the ORB and provided to the application using the ORB initialization interface under the initial object name "RootPOA." The application developer can create objects using the root POA if those default policies are suitable.
 
 The root POA has the following policies:
 
@@ -9069,7 +9067,7 @@ A POA is created as a child of an existing POA using the **create_POA** operatio
 
 POA objects are not persistent. No POA state can be assumed to be saved by the ORB. It is the responsibility of the server application to create and initialize the appropriate POA objects during server initialization or to set an **AdapterActivator** to create POA objects needed later.
 
-Creating the appropriate POA objects is particularly important for persistent objects, objects whose existence can span multiple server lifetimes. To support an object reference created in a previous server process, the application must recreate the POA that created the object reference as well as all of its ancestor POAs. To ensure portability, each POA must be created with the same name as the corresponding POA in the original server process and with the same policies. (It is the user’s responsibility to create the POA with these conditions.)
+Creating the appropriate POA objects is particularly important for persistent objects, objects whose existence can span multiple server lifetimes. To support an object reference created in a previous server process, the application must recreate the POA that created the object reference as well as all of its ancestor POAs. To ensure portability, each POA must be created with the same name as the corresponding POA in the original server process and with the same policies. (It is the user's responsibility to create the POA with these conditions.)
 
 A portable server application can presume that there is no conflict between its POA names and the POA names chosen by other applications. It is the responsibility of the ORB implementation to provide a way to support this behavior.
 
@@ -9079,7 +9077,7 @@ Each distinct ORB created as the result of an **ORB_init** call in an applicatio
 
 Object references are created in servers. Once they are created, they may be exported to clients.
 
-From this model’s perspective, object references encapsulate object identity information and information required by the ORB to identify and locate the server and POA with which the object is associated (that is, in whose scope the reference was created.) References are created in the following ways:
+From this model's perspective, object references encapsulate object identity information and information required by the ORB to identify and locate the server and POA with which the object is associated (that is, in whose scope the reference was created.) References are created in the following ways:
 
 - The server application may directly create a reference with the **create_reference** and **create_reference_with_id** operations on a POA object. These operations collect the necessary information to constitute the reference, either from information associated with the POA or as parameters to the operation. These operations only create a reference. In doing so, they bring the abstract object into existence, but do not associate it with an active servant.
 - The server application may explicitly activate a servant, associating it with an object identity using the **activate_object** or **activate_object_with_id** operations. Once a servant is activated, the server application can map the servant to its corresponding reference using the **servant_to_reference** or **id_to_reference** operations.
@@ -9087,11 +9085,11 @@ From this model’s perspective, object references encapsulate object identity i
 
 Once a reference is created in the server, it can be made available to clients in a variety of ways. It can be advertised through the OMG Naming and Trading Services. It can be converted to a string via **ORB::object_to_string** and published in some way that allows the client to discover the string and convert it to a reference using **ORB::string_to_object**. It can be returned as the result of an operation invocation.
 
-Once a reference becomes available to a client, that reference constitutes the identity of the object from the client’s perspective. As long as the client program holds and uses that reference, requests made on the reference should be sent to the “same” object.
+Once a reference becomes available to a client, that reference constitutes the identity of the object from the client's perspective. As long as the client program holds and uses that reference, requests made on the reference should be sent to the "same" object.
 
-**NOTE:** The meaning of object identity and “sameness” is at present the subject of debate in the OMG. This specification does not attempt to resolve that debate in any way, particularly by defining a concrete notion of identity that is exposed to clients, beyond the existing notions of identity described in the CORBA specifications and the OMA guide.
+**NOTE:** The meaning of object identity and "sameness" is at present the subject of debate in the OMG. This specification does not attempt to resolve that debate in any way, particularly by defining a concrete notion of identity that is exposed to clients, beyond the existing notions of identity described in the CORBA specifications and the OMA guide.
 
-The states of servers and implementation objects are opaque to clients. This specification deals primarily with the view of the ORB from the server’s perspective.
+The states of servers and implementation objects are opaque to clients. This specification deals primarily with the view of the ORB from the server's perspective.
 
 ### Object Activation States
 
@@ -9105,7 +9103,7 @@ If the POA has the **RETAIN** policy, the servant and its associated Object Id a
 
     If the **USE_DEFAULT_SERVANT** policy is also in effect, the server application instructs the POA to activate unknown objects by having the POA invoke a single servant no matter what the Object Id is. The server application registers this servant with **set_servant**.
 
-If the POA has the **NON_RETAIN** policy, for every request, the POA may use either a default servant or a servant manager to locate an active servant. From the POA’s point of view, the servant is active only for the duration of that one request. The POA does not enter the servant-object association into the Active Object Map.
+If the POA has the **NON_RETAIN** policy, for every request, the POA may use either a default servant or a servant manager to locate an active servant. From the POA's point of view, the servant is active only for the duration of that one request. The POA does not enter the servant-object association into the Active Object Map.
 
 ### Request Processing
 
@@ -9113,7 +9111,7 @@ A request must be capable of conveying the Object Id of the target object as wel
 
 If the POA does not exist in the server process, the application has the opportunity to re-create the required POA by using an adapter activator. An adapter activator is a user-implemented object that can be associated with a POA. It is invoked by the ORB when a request is received for a non-existent child POA. The adapter activator has the opportunity to create the required POA. If it does not, the client receives the OBJECT_NOT_EXIST exception with standard minor code 2.
 
-Once the ORB has located the appropriate POA, it delivers the request to that POA. The further processing of that request depends both upon the policies associated with that POA as well as the object’s current state of activation.
+Once the ORB has located the appropriate POA, it delivers the request to that POA. The further processing of that request depends both upon the policies associated with that POA as well as the object's current state of activation.
 
 If the POA has the **RETAIN** policy, the POA looks in the Active Object Map to find out if there is a servant associated with the Object Id value from the request. If such a servant exists, the POA invokes the appropriate method on the servant.
 
@@ -9123,7 +9121,7 @@ If the POA has the **NON_RETAIN** policy or has the **RETAIN** policy but didn't
 - If the POA has the **USE_SERVANT_MANAGER** policy, a servant manager has been associated with the POA so the POA will invoke **incarnate** or **preinvoke** on it to find a servant that may handle the request. (The choice of method depends on the **NON_RETAIN** or **RETAIN** policy of the POA.) If no servant manager has been associated with the POA, the POA raises the OBJ_ADAPTER system exception with standard minor code 4.
 - If the **USE_OBJECT_MAP_ONLY** policy is in effect, the POA raises the OBJECT_NOT_EXIST system exception with standard minor code 2.
 
-If a servant manager is located and invoked, but the servant manager is not directly capable of incarnating the object, it (the servant manager) may deal with the circumstance in a variety of ways, all of which are the application’s responsibility. Any system exception raised by the servant manager will be returned to the client in the reply. In addition to standard system exceptions, a servant manager is capable of raising a ForwardRequest exception. This exception includes an object reference. The ORB will process this exception as specified in Common Information for Servant Manager Types.
+If a servant manager is located and invoked, but the servant manager is not directly capable of incarnating the object, it (the servant manager) may deal with the circumstance in a variety of ways, all of which are the application's responsibility. Any system exception raised by the servant manager will be returned to the client in the reply. In addition to standard system exceptions, a servant manager is capable of raising a ForwardRequest exception. This exception includes an object reference. The ORB will process this exception as specified in Common Information for Servant Manager Types.
 
 ### Implicit Activation
 
@@ -9142,7 +9140,7 @@ The operations that support implicit activation include:
 
 The last two categories of operations are language-mapping-dependent.
 
-If the POA has the **UNIQUE_ID** policy, then implicit activation will occur when any of these operations are performed on a servant that is not currently active (that is, it is associated with no Object Id in the POA’s Active Object Map).
+If the POA has the **UNIQUE_ID** policy, then implicit activation will occur when any of these operations are performed on a servant that is not currently active (that is, it is associated with no Object Id in the POA's Active Object Map).
 
 If the POA has the **MULTIPLE_ID** policy, the **servant_to_reference** and **servant_to_id** operations will *always* perform implicit activation, even if the servant is already associated with an Object Id. The behavior of language mapping operations in the **MULTIPLE_ID** case is specified by the language mapping. For example, in C++, the **_this()** servant member function will not implicitly activate a **MULTIPLE_ID** servant if the invocation of **_this()** is immediately within the dynamic context of a request invocation directed by the POA to that servant; instead, it returns the object reference used to issue the request.
 
@@ -9154,13 +9152,13 @@ The POA does not require the use of threads and does not specify what support is
 
 Specifying this behavior does not require that an ORB must support being used in a threaded environment, nor does it require that an ORB must utilize threads in the processing of requests. The only requirement given here is that if an ORB does provide support for multi-threading, these are the behaviors that will be supported by that ORB. This allows a programmer to take advantage of multiple ORBs that support threads in a portable manner across those ORBs.
 
-The POA’s processing is affected by the thread-related calls available in the ORB: **work_pending**, **perform_work**, **run**, and **shutdown**.
+The POA's processing is affected by the thread-related calls available in the ORB: **work_pending**, **perform_work**, **run**, and **shutdown**.
 
 #### POA Threading Models
 
 The POA supports three models of threading when used in conjunction with multi-threaded ORB implementations; ORB controlled, single thread and main-thread behavior. The three models can be used together or independently. All can be used in environments where a single-threaded ORB is used.
 
-The threading model associated with a POA is indicated when the POA is created by including a **ThreadPolicy** object in the policies parameter of the POA’s **create_POA** operation. Once a POA is created with one model, it cannot be changed to the other. All uses of the POA within the server must conform to that threading model associated with the POA.
+The threading model associated with a POA is indicated when the POA is created by including a **ThreadPolicy** object in the policies parameter of the POA's **create_POA** operation. Once a POA is created with one model, it cannot be changed to the other. All uses of the POA within the server must conform to that threading model associated with the POA.
 
 #### Using the Single Thread Model
 
@@ -9180,7 +9178,7 @@ In this model, the ORB is responsible for the creation, management, and destruct
 
 Requests for all main-thread POAs are processed sequentially. In a multi-threaded environment, all upcalls made by all POAs with this policy to servants are made in a manner that is safe for code that is multi-thread-unaware.
 
-If the environment has special requirements that some code must run on a distinguished “main” thread, servant upcalls will be processed on that thread.
+If the environment has special requirements that some code must run on a distinguished "main" thread, servant upcalls will be processed on that thread.
 
 **NOTE:** Not all environments have such a special requirement. If not, while requests will be processed sequentially they might not all be processed by the same thread.
 
@@ -9217,7 +9215,7 @@ The mapping for POA DSI servants is language-specific, with each language provid
 
 ### Location Transparency
 
-The POA supports location transparency for objects implemented using the POA. Unless explicitly stated to the contrary, all POA behavior described in this specification applies regardless of whether the client is local (same process) or remote. For example, like a request from a remote client, a request from a local client may cause object activation if the object is not active, block indefinitely if the target object's POA is in the holding state, be rejected if the target object’s POA is in the discarding or inactive states, be delivered to a thread-unaware object implementation, or be delivered to a different object if the target object's servant manager raises the ForwardRequest exception. The Object Id and POA of the target object will also be available to the server via the **Current** object, regardless of whether the client is local or remote.
+The POA supports location transparency for objects implemented using the POA. Unless explicitly stated to the contrary, all POA behavior described in this specification applies regardless of whether the client is local (same process) or remote. For example, like a request from a remote client, a request from a local client may cause object activation if the object is not active, block indefinitely if the target object's POA is in the holding state, be rejected if the target object's POA is in the discarding or inactive states, be delivered to a thread-unaware object implementation, or be delivered to a different object if the target object's servant manager raises the ForwardRequest exception. The Object Id and POA of the target object will also be available to the server via the **Current** object, regardless of whether the client is local or remote.
 
 **NOTE:** The implication of these requirements on the ORB implementation is to require the ORB to mediate all requests to POAbased objects, even if the client is co-resident in the same process. This specification is not intended to change CORBAServices specifications that allow for behaviors that are not location transparent. This specification does not prohibit (nonstandard) POA extensions to support object behavior that is not location-transparent.
 
@@ -9261,7 +9259,7 @@ Each POA object has an associated **POAManager** object. A POA manager may be as
 
 Each **POAManager** has a unique string as its identity. The scope of the **POAManager** identity is the **ORB**, so no two
 
-**POAManagers** within the same **ORB** can have the same identity (but **POAManagers** in different **ORB**s can). The **POAManager** for the Root **POA** has the name “**RootPOAManager**.”
+**POAManagers** within the same **ORB** can have the same identity (but **POAManagers** in different **ORB**s can). The **POAManager** for the Root **POA** has the name "**RootPOAManager**."
 
 If a **POAManager** is created implicitly (as part of the creation of a new **POA**), it is assigned a unique identity by the **ORB** run time. If a **POAManager** is created explicitly (using the **POAManagerFactory**), its identity is the string passed to the factory operation. (An empty identity string is legal.) A **POAManager** is destroyed implicitly, when the last of its **POA**s is destroyed.
 
@@ -9271,7 +9269,7 @@ If a **POAManager** is created implicitly (as part of the creation of a new **PO
 
 A POA manager has four possible processing states; *active*, *inactive*, *holding*, and *discarding*. The processing state determines the capabilities of the associated POAs and the disposition of requests received by those POAs. [Processing States](Images/figure15-3.svg) illustrates the processing states and the transitions between them. For simplicity of presentation, this specification sometimes describes these states as POA states, referring to the POA or POAs that have been associated with a particular POA manager. A POA manager is created in the *holding* state. The root POA is therefore initially in the *holding* state.
 
-For simplicity in the figure and the explanation, operations that would not cause a state change are not shown. For example, if a POA is in “active” state, it does not change state due to an activate operation. Such operations complete successfully with no special notice.
+For simplicity in the figure and the explanation, operations that would not cause a state change are not shown. For example, if a POA is in "active" state, it does not change state due to an activate operation. Such operations complete successfully with no special notice.
 
 The only exception is the inactive state: a **deactivate** operation invoked in the inactive state may block under certain circumstances. See [deactivate](#deactivate) for details.
 
@@ -9289,7 +9287,7 @@ When a POA manager is in the *discarding* state, the associated POAs will discar
 
 In addition, when a POA manager is in the *discarding* state, the adapter activators registered with the associated POAs will not get called. Instead, requests that require the invocation of an adapter activator will be discarded, as described in the previous paragraph.
 
-The primary purpose of the *discarding* state is to provide an application with flow-control capabilities when it determines that an object’s implementation or POA is being flooded with requests. It is expected that the application will restore the POA manager to the *active* state after correcting the problem that caused flow-control to be needed.
+The primary purpose of the *discarding* state is to provide an application with flow-control capabilities when it determines that an object's implementation or POA is being flooded with requests. It is expected that the application will restore the POA manager to the *active* state after correcting the problem that caused flow-control to be needed.
 
 A POA manager can legally transition from the *discarding* state to either the *active*, *holding*, or *inactive* state by calling the **activate**, **hold_requests**, or **deactivate** operations, respectively. The POA enters the *discarding* state through the use of the **discard_requests** operation when in the *active* or *holding* state.
 
@@ -9377,7 +9375,7 @@ This operation returns the state of the POA manager.
 
 ```string get_id();```
 
-This operation returns the **POAManage**r's unique identity. The **id** of the **POAManager** for the Root POA is “**RootPOAManager**.”
+This operation returns the **POAManage**r's unique identity. The **id** of the **POAManager** for the Root POA is "**RootPOAManager**."
 
 ### POAManagerFactory Interface
 
@@ -9396,7 +9394,7 @@ POAManager create_POAManager(
  ) raises(ManagerAlreadyExists, CORBA::PolicyError);
 ```
 
-This operation creates a new POAManager with the given id. If a POAManager with the given id exists already within the ORB, the operation raises **ManagerAlreadyExists**. (Note that placing a POAManager into the inactive state does not necessarily result in destruction of the POAManager because destruction of a POAManager only occurs once the last of its POAs has been destroyed. **create_POAManager** succeeds in creation of a new POAManager with the same identity as a previous POAManager only once the previous POAManager’s POAs are destroyed.)
+This operation creates a new POAManager with the given id. If a POAManager with the given id exists already within the ORB, the operation raises **ManagerAlreadyExists**. (Note that placing a POAManager into the inactive state does not necessarily result in destruction of the POAManager because destruction of a POAManager only occurs once the last of its POAs has been destroyed. **create_POAManager** succeeds in creation of a new POAManager with the same identity as a previous POAManager only once the previous POAManager's POAs are destroyed.)
 
 The policies parameter permits an arbitrary number of policies to be passed; these policies can be used by an ORB implementation to influence the POAManager's behavior in some way; for example, an ORB may choose to use this mechanism to pass configuration information to the factory. The policies passed to **create_POAManager** are deepcopied during creation; modification of a policy sequence after creation has therefore no effect on already existing POAManagers. If one or more of the policies are invalid, **create_POAManager** raises **CORBA::PolicyError**.
 
@@ -9441,9 +9439,9 @@ If **unknown_adapter** raises a system exception, the ORB will report an OBJ_ADA
 
 **AdapterActivator**s are used in conjunction with other threads calling **create_POA** with the same **POA** name. Applications should be prepared to deal with failures from either the manual or automatic (**AdapterActivator**) **POA** creation request. There can be no guarantee of the order of such calls.
 
-For example, if the target object reference was created by a **POA** whose full name is “A,” “B,” “C,” “D” and only **POA**s
+For example, if the target object reference was created by a **POA** whose full name is "A," "B," "C," "D" and only **POA**s
 
-“A” and “B” currently exist, the **unknown_adapter** operation will be invoked on the adapter activator associated with **POA** “B” passing **POA** “B” as the parent parameter and “C” as the name of the missing **POA**. Assuming that the adapter activator creates POA “C” and returns TRUE, the ORB will then invoke **unknown_adapter** on the adapter activator associated with **POA** “C,” passing **POA** “C” as the parent parameter and “D” as the name.
+"A" and "B" currently exist, the **unknown_adapter** operation will be invoked on the adapter activator associated with **POA** "B" passing **POA** "B" as the parent parameter and "C" as the name of the missing **POA**. Assuming that the adapter activator creates POA "C" and returns TRUE, the ORB will then invoke **unknown_adapter** on the adapter activator associated with **POA** "C," passing **POA** "C" as the parent parameter and "D" as the name.
 
 The **unknown_adapter** operation is also invoked when **find_POA** is called on the **POA** with which the
 
@@ -9457,7 +9455,7 @@ Servant managers are associated with POAs. A servant manager supplies a POA with
 
 The **ServantManager** interface is itself empty. It is inherited by two other interfaces, **ServantActivator** and **ServantLocator**.
 
-The two types of servant managers correspond to the POA’s **RETAIN** policy (**ServantActivator**) and to the **NON_RETAIN** policy (**ServantLocator**). The meaning of the policies and the operations that are available for POAs using each policy are listed under the two types of derived interfaces.
+The two types of servant managers correspond to the POA's **RETAIN** policy (**ServantActivator**) and to the **NON_RETAIN** policy (**ServantLocator**). The meaning of the policies and the operations that are available for POAs using each policy are listed under the two types of derived interfaces.
 
 Each servant manager type contains two operations, the first called to find and return a servant and the second to deactivate a servant. The operations differ according to the amount of information usable for their situation.
 
@@ -9469,7 +9467,7 @@ The two types of servant managers have certain semantics that are identical.
 
 The **incarnate** and **preinvoke** operation may raise any system exception deemed appropriate (for example, OBJECT_NOT_EXIST if the object corresponding to the Object Id value has been destroyed).
 
-**NOTE:** If a user-written routine (servant manager or method code) raises the OBJECT_NOT_EXIST exception, the POA does nothing but pass on that exception. It is the user’s responsibility to deactivate the object if it had been previously activated.
+**NOTE:** If a user-written routine (servant manager or method code) raises the OBJECT_NOT_EXIST exception, the POA does nothing but pass on that exception. It is the user's responsibility to deactivate the object if it had been previously activated.
 
 The **incarnate** and **preinvoke** operation may also raise a ForwardRequest exception. If this occurs, the ORB is responsible for delivering the current request and subsequent requests to the object denoted in the **forward_reference** member of the exception. The behavior of this mechanism must be the functional equivalent of the GIOP location forwarding mechanism. If the current request was delivered via an implementation of the GIOP protocol (such as IIOP), the reference in the exception should be returned to the client in a reply message with **LOCATION_FORWARD** reply status. If some other protocol or delivery mechanism was used, the ORB is responsible for providing equivalent behavior, from the perspectives of the client and the object denoted by the new reference.
 
@@ -9529,7 +9527,7 @@ This operation is invoked whenever a servant for an object is deactivated, assum
 
 **USE_SERVANT_MANAGER** and **RETAIN** policies. Note that an active servant may be deactivated by the servant manager via **etherealize** even if it was not incarnated by the servant manager.
 
-The **oid** parameter contains the Object Id value of the object being deactivated. The **adapter** parameter is an object reference for the **POA** in whose scope the object was active. The **serv** parameter contains a reference to the servant that is associated with the object being deactivated. If the servant denoted by the **serv** parameter is associated with other objects in the **POA** denoted by the **adapter** parameter (that is, in the **POA**’s Active Object Map) at the time that **etherealize** is called, the **remaining_activations** parameter has the value **TRUE**. Otherwise, it has the value **FALSE**.
+The **oid** parameter contains the Object Id value of the object being deactivated. The **adapter** parameter is an object reference for the **POA** in whose scope the object was active. The **serv** parameter contains a reference to the servant that is associated with the object being deactivated. If the servant denoted by the **serv** parameter is associated with other objects in the **POA** denoted by the **adapter** parameter (that is, in the **POA**'s Active Object Map) at the time that **etherealize** is called, the **remaining_activations** parameter has the value **TRUE**. Otherwise, it has the value **FALSE**.
 
 If the **cleanup_in_progress** parameter is **TRUE**, the reason for the **etherealize** operation is that either the **deactivate** or **destroy** operation was called with an **etherealize_objects** parameter of **TRUE**. If the parameter is **FALSE**, the **etherealize** operation is called for other reasons.
 
@@ -9541,13 +9539,13 @@ Deactivation occurs in the following circumstances:
 
 Destroying a servant that is in the Active Object Map or is otherwise known to the POA can lead to undefined results.
 
-In a multi-threaded environment, the **POA** makes certain guarantees that allow servant managers to safely destroy servants. Specifically, the servant’s entry in the Active Object Map corresponding to the target object is removed before **etherealize** is called. Because calls to **incarnate** and **etherealize** are serialized, this prevents new requests for the target object from being invoked on the servant during etherealization. After removing the entry from the Active Object Map, if the **POA** determines before invoking **etherealize** that other requests for the same target object are already in progress on the servant, it delays the call to **etherealize** until all active methods for the target object have completed. Therefore, when **etherealize** is called, the servant manager can safely destroy the servant if it wants to, unless the **remaining_activations** argument is **TRUE**.
+In a multi-threaded environment, the **POA** makes certain guarantees that allow servant managers to safely destroy servants. Specifically, the servant's entry in the Active Object Map corresponding to the target object is removed before **etherealize** is called. Because calls to **incarnate** and **etherealize** are serialized, this prevents new requests for the target object from being invoked on the servant during etherealization. After removing the entry from the Active Object Map, if the **POA** determines before invoking **etherealize** that other requests for the same target object are already in progress on the servant, it delays the call to **etherealize** until all active methods for the target object have completed. Therefore, when **etherealize** is called, the servant manager can safely destroy the servant if it wants to, unless the **remaining_activations** argument is **TRUE**.
 
 If the **etherealize** operation returns a system exception, the **POA** ignores the exception.
 
 ### ServantLocator Interface
 
-When the **POA** has the **NON_RETAIN** policy it uses servant managers that are **ServantLocators**. Because the **POA** knows that the servant returned by this servant manager will be used only for a single request, it can supply extra information to the servant manager’s operations and the servant manager’s pair of operations may be able to cooperate to do something different than a **ServantActivator**.
+When the **POA** has the **NON_RETAIN** policy it uses servant managers that are **ServantLocators**. Because the **POA** knows that the servant returned by this servant manager will be used only for a single request, it can supply extra information to the servant manager's operations and the servant manager's pair of operations may be able to cooperate to do something different than a **ServantActivator**.
 
 **ServantLocator** is a local interface. A **ServantLocator** object must be local to the process containing the **POA** objects it is registered with.
 
@@ -9600,7 +9598,7 @@ This operation is invoked whenever a servant completes a request, assuming the P
 
 **USE_SERVANT_MANAGER** and **NON_RETAIN** policies.
 
-The **postinvoke** operation is considered to be part of a request on an object.That is, the request is not complete until postinvoke finishes. If the method finishes normally but postinvoke raises a system exception, the method’s normal return is overridden; the request completes with the exception.
+The **postinvoke** operation is considered to be part of a request on an object.That is, the request is not complete until postinvoke finishes. If the method finishes normally but postinvoke raises a system exception, the method's normal return is overridden; the request completes with the exception.
 
 The **oid** parameter contains the Object Id value of the object on which the request was made. The **adapter** parameter is an object reference for the POA in whose scope the object was active. The **the_servant** parameter contains a reference to the servant th at is associated with the object.
 
@@ -9610,7 +9608,7 @@ Destroying a servant that is known to the **POA** can lead to undefined results.
 
 #### ServantLocator and Location Determination
 
-Under certain circumstances, an ORB may need to determine the actual location of an object’s implementation. For objects that are managed by a POA that is configured with a **ServantLocator**, it may invoke **preinvoke** and **postinvoke** or it may determine the object’s location by some other means. If it invokes **preinvoke** and **postinvoke** under these circumstances it shall use the argument “**_locate**.”
+Under certain circumstances, an ORB may need to determine the actual location of an object's implementation. For objects that are managed by a POA that is configured with a **ServantLocator**, it may invoke **preinvoke** and **postinvoke** or it may determine the object's location by some other means. If it invokes **preinvoke** and **postinvoke** under these circumstances it shall use the argument "**_locate**."
 
 ### POA Policy Objects
 
@@ -9626,7 +9624,7 @@ Objects with the **ThreadPolicy** interface are obtained using the **POA::create
 
 - **ORB_CTRL_MODEL** - The ORB is responsible for assigning requests for an ORB- controlled POA to threads. In a multi-threaded environment, concurrent requests may be delivered using multiple threads.
 - **SINGLE_THREAD_MODEL** - Requests for a single-threaded POA are processed sequentially. In a multi-threaded environment, all upcalls made by this POA to implementation code (servants and servant managers) are made in a manner that is safe for code that is multi-thread-unaware. The POA will still allow reentrant calls from an object implementation to itself, or to another object implementation managed by the same POA.
-- **MAIN_THREAD_MODEL** - Requests for all main-thread POAs are processed sequentially. In a multi-threaded environment, all upcalls made by all POAs with this policy to servants are made in a manner that is safe for code that is multi-thread-unaware. If the environment has special requirements that some code must run on a distinguished “main” thread, servant upcalls will be processed on that thread.
+- **MAIN_THREAD_MODEL** - Requests for all main-thread POAs are processed sequentially. In a multi-threaded environment, all upcalls made by all POAs with this policy to servants are made in a manner that is safe for code that is multi-thread-unaware. If the environment has special requirements that some code must run on a distinguished "main" thread, servant upcalls will be processed on that thread.
 
 If no **ThreadPolicy** object is passed to **create_POA**, the thread policy defaults to **ORB_CTRL_MODEL**.
 
@@ -9640,10 +9638,10 @@ These models presume that the ORB and the application are using compatible threa
 
 Objects with the **LifespanPolicy** interface are obtained using the **POA::create_lifespan_policy** operation and passed to the **POA::create_POA** operation to specify the lifespan of the objects implemented in the created POA. The following values can be supplied.
 
-- **TRANSIENT** - The objects implemented in the **POA** cannot outlive the **POA** instance in which they are first created. Once the POA’s **POAManager** enters the deactivated state, any requests received by this **POA** will cause the **POA** to raise an **OBJECT_NOT_EXIST** system exception with standard minor code 4.
+- **TRANSIENT** - The objects implemented in the **POA** cannot outlive the **POA** instance in which they are first created. Once the POA's **POAManager** enters the deactivated state, any requests received by this **POA** will cause the **POA** to raise an **OBJECT_NOT_EXIST** system exception with standard minor code 4.
 - **PERSISTENT** - The objects implemented in the **POA** can outlive the process in which they are first created.
 - Persistent objects have a **POA** associated with them (the **POA** that created them). When the ORB receives a request on a persistent object, it first searches for the matching **POA**, based on the names of the **POA** and all of its ancestors.
-- Administrative action beyond the scope of this specification may be necessary to inform the ORB’s location service of the creation and eventual termination of existence of this **POA**, and optionally to arrange for on-demand activation of a process implementing this **POA**.
+- Administrative action beyond the scope of this specification may be necessary to inform the ORB's location service of the creation and eventual termination of existence of this **POA**, and optionally to arrange for on-demand activation of a process implementing this **POA**.
 - **POA** names must be unique within their enclosing scope (the parent **POA**). A portable program can assume that **POA** names used in other processes will not conflict with its own **POA** names. A conforming CORBA implementation will provide a method for ensuring this property.
 
 If no **LifespanPolicy** object is passed to **create_POA**, the lifespan policy defaults to **TRANSIENT**.
@@ -9782,7 +9780,7 @@ raises (AdapterNonExistent
 );
 ```
 
-If the target **POA** is the parent of a child **POA** with the specified name (relative to the target **POA**), that child **POA** is returned. If a child **POA** with the specified name does not exist and the value of the **activate_it** parameter is **TRUE**, the target **POA**’s **AdapterActivator**, if one exists, is invoked, and, if it successfully activates the child **POA**, that child **POA** is returned. Otherwise, the AdapterNonExistent exception is raised.
+If the target **POA** is the parent of a child **POA** with the specified name (relative to the target **POA**), that child **POA** is returned. If a child **POA** with the specified name does not exist and the value of the **activate_it** parameter is **TRUE**, the target **POA**'s **AdapterActivator**, if one exists, is invoked, and, if it successfully activates the child **POA**, that child **POA** is returned. Otherwise, the AdapterNonExistent exception is raised.
 
 If **find_POA** receives a system exception in response to a call to **unknown_adapter** on a **POA**, then **find_POA** passes through the system exception it received from **unknown_adapter**.
 
@@ -9799,7 +9797,7 @@ This operation destroys the **POA** and all descendant **POAs**. All descendant 
 
 When **destroy** is called the **POA** behaves as follows:
 
-- The **POA** assumes the *discarding* state except when its **POAManager** is in the *inactive* state in which case the **POA** assumes the *inactive* state. Any further changes to the **POAManager**’s state do not affect this **POA**.
+- The **POA** assumes the *discarding* state except when its **POAManager** is in the *inactive* state in which case the **POA** assumes the *inactive* state. Any further changes to the **POAManager**'s state do not affect this **POA**.
 - The **POA** disables the **create_POA** operation. Subsequent calls to **create_POA** will result in a BAD_INV_ORDER system exception with standard minor code 17.
 - The **POA** calls destroy on all of its immediate descendants.
 - After all descendant **POA**s have been destroyed and their servants etherealized, the **POA** continues to process requests until there are no requests executing in the **POA**. At this point, apparent destruction of the **POA** has occurred.
@@ -9839,7 +9837,7 @@ These operations each return a reference to a policy object with the specified v
 ```readonly attribute string the_name;```
 
 This attribute identifies the POA relative to its parent. This name is assigned when the POA is created. The name of the root POA is system-dependent and should not be relied upon by the application. In order to work properly with Portable
-Interceptors (see Adapter Names) the name of the root POA must be the sequence containing only the string “RootPOA.”
+Interceptors (see Adapter Names) the name of the root POA must be the sequence containing only the string "RootPOA."
 
 #### the_parent
 
@@ -9851,7 +9849,7 @@ This attribute identifies the parent of the POA. The parent of the root POA is n
 
 ```readonly attribute POAList the_children;```
 
-This attribute identifies the current set of all child POAs of the POA. The set of child POAs includes only the POA’s immediate children, and not their descendants.
+This attribute identifies the current set of all child POAs of the POA. The set of child POAs includes only the POA's immediate children, and not their descendants.
 
 #### the_POAManager
 
@@ -10572,7 +10570,7 @@ An object may be explicitly activated by a server using a user-assigned identity
 
 If an implementation has a reasonably small number of servants, the server may be designed to keep them all active continuously (as long as the server is executing). If this is the case, the implementation need not provide a servant manager. When the server initializes, it could create all available servants, loading their state and identities from some persistent store. The POA supports an explicit activation operation, **activate_object_with_id**, that associates a servant with an Object Id. This operation would be used to activate all of the existing objects managed by the server during server initialization. Assuming the POA has the **USE_SERVANT_MANAGER** policy and no servant manager is associated with a POA, any request received by the POA for an Object Id value not present in the Active Object Map will result in an **OBJ_ADAPTER** exception.
 
-In simple cases of well-known, long-lived objects, it may be sufficient to activate them with well-known Object Id values during server initialization, before activating the POA. This approach ensures that the objects are always available when the POA is active, and doesn’t require writing a servant manager. It has severe practical limitations for a large number of objects, though.
+In simple cases of well-known, long-lived objects, it may be sufficient to activate them with well-known Object Id values during server initialization, before activating the POA. This approach ensures that the objects are always available when the POA is active, and doesn't require writing a servant manager. It has severe practical limitations for a large number of objects, though.
 
 This example illustrates the explicit activation of an object using a user-chosen Object Id. This example presumes a POA that has the **USER_ID**, **USE_SERVANT_MANAGER**, and **RETAIN** policies.
 
@@ -10677,7 +10675,7 @@ POA_PortableServer::ServantActivator
 
 ### Object Activation on Demand
 
-The precondition for this scenario is the existence of a client with a reference for an object with which no servant is associated at the time the client makes a request on the reference. It is the responsibility of the ORB, in collaboration with the POA and the server application to find or create an appropriate servant and perform the requested operation on it. Such an object is said to be *incarnated* (or *incarnation*) when it has an active servant. Note that the client had to obtain the reference in question previously from some source. From the client’s perspective, the abstract object exists as long as it holds a reference, until it receives an OBJECT_NOT_EXIST system exception in a reply from an attempted request on the object. Incarnation state does not imply existence or non-existence of the abstract object.
+The precondition for this scenario is the existence of a client with a reference for an object with which no servant is associated at the time the client makes a request on the reference. It is the responsibility of the ORB, in collaboration with the POA and the server application to find or create an appropriate servant and perform the requested operation on it. Such an object is said to be *incarnated* (or *incarnation*) when it has an active servant. Note that the client had to obtain the reference in question previously from some source. From the client's perspective, the abstract object exists as long as it holds a reference, until it receives an OBJECT_NOT_EXIST system exception in a reply from an attempted request on the object. Incarnation state does not imply existence or non-existence of the abstract object.
 
 **NOTE:** This specification does not address the issues of communication or server process activation, as they are immaterial to the POA interface and operation. It is assumed that the ORB activates the server if necessary, and can deliver the request to the appropriate POA.
 
@@ -10689,7 +10687,7 @@ The **incarnate** invocation passes the Object Id value to the servant manager. 
 
 After activation, the POA maintains the association of the servant and the Object Id in the Active Object Map. (This example presumes the **RETAIN** and **USE_SERVANT_MANAGER** policies.)
 
-As an obvious example of transparent activation, the Object Id value could contain a key for a record in a database that contains the object’s state. The servant manager would retrieve the state from the database, construct a servant of the appropriate implementation class (assuming an object-oriented programming language), initialize it with the state from the database, and return it to the POA.
+As an obvious example of transparent activation, the Object Id value could contain a key for a record in a database that contains the object's state. The servant manager would retrieve the state from the database, construct a servant of the appropriate implementation class (assuming an object-oriented programming language), initialize it with the state from the database, and return it to the POA.
 
 The example servant manager in the last sub clause (Servant Manager Definition and Creation) could be used for this scenario. Recall that the POA would have the **USER_ID**, **USE_SERVANT_MANAGER**, and **RETAIN** policies.
 
@@ -10709,13 +10707,13 @@ orb->run();
 
 ### Persistent Objects with POA-assigned Ids
 
-It is possible to access the Object Id value assigned to an object by the POA, with the **POA::reference_to_id** operation. If the reference is for an object managed by the POA that is the operation’s target, the operation will return the Object Id value, whether it was assigned by the POA or the user. By doing this, an implementation may provide a servant manager that associates the POA-allocated Object Id values with persistently stored state. It may also pass the POA-allocated Object Id values to POA operations such as **activate_object_with_id** and **create_reference_with_id**.
+It is possible to access the Object Id value assigned to an object by the POA, with the **POA::reference_to_id** operation. If the reference is for an object managed by the POA that is the operation's target, the operation will return the Object Id value, whether it was assigned by the POA or the user. By doing this, an implementation may provide a servant manager that associates the POA-allocated Object Id values with persistently stored state. It may also pass the POA-allocated Object Id values to POA operations such as **activate_object_with_id** and **create_reference_with_id**.
 
 A POA with the **PERSISTENT** policy may be destroyed and later reinstantiated in the same or a different process. A POA with both the **SYSTEM_ID** and **PERSISTENT** policies generates Object Id values that are unique across all instantiations of the same POA.
 
 ### Multiple Object Ids Mapping to a Single Servant
 
-Each POA is created with a policy that indicates whether or not servants are allowed to support multiple object identities simultaneously. If a POA allows multiple identities per servant, the POA’s treatment of the servants is affected in the following ways:
+Each POA is created with a policy that indicates whether or not servants are allowed to support multiple object identities simultaneously. If a POA allows multiple identities per servant, the POA's treatment of the servants is affected in the following ways:
 
 - Servants of the type may be explicitly activated multiple times with different identity values without raising an exception.
 - A servant cannot be mapped onto or converted to an individual object reference using that POA, since the identity is potentially ambiguous.
@@ -11009,9 +11007,9 @@ Portable Interceptors are hooks into the ORB through which ORB services can inte
 
 ### Client Sends Request
 
-![Transfer Client’s Context to Request’s Service Context](Images/figure16-2.svg)
+![Transfer Client's Context to Request's Service Context](Images/figure16-2.svg)
 
-[Transfer Client’s Context to Request’s Service Context](Images/figure16-2.svg) shows what is needed to transfer a client’s context to the service context. Service contexts are populated from information in a service’s **Current** object, from the effective policies, and from information in the tagged components on an IOR’s profile.
+[Transfer Client's Context to Request's Service Context](Images/figure16-2.svg) shows what is needed to transfer a client's context to the service context. Service contexts are populated from information in a service's **Current** object, from the effective policies, and from information in the tagged components on an IOR's profile.
 
 The processing of a request is an integral part of the ORB. Since each ORB service potentially creates its own service context, there must be a means by which each service can get the necessary information during request processing. Since service contexts are defined as a unique identifier and an octet sequence containing a CDR encapsulation there must be a portable method to create such an octet sequence.
 
@@ -11024,19 +11022,19 @@ The processing of a request is an integral part of the ORB. Since each ORB servi
 
 ### Server Receives Request
 
-![Transfer Request’s Service Context to Server’s Context](Images/figure16-3.svg)
+![Transfer Request's Service Context to Server's Context](Images/figure16-3.svg)
 
-On the client, the client’s context is transferred to the request’s service context. On the server, the opposite must occur:
+On the client, the client's context is transferred to the request's service context. On the server, the opposite must occur:
 
-the information in the service context is transferred to the server’s context which is then available to the server application. [Transfer Request’s Service Context to Server’s Context](Images/figure16-3.svg) shows what is necessary to accomplish this.
+the information in the service context is transferred to the server's context which is then available to the server application. [Transfer Request's Service Context to Server's Context](Images/figure16-3.svg) shows what is necessary to accomplish this.
 
 The requirements that exist in [Client Sends Request](#client-sends-request) also exist here.
 
 ### Server Sends Reply
 
-![Transfer Server’s Context to Reply’s Service Context](Images/figure16-4.svg)
+![Transfer Server's Context to Reply's Service Context](Images/figure16-4.svg)
 
-[Transfer Server’s Context to Reply’s Service Context](Images/figure16-4.svg) shows what is needed to transfer a server’s context to a reply’s service context. Service contexts are populated from information in a service’s **Current** object.
+[Transfer Server's Context to Reply's Service Context](Images/figure16-4.svg) shows what is needed to transfer a server's context to a reply's service context. Service contexts are populated from information in a service's **Current** object.
 
 The requirements which exist in Client Sends Request also exist here.
 
@@ -11044,9 +11042,9 @@ The requirements which exist in Client Sends Request also exist here.
 
 ![View the Service Context on the Client Reply](Images/figure16-5.svg)
 
-When processing the client reply, although the client’s context cannot be updated by the reply’s service context, the service may still wish to query the service context information.
+When processing the client reply, although the client's context cannot be updated by the reply's service context, the service may still wish to query the service context information.
 
-The client’s context cannot be updated because such updates would be invalid on asynchronous calls. The client thread may be continually changing its context and if a reply also changed the context at any time, the state of the context at any given time would be indeterminate.
+The client's context cannot be updated because such updates would be invalid on asynchronous calls. The client thread may be continually changing its context and if a reply also changed the context at any time, the state of the context at any given time would be indeterminate.
 
 The requirements that exist in [Client Sends Request](#client-sends-request) also exist here.
 
@@ -11093,10 +11091,10 @@ The following points are the principles followed in the design of the portable I
 1. Interceptors are called on all ORB mediated invocations. The following implicit object operations may or may not be ORB mediated: **get_interface**, **is_a**, **non_existent**, **get_domain_managers,** **repository_id**, and **get_component**. When these are ORB mediated, Interceptors are called; when they are not ORB mediated, Interceptors are not called.
 2. A request Interceptor can affect the outcome of a request by raising a system exception at any of the interception points. It can stop the request from even reaching the target by raising a system exception in the outbound path. It can alter an outcome specified by the target (exception or non-exception) by raising a system exception in the inbound path.
 3. A request Interceptor can affect the outcome of a request by directing a request to a different location at any interception point other than a successful reply. That different location might include a location not otherwise reachable through the original request; that is, a location that might not be discovered by the ORB in the course of a locate request.
-4. A request Interceptor cannot affect a request by changing a parameter specified by the client. That is, the Interceptor cannot modify “in” arguments.
-5. A request Interceptor cannot affect a non-exception outcome by supplying the response itself. That is, the Interceptor cannot modify “out” arguments or the return value.
-6. Request Interceptors are independent of other request Interceptors. That is, a request Interceptor won’t need to know, and won’t even be told, if there are request Interceptors executed before or after it. If a request Interceptor down the line (executed closer to the target than this one) affects the outcome of request, this request Interceptor will not be aware of that fact.
-7. Corollary: request Interceptors can communicate between themselves to bypass this principle, but that’s outside of the concerns of the model.
+4. A request Interceptor cannot affect a request by changing a parameter specified by the client. That is, the Interceptor cannot modify "in" arguments.
+5. A request Interceptor cannot affect a non-exception outcome by supplying the response itself. That is, the Interceptor cannot modify "out" arguments or the return value.
+6. Request Interceptors are independent of other request Interceptors. That is, a request Interceptor won't need to know, and won't even be told, if there are request Interceptors executed before or after it. If a request Interceptor down the line (executed closer to the target than this one) affects the outcome of request, this request Interceptor will not be aware of that fact.
+7. Corollary: request Interceptors can communicate between themselves to bypass this principle, but that's outside of the concerns of the model.
 8. A request Interceptor may make object invocations itself before allowing the current request to execute.
 9. There is no provision for making client implementations aware that any request Interceptor has been or will be called. Corollary: A client and a request Interceptor can communicate between themselves to bypass this principle, but that is outside of the concerns of the model.
 10. There is no provision for making object implementations aware that any request Interceptor has been or will be called Corollary: An object implementation and a request Interceptor can communicate between themselves to bypass this principle, but that is outside of the concerns of the model.
@@ -11149,9 +11147,9 @@ local interface ClientRequestInterceptor : Interceptor {
 
 This interception point allows an Interceptor to query request information and modify the service context before the request is sent to the server.
 
-This interception point may raise a system exception. If it does, no other Interceptors’ **send_request** operations are called. Those Interceptors on the Flow Stack are popped and their **receive_exception** interception points are called.
+This interception point may raise a system exception. If it does, no other Interceptors' **send_request** operations are called. Those Interceptors on the Flow Stack are popped and their **receive_exception** interception points are called.
 
-This interception point may also raise a ForwardRequest exception (see [ForwardRequest Exception](#forwardrequest-exception) for details of this exception). If an Interceptor raises this exception, no other Interceptors’ **send_request** operations are called. Those Interceptors on the Flow Stack are popped and their **receive_other** interception points are called.
+This interception point may also raise a ForwardRequest exception (see [ForwardRequest Exception](#forwardrequest-exception) for details of this exception). If an Interceptor raises this exception, no other Interceptors' **send_request** operations are called. Those Interceptors on the Flow Stack are popped and their **receive_other** interception points are called.
 
 Compliant Interceptors shall properly follow **completion_status** semantics if they raise a system exception from this interception point. The **completion_status** shall be **COMPLETED_NO**.
 
@@ -11161,7 +11159,7 @@ This interception point allows an Interceptor to query information during a Time
 
 With TII, an application may poll for a response to a request sent previously by the polling client or some other client. This poll is reported to Interceptors through the **send_poll** interception point and the response is returned through the **receive_reply** or **receive_exception** interception points. If the response is not available before the poll time-out expires, the system exception TIMEOUT is raised and **receive_exception** is called with this exception.
 
-This interception point may raise a system exception. If it does, no other Interceptors’ **send_poll** operations are called. Those Interceptors on the Flow Stack are popped and their **receive_exception** interception points are called.
+This interception point may raise a system exception. If it does, no other Interceptors' **send_poll** operations are called. Those Interceptors on the Flow Stack are popped and their **receive_exception** interception points are called.
 
 Compliant Interceptors shall properly follow **completion_status** semantics if they raise a system exception from this interception point. The **completion_status** shall be **COMPLETED_NO**.
 
@@ -11169,19 +11167,19 @@ Compliant Interceptors shall properly follow **completion_status** semantics if 
 
 This interception point allows an Interceptor to query the information on a reply after it is returned from the server and before control is returned to the client.
 
-This interception point may raise a system exception. If it does, no other Interceptors’ **receive_reply** operations are called. The remaining Interceptors in the Flow Stack shall have their **receive_exception** interception point called.
+This interception point may raise a system exception. If it does, no other Interceptors' **receive_reply** operations are called. The remaining Interceptors in the Flow Stack shall have their **receive_exception** interception point called.
 
 Compliant Interceptors shall properly follow **completion_status** semantics if they raise a system exception from this interception point. The **completion_status** shall be **COMPLETED_YES**.
 
 #### receive_exception
 
-When an exception occurs, this interception point is called. It allows an Interceptor to query the exception’s information before it is raised to the client.
+When an exception occurs, this interception point is called. It allows an Interceptor to query the exception's information before it is raised to the client.
 
 This interception point may raise a system exception. This has the effect of changing the exception, which successive Interceptors popped from the Flow Stack receive on their calls to **receive_exception**. The exception raised to the client will be the last exception raised by an Interceptor, or the original exception if no Interceptor changes the exception.
 
-This interception point may also raise a ForwardRequest exception (see [ForwardRequest Exception](#forwardrequest-exception) for details on this exception). If an Interceptor raises this exception, no other Interceptors’ **receive_exception** operations are called. The remaining Interceptors in the Flow Stack are popped and have their **receive_other** interception point called.
+This interception point may also raise a ForwardRequest exception (see [ForwardRequest Exception](#forwardrequest-exception) for details on this exception). If an Interceptor raises this exception, no other Interceptors' **receive_exception** operations are called. The remaining Interceptors in the Flow Stack are popped and have their **receive_other** interception point called.
 
-If the **completion_status** of the exception is not **COMPLETED_NO**, then it is inappropriate for this interception point to raise a ForwardRequest exception. The request’s at-most-once semantics would be lost.
+If the **completion_status** of the exception is not **COMPLETED_NO**, then it is inappropriate for this interception point to raise a ForwardRequest exception. The request's at-most-once semantics would be lost.
 
 Compliant Interceptors shall properly follow **completion_status** semantics if they raise a system exception from this interception point. If the original exception is a system exception, the **completion_status** of the new exception shall be the same as on the original. If the original exception is a user exception, then the **completion_status** of the new exception shall be **COMPLETED_YES**.
 
@@ -11195,9 +11193,9 @@ This interception point allows an Interceptor to query the information available
 
 For retries, depending on the policies in effect, a new request may or may not follow when a retry has been indicated. If a new request does follow, while this request is a new request with respect to Interceptors, there is one point of correlation between the original request and the retry. Because control has not returned to the client, the request scoped **PortableInterceptor::Current** for both the original request and the retrying request is the same (see [Portable Interceptor Current](#portable-interceptor-current)).
 
-This interception point may raise a system exception. If it does, no other Interceptors’ **receive_other** operations are called. The remaining Interceptors in the Flow Stack are popped and have their **receive_exception** interception point called.
+This interception point may raise a system exception. If it does, no other Interceptors' **receive_other** operations are called. The remaining Interceptors in the Flow Stack are popped and have their **receive_exception** interception point called.
 
-This interception point may also raise a ForwardRequest exception (see [ForwardRequest Exception](#forwardrequest-exception) for details on this exception). If an Interceptor raises this exception, successive Interceptors’ **receive_other** operations are called with the new information provided by the ForwardRequest exception.
+This interception point may also raise a ForwardRequest exception (see [ForwardRequest Exception](#forwardrequest-exception) for details on this exception). If an Interceptor raises this exception, successive Interceptors' **receive_other** operations are called with the new information provided by the ForwardRequest exception.
 
 Compliant Interceptors shall properly follow **completion_status** semantics if they raise a system exception from this interception point. The **completion_status** shall be **COMPLETED_NO**. If the target invocation had completed, this interception point would not be called.
 
@@ -11266,7 +11264,7 @@ In this scenario you can see that the flow for each Interceptor follows the rule
 
 - The flow for A is **send_request** followed by **receive_exception** - a start point is followed by an end point.
 - The flow for B is **send_request** - a start point did not complete, so no end point was called; B raised the exception, so there is no need to tell it that the exception occurred.
-- The flow for C is non-existent since the exception occurred before any of C’s interception points was invoked - a start point was not called, so no end point is called.
+- The flow for C is non-existent since the exception occurred before any of C's interception points was invoked - a start point was not called, so no end point is called.
 
 *Scenario*
 
@@ -11321,15 +11319,15 @@ local interface ServerRequestInterceptor : Interceptor {
 
 #### receive_request_service_contexts
 
-At this interception point, Interceptors must get their service context information from the incoming request transfer it to **PortableInterceptor::Current**’s slots (see [Portable Interceptor Current](#portable-interceptor-current) for details on the relationship between **receive_request_service_contexts** and **PortableInterceptor::Current**).
+At this interception point, Interceptors must get their service context information from the incoming request transfer it to **PortableInterceptor::Current**'s slots (see [Portable Interceptor Current](#portable-interceptor-current) for details on the relationship between **receive_request_service_contexts** and **PortableInterceptor::Current**).
 
 This interception point is called before the servant manager is called. Operation parameters are not yet available at this point. This interception point may or may not execute in the same thread as the target invocation.
 
-This interception point may raise a system exception. If it does, no other Interceptors’
+This interception point may raise a system exception. If it does, no other Interceptors'
 
 **receive_request_service_contexts** operations are called. Those Interceptors on the Flow Stack are popped and their **send_exception** interception points are called.
 
-This interception point may also raise a ForwardRequest exception (see [ForwardRequest Exception](#forwardrequest-exception) for details on this exception). If an Interceptor raises this exception, no other Interceptors’
+This interception point may also raise a ForwardRequest exception (see [ForwardRequest Exception](#forwardrequest-exception) for details on this exception). If an Interceptor raises this exception, no other Interceptors'
 **receive_request_service_contexts** operations are called. Those Interceptors on the Flow Stack are popped and their **send_other** interception points are called.
 
 Compliant Interceptors shall properly follow **completion_status** semantics if they raise a system exception from this interception point. The **completion_status** shall be **COMPLETED_NO**.
@@ -11340,9 +11338,9 @@ This interception point allows an Interceptor to query request information after
 
 In the DSI model, since the parameters are first available when the user code calls **arguments**, **receive_request** is called from within **arguments**. It is possible that **arguments** is not called in the DSI model. The target may call **set_exception** before calling **arguments**. The ORB shall guarantee that **receive_request** is called once, either through **arguments** or through **set_exception**. If it is called through **set_exception**, requesting the arguments will result in NO_RESOURCES being raised with a standard minor code of 1.
 
-This interception point may raise a system exception. If it does, no other Interceptors’ **receive_request** operations are called. Those Interceptors on the Flow Stack are popped and their **send_exception** interception points are called.
+This interception point may raise a system exception. If it does, no other Interceptors' **receive_request** operations are called. Those Interceptors on the Flow Stack are popped and their **send_exception** interception points are called.
 
-This interception point may also raise a ForwardRequest exception (see [ForwardRequest Exception](#forwardrequest-exception) for details on this exception). If an Interceptor raises this exception, no other Interceptors’ **receive_request** operations are called. Those Interceptors on the Flow Stack are popped and their **send_other** interception points are called.
+This interception point may also raise a ForwardRequest exception (see [ForwardRequest Exception](#forwardrequest-exception) for details on this exception). If an Interceptor raises this exception, no other Interceptors' **receive_request** operations are called. Those Interceptors on the Flow Stack are popped and their **send_other** interception points are called.
 
 Compliant Interceptors shall properly follow **completion_status** semantics if they raise a system exception from this interception point. The **completion_status** shall be **COMPLETED_NO**.
 
@@ -11350,7 +11348,7 @@ Compliant Interceptors shall properly follow **completion_status** semantics if 
 
 This interception point allows an Interceptor to query reply information and modify the reply service context after the target operation has been invoked and before the reply is returned to the client. This interception point shall execute in the same thread as the target invocation.
 
-This interception point may raise a system exception. If it does, no other Interceptors’ **send_reply** operations are called. The remaining Interceptors in the Flow Stack shall have their **send_exception** interception point called.
+This interception point may raise a system exception. If it does, no other Interceptors' **send_reply** operations are called. The remaining Interceptors in the Flow Stack shall have their **send_exception** interception point called.
 
 Compliant Interceptors shall properly follow **completion_status** semantics if they raise a system exception from this interception point. The **completion_status** shall be **COMPLETED_YES**.
 
@@ -11360,9 +11358,9 @@ When an exception occurs, this interception point is called. It allows an Interc
 
 This interception point may raise a system exception. This has the effect of changing the exception that successive Interceptors popped from the Flow Stack receive on their calls to **send_exception**. The exception raised to the client will be the last exception raised by an Interceptor, or the original exception if no Interceptor changes the exception.
 
-This interception point may also raise a ForwardRequest exception (see [ForwardRequest Exception](#forwardrequest-exception) for details on this exception). If an Interceptor raises this exception, no other Interceptors’ **send_exception** operations are called. The remaining Interceptors in the Flow Stack shall have their **send_other** interception points called.
+This interception point may also raise a ForwardRequest exception (see [ForwardRequest Exception](#forwardrequest-exception) for details on this exception). If an Interceptor raises this exception, no other Interceptors' **send_exception** operations are called. The remaining Interceptors in the Flow Stack shall have their **send_other** interception points called.
 
-If the **completion_status** of the exception is not **COMPLETED_NO**, then it is inappropriate for this interception point to raise a ForwardRequest exception. The request’s at-most-once semantics would be lost.
+If the **completion_status** of the exception is not **COMPLETED_NO**, then it is inappropriate for this interception point to raise a ForwardRequest exception. The request's at-most-once semantics would be lost.
 
 Compliant Interceptors shall properly follow **completion_status** semantics if they raise a system exception from this interception point. If the original exception is a system exception, the **completion_status** of the new exception shall be the same as on the original. If the original exception is a user exception, then the **completion_status** of the new exception shall be **COMPLETED_YES**.
 
@@ -11371,9 +11369,9 @@ Compliant Interceptors shall properly follow **completion_status** semantics if 
 This interception point allows an Interceptor to query the information available when a request results in something other than a normal reply or an exception. A request could result in a retry (for example, a GIOP Reply with a
 **LOCATION_FORWARD** status was received). This interception point shall execute in the same thread as the target invocation.
 
-This interception point may raise a system exception. If it does, no other Interceptors’ **send_other** operations are called. The remaining Interceptors in the Flow Stack shall have their **send_exception** interception points called.
+This interception point may raise a system exception. If it does, no other Interceptors' **send_other** operations are called. The remaining Interceptors in the Flow Stack shall have their **send_exception** interception points called.
 
-This interception point may also raise a ForwardRequest exception (see [ForwardRequest Exception](#forwardrequest-exception) for details on this exception). If an Interceptor raises this exception, successive Interceptors’ **send_other** operations are called with the new information provided by the ForwardRequest exception.
+This interception point may also raise a ForwardRequest exception (see [ForwardRequest Exception](#forwardrequest-exception) for details on this exception). If an Interceptor raises this exception, successive Interceptors' **send_other** operations are called with the new information provided by the ForwardRequest exception.
 
 Compliant Interceptors shall properly follow **completion_status** semantics if they raise a system exception from this interception point. The **completion_status** shall be **COMPLETED_NO**.
 
@@ -11399,13 +11397,13 @@ If a request is canceled for any other reason (for example, a GIOP cancel messag
 
 The following statement is made about the GIOP close connection message (CORBA v2.3 15-45):
 
-“If the ORB sending the **CloseConnection** is a server, or bidirectional GIOP is in use, the sending ORB must not currently be processing any Requests from the other side.”
+"If the ORB sending the **CloseConnection** is a server, or bidirectional GIOP is in use, the sending ORB must not currently be processing any Requests from the other side."
 
-With respect to portable Interceptors, “...processing any Requests...” means that **receive_request_service_contexts** has been called on any Interceptor and no ending interception point has yet been invoked.
+With respect to portable Interceptors, "...processing any Requests..." means that **receive_request_service_contexts** has been called on any Interceptor and no ending interception point has yet been invoked.
 
 On oneway requests, there is no reply sent to the client; however, the target is called and the server can construct an empty reply. Since closure is necessary, this reply is tracked and **send_reply** is called (unless an exception occurs, in which case **send_exception** is called).
 
-Asynchronous requests, from the server’s point of view, are just normal synchronous requests. Normal interception point flows are followed.
+Asynchronous requests, from the server's point of view, are just normal synchronous requests. Normal interception point flows are followed.
 
 If a POA and a servant locator are present, the order of their operations and interception points is:
 
@@ -11456,7 +11454,7 @@ In this scenario you can see that the flow for each Interceptor follows the rule
 
 - The flow for A is **receive_request_service_contexts** followed by **send_exception** - a start point followed by an end point, no intermediate points are called.
 - The flow for B is **receive_request_service_contexts** - a start point did not complete, so no end point was called; B raised the exception, so there is no need to tell it that the exception occurred.
-- The flow for C is non-existent since the exception occurred before any of C’s interception points were invoked.
+- The flow for C is non-existent since the exception occurred before any of C's interception points were invoked.
 
 *Scenario*
 
@@ -11473,7 +11471,7 @@ In this scenario you can see that the flow for each Interceptor follows the rule
 
 In this scenario you can see that the flow for each Interceptor follows the rules:
 
-- Since the **receive_request_service_contexts** starting point ran to completion then, no matter what happens in intermediate points, a “terminating” interception point must be called for all interceptors.
+- Since the **receive_request_service_contexts** starting point ran to completion then, no matter what happens in intermediate points, a "terminating" interception point must be called for all interceptors.
 
 #### Scenario
 
@@ -11667,7 +11665,7 @@ The slot data, in the form of an any, obtained with the given identifier.
 
 This operation returns a copy of the service context with the given ID that is associated with the request.
 
-If the request’s service context does not contain an entry for that ID, BAD_PARAM with a standard minor code of 26 is raised.
+If the request's service context does not contain an entry for that ID, BAD_PARAM with a standard minor code of 26 is raised.
 
 *Parameter(s)*
 
@@ -11683,7 +11681,7 @@ The IOP::ServiceContext obtained with the given identifier.
 
 This operation returns a copy of the service context with the given ID that is associated with the reply.
 
-If the request’s service context does not contain an entry for that ID, BAD_PARAM with a standard minor code of 26 is raised.
+If the request's service context does not contain an entry for that ID, BAD_PARAM with a standard minor code of 26 is raised.
 
 *Parameter(s)*
 
@@ -11760,13 +11758,13 @@ This attribute is the actual object on which the operation will be invoked. If t
 
 #### effective_profile
 
-This attribute is the profile that will be used to send the request. If a location forward has occurred for this operation’s object and that object’s profile changed accordingly, then this profile will be that located profile.
+This attribute is the profile that will be used to send the request. If a location forward has occurred for this operation's object and that object's profile changed accordingly, then this profile will be that located profile.
 
 #### received_exception
 
 This attribute is an **any** that contains the exception to be returned to the client.
 
-If the exception is a user exception that cannot be inserted into an any (for example, it is unknown or the bindings don’t provide the **TypeCode**), then this attribute will be an any containing the system exception UNKNOWN with a standard minor code of 1. However, the **RepositoryId** of the exception is available in the **received_exception_id** attribute.
+If the exception is a user exception that cannot be inserted into an any (for example, it is unknown or the bindings don't provide the **TypeCode**), then this attribute will be an any containing the system exception UNKNOWN with a standard minor code of 1. However, the **RepositoryId** of the exception is available in the **received_exception_id** attribute.
 
 #### received_exception_id
 
@@ -11900,7 +11898,7 @@ Some attributes and operations on **ServerRequestInfo** are not valid at all int
 
 This attribute is an **any** that contains the exception to be returned to the client.
 
-If the exception is a user exception that cannot be inserted into an any (for example, it is unknown or the bindings don’t provide the **TypeCode**), then this attribute will be an any containing the system exception UNKNOWN with a standard minor code of 1.
+If the exception is a user exception that cannot be inserted into an any (for example, it is unknown or the bindings don't provide the **TypeCode**), then this attribute will be an any containing the system exception UNKNOWN with a standard minor code of 1.
 
 #### object_id
 
@@ -11922,7 +11920,7 @@ In Java, this is accomplished using the **-ORBid** argument in the **ORB.init** 
 
 #### adapter_name
 
-The **adapter_name** attribute defines a name for the object adapter that services requests for the invoked object. In the case of the POA, the adapter_name is the sequence of names from the root POA to the POA that services the request. The name of the root POA is the sequence containing only the string “RootPOA.”
+The **adapter_name** attribute defines a name for the object adapter that services requests for the invoked object. In the case of the POA, the adapter_name is the sequence of names from the root POA to the POA that services the request. The name of the root POA is the sequence containing only the string "RootPOA."
 
 #### target_most_derived_interface
 
@@ -12006,17 +12004,17 @@ If an Interceptor raises a ForwardRequest exception in response to a call of an 
 
 ### Overview
 
-The **PortableInterceptor::Current** object (hereafter referred to as **PICurrent**) is a **Current** object that is used specifically by portable Interceptors to transfer thread context information to a request context. Portable Interceptors are not required to use **PICurrent**. But if information from a client’s thread context is required at an Interceptor’s interception points, then **PICurrent** can be used to propagate that information. **PICurrent** allows portable service code to be written regardless of an ORB’s threading model.
+The **PortableInterceptor::Current** object (hereafter referred to as **PICurrent**) is a **Current** object that is used specifically by portable Interceptors to transfer thread context information to a request context. Portable Interceptors are not required to use **PICurrent**. But if information from a client's thread context is required at an Interceptor's interception points, then **PICurrent** can be used to propagate that information. **PICurrent** allows portable service code to be written regardless of an ORB's threading model.
 
 On the client side, this information includes, but is not limited to, thread context information that shall be propagated to the server via a service context.
 
-On the server side, this information includes, but is not limited to, service context information received from the client which is propagated to the target’s thread context.
+On the server side, this information includes, but is not limited to, service context information received from the client which is propagated to the target's thread context.
 
 ### Obtaining the Portable Interceptor Current
 
-Before an invocation is made, **PICurrent** is obtained via a call to **ORB::resolve_initial_references (“PICurrent”)**.
+Before an invocation is made, **PICurrent** is obtained via a call to **ORB::resolve_initial_references ("PICurrent")**.
 
-From within the interception points, the data on **PICurrent** that has moved from the thread scope to the request scope is available via the **get_slot** operation on the **RequestInfo** object. A **PICurrent** can still be obtained via **resolve_initial_references**, but that is the Interceptor’s thread scope **PICurrent**. See [Request Scope vs Thread Scope](#request-scope-vs-thread-scope) for a detailed discussion of the scope of **PICurrent**.
+From within the interception points, the data on **PICurrent** that has moved from the thread scope to the request scope is available via the **get_slot** operation on the **RequestInfo** object. A **PICurrent** can still be obtained via **resolve_initial_references**, but that is the Interceptor's thread scope **PICurrent**. See [Request Scope vs Thread Scope](#request-scope-vs-thread-scope) for a detailed discussion of the scope of **PICurrent**.
 
 ### Portable Interceptor Current Interface
 
@@ -12031,7 +12029,7 @@ module PortableInterceptor {
 };
 ```
 
-**PICurrent** is merely a slot table, the slots of which are used by each service to transfer their context data between their context and the request’s or reply’s service context. Each service that wishes to use **PICurrent** reserves a slot or slots at initialization time (see [allocate_slot_id](#allocate_slot_id)) and uses those slots during the processing of requests and replies.
+**PICurrent** is merely a slot table, the slots of which are used by each service to transfer their context data between their context and the request's or reply's service context. Each service that wishes to use **PICurrent** reserves a slot or slots at initialization time (see [allocate_slot_id](#allocate_slot_id)) and uses those slots during the processing of requests and replies.
 
 #### get_slot
 
@@ -12073,7 +12071,7 @@ The data, in the form of an any, which will be set to the identified slot.
 
 #### Client-side use of PICurrent
 
-**PICurrent** is merely a slot table. Before a request, a service’s **Current** can store its context specific data into a slot in **PICurrent**. When a request begins, **PICurrent**’s context transitions from a thread context to a request context. (That is, the ORB logically makes a copy of the current **PICurrent** and places that copy on the request. Note that this could be a lazy copy. A copy would only be necessary if **PICurrent** were modified. Since a copy may never actually be made, the term “logical copy” is used in this sub clause.) Each service’s Interceptor now has access to the data that its **Current** put into **PICurrent**’s slot table. In other words, each service’s Interceptor now has access to the data within the calling client’s thread context even though the request processing may be in a different thread.
+**PICurrent** is merely a slot table. Before a request, a service's **Current** can store its context specific data into a slot in **PICurrent**. When a request begins, **PICurrent**'s context transitions from a thread context to a request context. (That is, the ORB logically makes a copy of the current **PICurrent** and places that copy on the request. Note that this could be a lazy copy. A copy would only be necessary if **PICurrent** were modified. Since a copy may never actually be made, the term "logical copy" is used in this sub clause.) Each service's Interceptor now has access to the data that its **Current** put into **PICurrent**'s slot table. In other words, each service's Interceptor now has access to the data within the calling client's thread context even though the request processing may be in a different thread.
 
 For example, see the following pseudo-code. Within its **ORBInitializer** (see [ORBInitializer Interface](#orbinitializer-interface)), the transaction service allocates a slot:
 
@@ -12082,7 +12080,7 @@ PortableInterceptor::SlotId mySlotId =
    orb_init_info.allocate_slot_id ();
 ```
 
-When a transaction begins, the Transaction’s **Current** is called, which can place its context information in a slot on **PICurrent**:
+When a transaction begins, the Transaction's **Current** is called, which can place its context information in a slot on **PICurrent**:
 
 ```
 any myData = ...; // get data from Transaction's Current
@@ -12091,7 +12089,7 @@ PortableInterceptor::Current pic =
 pic.set_slot (mySlotId, myData);
 ```
 
-When an operation invocation begins, the ORB logically copies **PICurrent** from the thread context to the request context and the slots are available to Interceptors via the **ClientRequestInfo** object. So the transaction service’s Interceptor could look like:
+When an operation invocation begins, the ORB logically copies **PICurrent** from the thread context to the request context and the slots are available to Interceptors via the **ClientRequestInfo** object. So the transaction service's Interceptor could look like:
 
 ```
 any myData = info.get_slot (mySlotId);
@@ -12132,11 +12130,11 @@ if (recurse.type () == tk_null)
 }
 ```
 
-When a client calls operation X, **send_request** is invoked for operation X. The recurse slot is empty, so the **if** block is executed: the recurse slot is set to **true** for this thread’s **PICurrent** and the recursive call to **someOperation** is made. **send_request** is again invoked, this time for **someOperation**. This time the recurse slot is not empty, so the **if** block is not executed and the recursive call is not made, thus breaking the recursion.
+When a client calls operation X, **send_request** is invoked for operation X. The recurse slot is empty, so the **if** block is executed: the recurse slot is set to **true** for this thread's **PICurrent** and the recursive call to **someOperation** is made. **send_request** is again invoked, this time for **someOperation**. This time the recurse slot is not empty, so the **if** block is not executed and the recursive call is not made, thus breaking the recursion.
 
 #### Server-side use of PICurrent
 
-The service contexts associated with the request may be propagated, using **PICurrent**, to the context of the thread that will execute the operation. The request’s **PICurrent** is read and written via the **get_slot** and **set_slot** operations on **ServerRequestInfo**.
+The service contexts associated with the request may be propagated, using **PICurrent**, to the context of the thread that will execute the operation. The request's **PICurrent** is read and written via the **get_slot** and **set_slot** operations on **ServerRequestInfo**.
 
 **receive_request_service_contexts** shall populate the slots of the request scope **PICurrent**. The ORB logically copies this **PICurrent** to the thread scope after processing the **receive_request_service_contexts** list.
 
@@ -12169,7 +12167,7 @@ any myData = pic.get_slot (mySlotId);
 
 #### Request Scope vs Thread Scope
 
-The thread scope **PICurrent** is the **PICurrent** that exists within a thread’s context. A request scope **PICurrent** is the **PICurrent** associated with the request. On the client-side, the thread scope **PICurrent** is logically copied to the request scope **PICurrent** from the thread’s context when a request begins and is attached to the **ClientRequestInfo** object. On the server-side, the request scope **PICurrent** is attached to the **ServerRequestInfo** and follows the request processing. It is logically copied to the thread scope **PICurrent** after the list of **receive_request_service_contexts** interception points are processed.
+The thread scope **PICurrent** is the **PICurrent** that exists within a thread's context. A request scope **PICurrent** is the **PICurrent** associated with the request. On the client-side, the thread scope **PICurrent** is logically copied to the request scope **PICurrent** from the thread's context when a request begins and is attached to the **ClientRequestInfo** object. On the server-side, the request scope **PICurrent** is attached to the **ServerRequestInfo** and follows the request processing. It is logically copied to the thread scope **PICurrent** after the list of **receive_request_service_contexts** interception points are processed.
 
 #### Flow of PICurrent between Scopes
 
@@ -12201,7 +12199,7 @@ Before operation invocation, the client thread may read and write the TSC. On a 
 
 #### Notes on PICurrent and Scopes
 
-Since an Interceptor is running in a thread, it is running with a thread context and there is a **PICurrent** on that context. If the Interceptor calls **ORB::resolve_initial_references (“PICurrent”)**, it gets the **PICurrent** within its thread scope. This **PICurrent** is different than the request scope **PICurrent** that the Interceptor obtains via calls to the **Client-** or **Server- RequestInfo** object. So if an Interceptor makes an operation call, it is the Interceptor’s thread scope **PICurrent** that will be logically copied to the request scope of that operation, not the **PICurrent** from the original operation invocation.
+Since an Interceptor is running in a thread, it is running with a thread context and there is a **PICurrent** on that context. If the Interceptor calls **ORB::resolve_initial_references ("PICurrent")**, it gets the **PICurrent** within its thread scope. This **PICurrent** is different than the request scope **PICurrent** that the Interceptor obtains via calls to the **Client-** or **Server- RequestInfo** object. So if an Interceptor makes an operation call, it is the Interceptor's thread scope **PICurrent** that will be logically copied to the request scope of that operation, not the **PICurrent** from the original operation invocation.
 
 Even if a client-side Interceptor happens to be running in the same thread from which the invocation was made (this is vendor dependent), the request scope **PICurrent** and the thread scope **PICurrent** are still different. The request scope **PICurrent** is a copy of the thread scope **PICurrent** at the point when the invocation began. So even if an Interceptor changed the data in its thread scope **PICurrent**, that does not change the request scope **PICurrent**.
 
@@ -12215,7 +12213,7 @@ Interceptors shall assume that all server-side interception points except **rece
 
 ### Overview
 
-In some cases, a portable ORB service implementation may need to add information describing the server’s or object’s ORB service related capabilities to object references in order to enable the ORB service implementation in the client to function properly.
+In some cases, a portable ORB service implementation may need to add information describing the server's or object's ORB service related capabilities to object references in order to enable the ORB service implementation in the client to function properly.
 
 This is supported through the **IORInterceptor** and **IORInfo** interfaces.
 
@@ -12239,7 +12237,7 @@ If an Object Adapter supports multiple adapter instances, there is a need for so
 - If the namespace for an Object Adapter is flat, sequences of length 1 can be used.
 - If the namespace is hierarchical (e.g., the POA), a more complex name sequence can be used.
 
-In the case of the POA, the adapter name shall be the sequence of names starting with the root POA that is required to reach the POA using the **find_POA** call. The name of the root POA is the sequence containing only the string “RootPOA.”
+In the case of the POA, the adapter name shall be the sequence of names starting with the root POA that is required to reach the POA using the **find_POA** call. The name of the root POA is the sequence containing only the string "RootPOA."
 
 #### Adapter States
 
@@ -12255,7 +12253,7 @@ Object adapters may be in one of several states that describe how the adapter be
 
 In the case of the **POA**, **HOLDING**, **ACTIVE**, **DISCARDING**, and **INACTIVE** map to the same named states of the POAManager. **NON_EXISTENT** does not map directly to a particular **POAManager** state, but is used to indicate that a **POA** has been destroyed. A **POA** whose state is **INACTIVE** will transition to state **NON_EXISTENT** after the destruction process has completed.
 
-- While non-POA adapters may have different detailed states than the POA, it should be possible to map other adapter’s states onto a subset of the above states.
+- While non-POA adapters may have different detailed states than the POA, it should be possible to map other adapter's states onto a subset of the above states.
 
 #### Adapter Managers
 
@@ -12380,7 +12378,7 @@ void adapter_state_changed( in ObjectReferenceTemplateSeq
 
 A server side ORB calls the **establish_components** operation on all registered **IORInterceptor** instances when it is assembling the list of components that will be included in the profile or profiles of an object reference. This operation is not necessarily called for each individual object reference. In the case of the POA, these calls are made each time **POA::create_POA** is called. In other adapters, these calls would typically be made when the adapter is initialized. The adapter template is not available at this stage since information (the components) needed in the adapter template is being constructed.
 
-An implementation of **establish_components** must not throw exceptions. If it does, the ORB shall ignore the exception and proceed to call the next IOR Interceptor’s **establish_components** operation.
+An implementation of **establish_components** must not throw exceptions. If it does, the ORB shall ignore the exception and proceed to call the next IOR Interceptor's **establish_components** operation.
 
 *Parameter(s)*
 
@@ -12523,7 +12521,7 @@ If an illegal call is made to an attribute or operation in **IORInfo**, the BAD_
 
 ## Interceptor Policy Objects
 
-An Interceptor’s behavior may itself be modified by one or more Interceptor Policies. These **Policy** objects are created using a call to **ORB::create_policy** and are associated with an **Interceptor** during registration. (All Policy interfaces defined in this sub clause are local.) The ORB can be accessed via the implicit **get_orb** operation of **ORBInitInfo**.
+An Interceptor's behavior may itself be modified by one or more Interceptor Policies. These **Policy** objects are created using a call to **ORB::create_policy** and are associated with an **Interceptor** during registration. (All Policy interfaces defined in this sub clause are local.) The ORB can be accessed via the implicit **get_orb** operation of **ORBInitInfo**.
 
 ### ProcessingMode Policy
 
@@ -12712,7 +12710,7 @@ This attribute is the ID of the ORB being initialized.
 #### codec_factory
 
 This attribute is the **IOP::CodecFactory**. The **CodecFactory** is normally obtained via a call to
-**ORB::resolve_initial_references (“CodecFactory”)**, but since the ORB is not yet available and Interceptors, particularly when processing service contexts, will require a **Codec**, a means of obtaining a **Codec** is necessary during ORB initialization.
+**ORB::resolve_initial_references ("CodecFactory")**, but since the ORB is not yet available and Interceptors, particularly when processing service contexts, will require a **Codec**, a means of obtaining a **Codec** is necessary during ORB initialization.
 
 #### register_initial_reference
 
@@ -12729,7 +12727,7 @@ See [Registering Interceptors](#registering-interceptors). This operation is onl
 
 #### add_client_request_interceptor
 
-This operation is used to add a client-side request Interceptor to the list of client-side request Interceptors. If a client-side request Interceptor has already been registered with this Interceptor’s name, DuplicateName is raised.
+This operation is used to add a client-side request Interceptor to the list of client-side request Interceptors. If a client-side request Interceptor has already been registered with this Interceptor's name, DuplicateName is raised.
 
 *Parameter(s)*
 
@@ -12739,7 +12737,7 @@ The ClientRequestInterceptor to be added.
 
 #### add_server_request_interceptor
 
-This operation is used to add a server-side request Interceptor to the list of server-side request Interceptors. If a serverside request Interceptor has already been registered with this Interceptor’s name, DuplicateName is raised.
+This operation is used to add a server-side request Interceptor to the list of server-side request Interceptors. If a serverside request Interceptor has already been registered with this Interceptor's name, DuplicateName is raised.
 
 **Parameter(s)**
 
@@ -12749,7 +12747,7 @@ The ServerRequestInterceptor to be added.
 
 #### add_ior_interceptor
 
-This operation is used to add an IOR Interceptor to the list of IOR Interceptors. If an IOR Interceptor has already been registered with this Interceptor’s name, DuplicateName is raise
+This operation is used to add an IOR Interceptor to the list of IOR Interceptors. If an IOR Interceptor has already been registered with this Interceptor's name, DuplicateName is raise
 
 *Parameter(s)*
 
@@ -12761,7 +12759,7 @@ The IORInterceptor to be added.
 
 This form of registration allows interceptor behavior to be modified by one or more Policies. The policy objects are effectively copied before the operation returns, so the caller is free to destroy them while the Interceptor is in use.
 
-**CORBA::PolicyError** is raised if one or more of the policies is invalid. If a server-side request Interceptor has already been registered with this Interceptor’s name, **DuplicateName** is raised.
+**CORBA::PolicyError** is raised if one or more of the policies is invalid. If a server-side request Interceptor has already been registered with this Interceptor's name, **DuplicateName** is raised.
 
 *Parameter(s)*
 
@@ -12775,7 +12773,7 @@ A sequence of interceptor policies to be used to control the behavior of the int
 
 #### add_server_request_interceptor_with_policy
 
-This form of registration allows interceptor behavior to be modified by one or more Policies. The policy objects are effectively copied before the operation returns, so the caller is free to destroy them while the Interceptor is in use. **CORBA::PolicyError** is raised if one or more of the policies is invalid. If a server-side request Interceptor has already been registered with this Interceptor’s name, **DuplicateName** is raised.
+This form of registration allows interceptor behavior to be modified by one or more Policies. The policy objects are effectively copied before the operation returns, so the caller is free to destroy them while the Interceptor is in use. **CORBA::PolicyError** is raised if one or more of the policies is invalid. If a server-side request Interceptor has already been registered with this Interceptor's name, **DuplicateName** is raised.
 
 *Parameter(s)*
 
@@ -12789,7 +12787,7 @@ A sequence of interceptor policies to be used to control the behavior of the int
 
 #### add_ior_interceptor_with_policy
 
-This form of registration allows interceptor behavior to be modified by one or more Policies. The policy objects are effectively copied before the operation returns, so the caller is free to destroy them while the Interceptor is in use. **CORBA::PolicyError** is raised if one or more of the policies is invalid. If a server-side request Interceptor has already been registered with this Interceptor’s name, **DuplicateName** is raised.
+This form of registration allows interceptor behavior to be modified by one or more Policies. The policy objects are effectively copied before the operation returns, so the caller is free to destroy them while the Interceptor is in use. **CORBA::PolicyError** is raised if one or more of the policies is invalid. If a server-side request Interceptor has already been registered with this Interceptor's name, **DuplicateName** is raised.
 
 *Parameter(s)*
 
@@ -12835,7 +12833,7 @@ To register an **ORBInitializer**, a new operation is provided: **register_orb_i
 void register_orb_initializer (in ORBInitializer init);
 ```
 
-Each service that implements Interceptors will provide an instance of **ORBInitializer**. To use a service, an application would first call **register_orb_initializer**, passing in the service’s **ORBInitializer**. After this is complete, the application would make an instantiating **ORB_init** call. (An instantiating **ORB_init** call is one that produces a new ORB. In other words, one that is not passed the ID of an existing ORB.) This instantiating **ORB_init** call calls each registered **ORBInitializer**. The returned ORB will contain any Interceptors that the given service requires.
+Each service that implements Interceptors will provide an instance of **ORBInitializer**. To use a service, an application would first call **register_orb_initializer**, passing in the service's **ORBInitializer**. After this is complete, the application would make an instantiating **ORB_init** call. (An instantiating **ORB_init** call is one that produces a new ORB. In other words, one that is not passed the ID of an existing ORB.) This instantiating **ORB_init** call calls each registered **ORBInitializer**. The returned ORB will contain any Interceptors that the given service requires.
 
 **register_orb_initializer** is a global operation. An **ORBInitializer** registered at a given point in time will be called by all instantiating **ORB_init** calls that occur after that point in time. No ORB instantiated before that point in time will be affected by that **ORBInitializer**. Moreover, if **register_orb_initializer** is called from within an initializer, the initializer registered by that call will not be called for the ORB currently being initialized. That initializer will only be invoked on an ORB instantiated at a later time.
 
@@ -12951,7 +12949,7 @@ void register_initial_reference (in ObjectId id, in Object obj)
  raises (InvalidName);
 ```
 
-If this operation is called with an id, “Y”, and an object, YY, then a subsequent call to **ORB::resolve_initial_references (“Y”)** will return object YY.
+If this operation is called with an id, "Y", and an object, YY, then a subsequent call to **ORB::resolve_initial_references ("Y")** will return object YY.
 
 This operation can be used to replace the object reference corresponding to any of the OMG specified Ids. For example:
 
@@ -13345,7 +13343,7 @@ local interface ORBInitializer {
 
 ## Overview
 
-This clause covers three general topics: Quality of Service, Asynchronous Method Invocations (including Time-Independent or “Persistent” Requests), and the specification of interoperable Routing interfaces to support the transport of requests asynchronously from the handling of their replies.
+This clause covers three general topics: Quality of Service, Asynchronous Method Invocations (including Time-Independent or "Persistent" Requests), and the specification of interoperable Routing interfaces to support the transport of requests asynchronously from the handling of their replies.
 
 _Sub clause I - Quality of Service_
 
@@ -13514,11 +13512,11 @@ Describes the level of synchronization for a request with respect to the target.
 
      **LOCATION_FORWARD** reply will already have been sent prior to invoking the target and that a
 
-     **SYSTEM_EXCEPTION** reply may be sent at anytime (depending on the semantics of the exception). Even though it was declared oneway, the operation actually has the behavior of a synchronous operation. This form of synchronization guarantees that the client knows that the target has seen and acted upon a request. As with *CORBA*, only with this highest level of synchronization can the OTS be used. Any operations invoked with lesser synchronization precludes the target from participating in the client’s current transaction.
+     **SYSTEM_EXCEPTION** reply may be sent at anytime (depending on the semantics of the exception). Even though it was declared oneway, the operation actually has the behavior of a synchronous operation. This form of synchronization guarantees that the client knows that the target has seen and acted upon a request. As with *CORBA*, only with this highest level of synchronization can the OTS be used. Any operations invoked with lesser synchronization precludes the target from participating in the client's current transaction.
 
 #### interface SyncScopePolicy
 
-This interface is a local object derived from **CORBA::Policy**. It is applied to oneway operations to indicate the synchronization scope with respect to the target of that operation request. It is ignored when any non-oneway operation is invoked. This policy is also applied when the DII is used with a flag of **INV_NO_RESPONSE** since the implementation of the DII is not required to consult an interface definition to determine if an operation is declared oneway. The default value of this Policy is not defined. Applications must explicitly set an ORB-level **SyncScopePolicy** to ensure portability across ORB implementations. When instances of **SyncScopePolicy** are created, a value of type **Messaging::SyncScope** is passed to **CORBA::ORB::create_policy**. This policy is only applicable as a client-side override. The client’s **SyncScopePolicy** is propagated within a request in the RequestHeader’s **response_flags** as described in GIOP Request Header.
+This interface is a local object derived from **CORBA::Policy**. It is applied to oneway operations to indicate the synchronization scope with respect to the target of that operation request. It is ignored when any non-oneway operation is invoked. This policy is also applied when the DII is used with a flag of **INV_NO_RESPONSE** since the implementation of the DII is not required to consult an interface definition to determine if an operation is declared oneway. The default value of this Policy is not defined. Applications must explicitly set an ORB-level **SyncScopePolicy** to ensure portability across ORB implementations. When instances of **SyncScopePolicy** are created, a value of type **Messaging::SyncScope** is passed to **CORBA::ORB::create_policy**. This policy is only applicable as a client-side override. The client's **SyncScopePolicy** is propagated within a request in the RequestHeader's **response_flags** as described in GIOP Request Header.
 
 ### Request and Reply Priority
 
@@ -13530,11 +13528,11 @@ This structure describes a range of priorities. A **PriorityRange** with minimum
 
 This interface is a local object derived from **CORBA::Policy**. It is used to indicate the valid range of priorities, which may be associated with an operation request. This value is used by Routers when the effective **QueueOrderPolicy** has the value **ORDER_PRIORITY**. Higher Priority values indicate a higher priority. When instances of
 
-**RequestPriorityPolicy** are created, a value of type **Messaging::PriorityRange** is passed to **CORBA::ORB::create_policy**. An instance of **RequestPriorityPolicy** may be specified when creating a POA (and therefore may be represented in Object references). In addition, an Object reference’s **RequestPriorityPolicy** may be overridden by the client. If set on both the client and server, reconciliation is performed by intersecting the serverspecified **RequestPriorityPolicy** range with the range of the client’s effective override. When an instance of **RequestPriorityPolicy** is propagated within a **PolicyValue** in a **TAG_POLICIES** Profile Component or **INVOCATION_POLICIES** Service Context, the **ptype** has value **REQUEST_PRIORITY_POLICY_TYPE** and the **pvalue** is a CDR encapsulation containing a **Messaging::PriorityRange**.
+**RequestPriorityPolicy** are created, a value of type **Messaging::PriorityRange** is passed to **CORBA::ORB::create_policy**. An instance of **RequestPriorityPolicy** may be specified when creating a POA (and therefore may be represented in Object references). In addition, an Object reference's **RequestPriorityPolicy** may be overridden by the client. If set on both the client and server, reconciliation is performed by intersecting the serverspecified **RequestPriorityPolicy** range with the range of the client's effective override. When an instance of **RequestPriorityPolicy** is propagated within a **PolicyValue** in a **TAG_POLICIES** Profile Component or **INVOCATION_POLICIES** Service Context, the **ptype** has value **REQUEST_PRIORITY_POLICY_TYPE** and the **pvalue** is a CDR encapsulation containing a **Messaging::PriorityRange**.
 
 #### interface ReplyPriorityPolicy
 
-This interface is a local object derived from **CORBA::Policy**. It is used to indicate the valid range of priorities, which may be associated with the reply to an operation request. This value is used by Routers when the effective **QueueOrderPolicy** has the value **ORDER_PRIORITY**. Higher Priority values indicate a higher priority. When instances of **ReplyPriorityPolicy** are created, a value of type **Messaging::PriorityRange** is passed to **CORBA::ORB::create_policy**. An instance of **ReplyPriorityPolicy** may be specified when creating a POA (and therefore may be represented in Object references). In addition, an Object reference’s **ReplyPriorityPolicy** may be overridden by the client. If set on both the client and server, reconciliation is performed by intersecting the serverspecified **ReplyPriorityPolicy** range with the range of the client’s effective override. When an instance of
+This interface is a local object derived from **CORBA::Policy**. It is used to indicate the valid range of priorities, which may be associated with the reply to an operation request. This value is used by Routers when the effective **QueueOrderPolicy** has the value **ORDER_PRIORITY**. Higher Priority values indicate a higher priority. When instances of **ReplyPriorityPolicy** are created, a value of type **Messaging::PriorityRange** is passed to **CORBA::ORB::create_policy**. An instance of **ReplyPriorityPolicy** may be specified when creating a POA (and therefore may be represented in Object references). In addition, an Object reference's **ReplyPriorityPolicy** may be overridden by the client. If set on both the client and server, reconciliation is performed by intersecting the serverspecified **ReplyPriorityPolicy** range with the range of the client's effective override. When an instance of
 **ReplyPriorityPolicy** is propagated within a **PolicyValue** in a **TAG_POLICIES** Profile Component or **INVOCATION_POLICIES** Service Context, the **ptype** has value **REPLY_PRIORITY_POLICY_TYPE** and the **pvalue** is a CDR encapsulation containing a **Messaging::PriorityRange**.
 
 ### Request and Reply Timeout
@@ -13599,7 +13597,7 @@ This structure describes a range of routing types. A **RoutingTypeRange** with m
 #### interface RoutingPolicy
 
 This interface is a local object derived from **CORBA::Policy**. It is used to indicate whether or not the ORB must ensure delivery of a request through the use of queueing. If the effective Policy of this type has a **RoutingTypeRange** with min value of **ROUTE_FORWARD** or **ROUTE_STORE_AND_FORWARD**, the interoperable Routing protocol described in
-[Introduction to Message Routing Interoperability](#introduction-to-message-routing-interoperability) is used. This policy does not apply to synchronous invocations. If, for example, the min is **ROUTE_NONE** and the max is **ROUTE_FORWARD**, the Routing protocol will normally be used but a direct connection may be used if available. When instances of **RoutingPolicy** are created, a value of type **RoutingTypeRange** is passed to **CORBA::ORB::create_policy**. An instance of **RoutingPolicy** may be specified when creating a POA (and therefore may be represented in Object references). In addition, a POA’s **RoutingPolicy** is visible to clients through the Object references it creates, and reconciled with the client’s override. If set on both the client and server, reconciliation is performed by intersecting the server-specified **RoutingPolicy** range with the range of the client’s effective override. When an instance of **RoutingPolicy** is propagated within a **PolicyValue** in a **TAG_POLICIES** Profile Component or **INVOCATION_POLICIES** Service Context, the **ptype** has value   **ROUTING_POLICY_TYPE** and the **pvalue** is a CDR encapsulation containing a **Messaging::RoutingTypeRange**.
+[Introduction to Message Routing Interoperability](#introduction-to-message-routing-interoperability) is used. This policy does not apply to synchronous invocations. If, for example, the min is **ROUTE_NONE** and the max is **ROUTE_FORWARD**, the Routing protocol will normally be used but a direct connection may be used if available. When instances of **RoutingPolicy** are created, a value of type **RoutingTypeRange** is passed to **CORBA::ORB::create_policy**. An instance of **RoutingPolicy** may be specified when creating a POA (and therefore may be represented in Object references). In addition, a POA's **RoutingPolicy** is visible to clients through the Object references it creates, and reconciled with the client's override. If set on both the client and server, reconciliation is performed by intersecting the server-specified **RoutingPolicy** range with the range of the client's effective override. When an instance of **RoutingPolicy** is propagated within a **PolicyValue** in a **TAG_POLICIES** Profile Component or **INVOCATION_POLICIES** Service Context, the **ptype** has value   **ROUTING_POLICY_TYPE** and the **pvalue** is a CDR encapsulation containing a **Messaging::RoutingTypeRange**.
 
 #### interface MaxHopsPolicy
 
@@ -13609,7 +13607,7 @@ This interface is a local object derived from **CORBA::Policy**. It is used to i
 
 #### typedef short Ordering
 
-Describes the ordering policy for the consideration of routers that prioritize delivery of requests. Values of type Ordering are used in conjunction with a **QueueOrderPolicy** as described in [Queue Ordering](#queue-ordering). This policy is only used if the effective **RoutingType** is at least **ROUTE_FORWARD** (which implies the use of a **Router**). Support for multiple ordering policies is indicated by “or”-ing together individual values in a combined Ordering.
+Describes the ordering policy for the consideration of routers that prioritize delivery of requests. Values of type Ordering are used in conjunction with a **QueueOrderPolicy** as described in [Queue Ordering](#queue-ordering). This policy is only used if the effective **RoutingType** is at least **ROUTE_FORWARD** (which implies the use of a **Router**). Support for multiple ordering policies is indicated by "or"-ing together individual values in a combined Ordering.
 
 - **ORDER_ANY** - the client doesn't care in what order its requests are processed.
 - **ORDER_TEMPORAL** - the client wants to be sure that its requests are processed in the order in which they were issued. **ORDER_TEMPORAL** is the default.
@@ -13618,7 +13616,7 @@ Describes the ordering policy for the consideration of routers that prioritize d
 
 #### interface QueueOrderPolicy
 
-This interface is a local object derived from **CORBA::Policy**. It is used to indicate the basis upon which a Router orders delivery of requests. When instances of **QueueOrderPolicy** are created, a value of type **Messaging::Ordering** is passed to **CORBA::ORB::create_policy**. This specified **Ordering** value can be the result of “or”-ing together individual orderings. An instance of **QueueOrderPolicy** may be specified when creating a POA (and therefore may be represented in Object references). In addition, an Object reference’s **QueueOrderPolicy** may be overridden by the client. If set on both the client and server, reconciliation is performed by intersecting the server-specified list of supported Ordering values with the list of values in the client’s effective override. When an instance of **QueueOrderPolicy** is propagated within a **PolicyValue** in a **TAG_POLICIES** Profile Component or **INVOCATION_POLICIES** Service Context, the **ptype** has value **QUEUE_ORDER_POLICY_TYPE** and the **pvalue** is a CDR encapsulation containing a **Messaging::Ordering**.
+This interface is a local object derived from **CORBA::Policy**. It is used to indicate the basis upon which a Router orders delivery of requests. When instances of **QueueOrderPolicy** are created, a value of type **Messaging::Ordering** is passed to **CORBA::ORB::create_policy**. This specified **Ordering** value can be the result of "or"-ing together individual orderings. An instance of **QueueOrderPolicy** may be specified when creating a POA (and therefore may be represented in Object references). In addition, an Object reference's **QueueOrderPolicy** may be overridden by the client. If set on both the client and server, reconciliation is performed by intersecting the server-specified list of supported Ordering values with the list of values in the client's effective override. When an instance of **QueueOrderPolicy** is propagated within a **PolicyValue** in a **TAG_POLICIES** Profile Component or **INVOCATION_POLICIES** Service Context, the **ptype** has value **QUEUE_ORDER_POLICY_TYPE** and the **pvalue** is a CDR encapsulation containing a **Messaging::Ordering**.
 
 ## Propagation of Messaging QoS
 
@@ -13660,13 +13658,13 @@ _Sub clause II - Messaging Programming Model_
 
 ## Introduction to the Messaging Programming Model
 
-Asynchronous Method Invocations allow clients to make non-blocking requests on a target. The AMI is treated as a client-side language mapping issue only. In most cases, server-side implementations are not required to change as from the server-side programmer’s point of view all invocations can be treated identically regardless of their synchronicity characteristics. In certain situations, such as with transactional servers, the asynchrony of a client does matter and requires server-side changes if expected to handle transactional asynchronous requests. This specific issue is addressed in [Transaction Service](A_Annexes.md#transaction-service).
+Asynchronous Method Invocations allow clients to make non-blocking requests on a target. The AMI is treated as a client-side language mapping issue only. In most cases, server-side implementations are not required to change as from the server-side programmer's point of view all invocations can be treated identically regardless of their synchronicity characteristics. In certain situations, such as with transactional servers, the asynchrony of a client does matter and requires server-side changes if expected to handle transactional asynchronous requests. This specific issue is addressed in [Transaction Service](A_Annexes.md#transaction-service).
 
 Clients may, at any time, make either asynchronous or synchronous requests on the target. Two models of asynchronous requests are supported: callback and polling. In the *callback* model, the client passes a reference to a reply handler (a client-side CORBA object implementation that handles the reply for a client request), in addition to the normal parameters needed by the request. The reply handler interface defines operations to receive the results of that request (including **inout** and **out** values and possible exceptions). The **ReplyHandler** is a normal CORBA object that is implemented by the programmer as with any object implementation. In the polling model, the client makes the request passing in all the parameters needed for the invocation, and is returned a Poller object that can be queried to obtain the results of the invocation. This Poller is an instance of a valuetype.
 
 AMI may be used in single- and multi-threaded applications. AMI calls may have any legal return type, parameters, and contexts. AMI operations do not raise user exceptions. Rather, user exceptions are passed to the implemented typespecific **ReplyHandler** or returned from the type-specific Poller. If an AMI operation raises a system exception with a completion status of **COMPLETED_NO**, the request has not been made. This clearly distinguishes exceptions raised by the server (which are returned via the **ReplyHandler** or Poller) from local exceptions that caused the AMI to fail.
 
-This sub clause focuses entirely on the static (typed) asynchronous invocations that are based on the interface that is the target of the operation. This sub clause describes the mapping for the generated asynchronous method signatures. It also describes the generated reply handlers that are passed to those async methods when the callback model is used, and the generated poller values that are returned from those async methods when the polling model is used. The AMI mapping contains an IDL to “implied-IDL” mapping, which defines the new operations and interfaces required to perform asynchronous invocations and obtain the replies to these requests. The new interfaces and values defined in this impliedIDL are considered to be real IDL since they can correspond to entries in the Interface Repository and have behavior consistent with all other definitions in IDL. In several cases, this implied-IDL adds new operations to existing interfaces. These new asynchronous stub interfaces are not considered to be real IDL in that they do not correspond to entries in the Interface Repository. The distinction between these types of implied-IDL is made clear in the rest of this sub clause. In general, the implied-IDL is used to avoid explicitly mapping the AMI API to each of the currently supported languages.
+This sub clause focuses entirely on the static (typed) asynchronous invocations that are based on the interface that is the target of the operation. This sub clause describes the mapping for the generated asynchronous method signatures. It also describes the generated reply handlers that are passed to those async methods when the callback model is used, and the generated poller values that are returned from those async methods when the polling model is used. The AMI mapping contains an IDL to "implied-IDL" mapping, which defines the new operations and interfaces required to perform asynchronous invocations and obtain the replies to these requests. The new interfaces and values defined in this impliedIDL are considered to be real IDL since they can correspond to entries in the Interface Repository and have behavior consistent with all other definitions in IDL. In several cases, this implied-IDL adds new operations to existing interfaces. These new asynchronous stub interfaces are not considered to be real IDL in that they do not correspond to entries in the Interface Repository. The distinction between these types of implied-IDL is made clear in the rest of this sub clause. In general, the implied-IDL is used to avoid explicitly mapping the AMI API to each of the currently supported languages.
 
 When a messaging-enabled IDL code generator is run on an interface, the following is performed in addition to the processing specified in *CORBA*:
 
@@ -13716,13 +13714,13 @@ Even though vanilla oneway operations have no associated reply, under certain ci
 
 Note that for other **SyncScopes** (**SYNC_NONE** and **SYNC_TRANSPORT**), invocations of **sendc_** oneway operations should result in an immediate callback, and invocations of **sendp_** oneway operations should result in a poll becoming immediately ready.
 
-Due to the way in which identifier names are generated in the implied IDL, in order to avoid name clashes, any IDL that is meant to be used with Asynchronous Messaging must not contain any identifiers that have the string “AMI_” as a prefix.
+Due to the way in which identifier names are generated in the implied IDL, in order to avoid name clashes, any IDL that is meant to be used with Asynchronous Messaging must not contain any identifiers that have the string "AMI_" as a prefix.
 
-These signatures are described in implied-IDL, which is used to generate language-specific operation signatures. The implementation of these methods must generate a method invocation as described in [Message Routing](#message-routing). Note that these generated operations are not included in the interface’s definition (**CORBA::InterfaceDef**). These operations do not raise user exceptions. Just as with the currently specified **CORBA::Request::send operation**, they can (but are not required to) raise system exceptions. For explanatory purposes, the sub clauses below show the Callback and Polling implied-IDL in separate pieces. Logically, the IDL compiler deals with async as if the IDL included all three pieces: the original IDL and the implied IDL for both async models.
+These signatures are described in implied-IDL, which is used to generate language-specific operation signatures. The implementation of these methods must generate a method invocation as described in [Message Routing](#message-routing). Note that these generated operations are not included in the interface's definition (**CORBA::InterfaceDef**). These operations do not raise user exceptions. Just as with the currently specified **CORBA::Request::send operation**, they can (but are not required to) raise system exceptions. For explanatory purposes, the sub clauses below show the Callback and Polling implied-IDL in separate pieces. Logically, the IDL compiler deals with async as if the IDL included all three pieces: the original IDL and the implied IDL for both async models.
 
 ### Callback Model Signatures (sendc)
 
-When the callback model is used, the client supplies a reply handler when making the asynchronous invocation. The interface’s operations and attributes are mapped to implied-IDL operations with names prefixed by “**sendc_**”. If this implied-IDL operation name conflicts with existing operations on the interface or any of the interface’s base interfaces, “**ami_**” strings are inserted between “**sendc_**” and the original operation name until the implied-IDL operation name is unique.
+When the callback model is used, the client supplies a reply handler when making the asynchronous invocation. The interface's operations and attributes are mapped to implied-IDL operations with names prefixed by "**sendc_**". If this implied-IDL operation name conflicts with existing operations on the interface or any of the interface's base interfaces, "**ami_**" strings are inserted between "**sendc_**" and the original operation name until the implied-IDL operation name is unique.
 
 #### Implied-IDL for Operations
 
@@ -13742,7 +13740,7 @@ The implied-IDL operation signature has a context expression identical to the on
 
 #### Implied-IDL for Attributes
 
-The signature of the implied-IDL for the callback model getter and setter operations corresponding to an interface’s attribute is as follows.
+The signature of the implied-IDL for the callback model getter and setter operations corresponding to an interface's attribute is as follows.
 
 - Setter operations are only generated for attributes that are not defined readonly.
 - Void return type, followed by the operation name, which to distinguish between the getter and setter operations for the attribute is given by either:
@@ -13753,8 +13751,8 @@ The callback implied-IDL operations take the following arguments in order:
 
 - An object reference of a type-specific **ReplyHandler** as described in [Type-Specific ReplyHandler Mapping](#type-specific-replyhandler-mapping), with the parameter name **ami_handler**.
 - The additional arguments for asynchronous implied-IDL operations for **attributes** are as follows:
-- For the attribute’s generated **get** operation, there are no additional arguments.
-- For the attribute’s generated set operation, there is one additional argument, in **<attrType>**
+- For the attribute's generated **get** operation, there are no additional arguments.
+- For the attribute's generated set operation, there is one additional argument, in **<attrType>**
 attr_**<attributeName>**, where **attrType** is the type of the attribute, and attributeName is the name of that
 attribute. The set operation is only generated for attributes that are not defined readonly.
 
@@ -13809,7 +13807,7 @@ interface StockManager {
 
 ### Polling Model Signatures (sendp)
 
-When the polling model is used, the client is returned a queriable poller when making the asynchronous invocation. The interface’s operations and attributes are mapped to implied-IDL operations with names prefixed by **sendp_**. If this implied-IDL operation name conflicts with existing operations on the interface or any of the interface’s base interfaces, **ami_** strings are inserted between **sendp_** and the original operation name until the implied-IDL operation name is unique.
+When the polling model is used, the client is returned a queriable poller when making the asynchronous invocation. The interface's operations and attributes are mapped to implied-IDL operations with names prefixed by **sendp_**. If this implied-IDL operation name conflicts with existing operations on the interface or any of the interface's base interfaces, **ami_** strings are inserted between **sendp_** and the original operation name until the implied-IDL operation name is unique.
 
 #### Implied-IDL for Operations
 
@@ -13819,22 +13817,22 @@ The signature of the implied-IDL for a given IDL operation is:
 
 The async polling version takes the following parameters in order:
 
-- Each of the **in** and **inout** arguments in the order that they appeared in the operation’s declaration in IDL, all with a parameter attribute of **in** and with the type specifier and parameter name of the original argument.
+- Each of the **in** and **inout** arguments in the order that they appeared in the operation's declaration in IDL, all with a parameter attribute of **in** and with the type specifier and parameter name of the original argument.
 - **out** arguments are ignored (i.e., are not part of the async signature).
 
 The implied-IDL operation signature has a context expression identical to the one from the original operation (if any is present).
 
 #### Implied-IDL for Attributes
 
-The signature of the implied-IDL for the polling model getter and setter operations corresponding to an interface’s attribute is as follows:
+The signature of the implied-IDL for the polling model getter and setter operations corresponding to an interface's attribute is as follows:
 
 - Setter operations are only generated for attributes that are not defined readonly.
 - A type-specific Poller return type as described in [*Type-Specific Poller Mapping*](#type-specific-poller-mapping), followed by the operation name, which to distinguish between the getter and setter operations for the attribute is given by either:
 - ```sendp_get_<attributeName>``` for reading the attribute value, where attributeName is the name of the attribute, or
 - ```sendp_set_<attributeName>``` for setting the attribute value, where attributeName is the name of the attribute that is not defined readonly.
 - Asynchronous implied-IDL operations for attributes have argument lists as follows:
-- For the attribute’s generated **get** operation, there are no arguments.
-- For the attribute’s generated **set** operation, there is one argument, in ```<attrType>``` ```attr_<attributeName>```, where **attrType** is the type of the attribute, and **attributeName** is the name of that attribute. The **set** operation is only generated for attributes that are not defined readonly.
+- For the attribute's generated **get** operation, there are no arguments.
+- For the attribute's generated **set** operation, there is one argument, in ```<attrType>``` ```attr_<attributeName>```, where **attrType** is the type of the attribute, and **attributeName** is the name of that attribute. The **set** operation is only generated for attributes that are not defined readonly.
 
 #### Example
 
@@ -13910,9 +13908,9 @@ valuetype ExceptionHolder {
 
 ## Type-Specific ReplyHandler Mapping
 
-For each interface, a type-specific reply handler is generated by the IDL compiler. The client application implements and registers a reply handler with each asynchronous request and receives a callback when the reply is returned for that request. The interface name of the type-specific handler is ```AMI_<ifaceName>Handler```, where **ifaceName** is the original unqualified interface name. If the interface **ifaceName** derives from some other IDL interface **baseName**, then the handler for **ifaceName** is derived from ```AMI_<baseName>```, but if it does not, then it is derived from the generic **Messaging::ReplyHandler**. If the interface name ```AMI_<ifaceName>Handler``` conflicts with an existing identifier, uniqueness is obtained by inserting additional “AMI_” prefixes before the **ifaceName** until the generated identifier is unique.
+For each interface, a type-specific reply handler is generated by the IDL compiler. The client application implements and registers a reply handler with each asynchronous request and receives a callback when the reply is returned for that request. The interface name of the type-specific handler is ```AMI_<ifaceName>Handler```, where **ifaceName** is the original unqualified interface name. If the interface **ifaceName** derives from some other IDL interface **baseName**, then the handler for **ifaceName** is derived from ```AMI_<baseName>```, but if it does not, then it is derived from the generic **Messaging::ReplyHandler**. If the interface name ```AMI_<ifaceName>Handler``` conflicts with an existing identifier, uniqueness is obtained by inserting additional "AMI_" prefixes before the **ifaceName** until the generated identifier is unique.
 
-When invoking an async operation, the client first generates an object reference for its **ReplyHandler** and then associates it with the request by passing the reference as an argument to the operation. The reply will be targeted to that **ReplyHandler**. So that a single **ReplyHandler** servant instance can be supplied to multiple requests, the client can assign unique **ObjectId**s for each request if the application code needs to distinguish between each of these requests at a later time. Most commonly, the application needs to access information from the calling scope while in the scope of the callback. That information can be associated with the **ReplyHandler**’s **ObjectId** by the client application at the time of invocation. Obtaining the **ReplyHandler**’s **ObjectId** within the callback implementation allows that implementation to obtain any information previously associated with the original request. Since the assignment and accessing of these **ObjectId**s is fully supported within the Portable Object Adapter defined in *CORBA*, there is no need to specify the notion of unique request ids in this document.
+When invoking an async operation, the client first generates an object reference for its **ReplyHandler** and then associates it with the request by passing the reference as an argument to the operation. The reply will be targeted to that **ReplyHandler**. So that a single **ReplyHandler** servant instance can be supplied to multiple requests, the client can assign unique **ObjectId**s for each request if the application code needs to distinguish between each of these requests at a later time. Most commonly, the application needs to access information from the calling scope while in the scope of the callback. That information can be associated with the **ReplyHandler**'s **ObjectId** by the client application at the time of invocation. Obtaining the **ReplyHandler**'s **ObjectId** within the callback implementation allows that implementation to obtain any information previously associated with the original request. Since the assignment and accessing of these **ObjectId**s is fully supported within the Portable Object Adapter defined in *CORBA*, there is no need to specify the notion of unique request ids in this document.
 
 The **ReplyHandler** object reference will be serviced by a servant running under a POA with a particular set of POA policies. These policies are not affected by the fact that it is a **ReplyHandler**, so these Policy values have the same considerations as with any server. The POA **LifeSpanPolicy** will probably be affected depending on whether or not TII is used:
 
@@ -13926,19 +13924,19 @@ For each operation declared in the interface, an operation with the following si
 
 - return type void**,** followed by
 - the name of the operation, followed by
-- arguments in order (all “in” parameters).
+- arguments in order (all "in" parameters).
      - If the original operation has a return value, the type returned by the operation declared in IDL with parameter named **ami_return_val**.
      - Each inout/out **type** name and **argument** name as they were declared in IDL.
 
 These operations do not raise any exceptions because they are never invoked by a client and have no client to respond to such an exception. Only a system exception could be raised by such operations, and only with the effect of causing a transaction to roll back. See [Changes to Current OTS Behavior](A_Annexes.md#changes-to-current-ots-behavior) for a discussion of the Unshared Transaction model in which a **ReplyHandler** may be invoked as part of a transaction.
 
-For an attribute with the name “attributeName,” the following operations are generated on the reply handler: return type void**,** followed by ```get_<attributeName>``` for the getter (or ```set_<attributeName>``` for the setter operation if the attribute is not defined to be readonly). For the “get” operation, there is one argument (the setter callback operation takes no arguments): ```in <attrType>``` **ami_return_val** where the attribute of name **ami_return_val** is of type **attrType**.
+For an attribute with the name "attributeName," the following operations are generated on the reply handler: return type void**,** followed by ```get_<attributeName>``` for the getter (or ```set_<attributeName>``` for the setter operation if the attribute is not defined to be readonly). For the "get" operation, there is one argument (the setter callback operation takes no arguments): ```in <attrType>``` **ami_return_val** where the attribute of name **ami_return_val** is of type **attrType**.
 
 There are two cases where the above mapping results in an operation with no parameters. The first is for an operation with no return value and either with no parameters or with only **in** parameters. The second is the mapping of a setter on an attribute. In these cases, it is worth noting that the only meaning that can be associated with the operation is that the AMI operation completed successfully. This is significant information, essentially an acknowledgment of completion.
 
 ### ReplyHandler Operations for Exceptional Replies
 
-If the AMI didn’t succeed at the target, the exception is delivered via the generated **_excep** **ReplyHandler** operation corresponding to the operation originally invoked. This sub clause describes the implied-IDL rules for generating these operations on the **ReplyHandler**.
+If the AMI didn't succeed at the target, the exception is delivered via the generated **_excep** **ReplyHandler** operation corresponding to the operation originally invoked. This sub clause describes the implied-IDL rules for generating these operations on the **ReplyHandler**.
 
 For each operation, **operName**, on the original interface named **ifaceName**, an operation with the following signature is generated on the type-specific **ReplyHandler**:
 
@@ -13961,11 +13959,11 @@ void set_<attrName>_excep(
    in Messaging::ExceptionHolder excep_holder);
 ```
 
-If the name generated by the method described above clashes with a name that already exists in the interface, “_ami” strings are inserted immediately preceding the “_excep” repeatedly, until generated IDL operation name is unique in the interface.
+If the name generated by the method described above clashes with a name that already exists in the interface, "_ami" strings are inserted immediately preceding the "_excep" repeatedly, until generated IDL operation name is unique in the interface.
 
 ### Example
 
-The example IDL causes the generation of the following additional IDL when asynchronous operations are to be used. This IDL is “real” in that the interfaces described here are CORBA objects. However, the generation of stubs for these interfaces is not required, as no client ever invokes these operations remotely in this model. The operations are invoked directly by the messaging-aware ORB when a reply becomes available.
+The example IDL causes the generation of the following additional IDL when asynchronous operations are to be used. This IDL is "real" in that the interfaces described here are CORBA objects. However, the generation of stubs for these interfaces is not required, as no client ever invokes these operations remotely in this model. The operations are invoked directly by the messaging-aware ORB when a reply becomes available.
 
 ```
 // AMI implied-IDL of ReplyHandler
@@ -14033,7 +14031,7 @@ The target of the asynchronous invocation is accessible from any Poller.
 
 ### operation_name
 
-The name of the operation that was invoked asynchronously is accessible from any Poller. The returned string is identical to the operation name from the target interface’s **InterfaceDef**.
+The name of the operation that was invoked asynchronously is accessible from any Poller. The returned string is identical to the operation name from the target interface's **InterfaceDef**.
 
 ### associated_handler
 
@@ -14064,7 +14062,7 @@ For each operation declared in the interface, a polling operation with the follo
 - 0 - the call is a non-blocking poll, which raises the exception CORBA::NO_RESPONSE with the standard minor code 1 if the reply is not immediately available.
 - 232-1 - the maximum value for unsigned long indicates no timeout should be used. The poll will not return until the reply is available.
 
-The remaining arguments, if any, are in order (all “out” parameters):
+The remaining arguments, if any, are in order (all "out" parameters):
 
 1. If the original operation has a return value, the type returned by the operation declared in IDL with parameter named **ami_return_val**.
 2. Each inout/out type name and argument name as they were declared in IDL raises ```<exceptionList>```,   **CORBA::WrongTransaction** where **exceptionList** contains the original operation raises exceptions, each exception from the original raises clause.
@@ -14075,8 +14073,8 @@ The remaining arguments, if any, are in order (all “out” parameters):
 When a polling call is made, the operation returns in one of the following ways:
 
 1. With the out arguments set - the reply has been returned and future queries will raise the standard exception OBJECT_NOT_EXIST with standard minor code 5.
-2. By raising the reply’s exception - the reply has been returned and future queries will raise the standard exception OBJECT_NOT_EXIST with standard minor code 5. The base Poller’s **is_from_poller** has a value of FALSE.
-3. By raising a system exception or **CORBA::WrongTransaction** due to a failure in the polling operation. The base Poller’s **is_from_poller** has a value of TRUE. Two specific exceptions are worth noting:
+2. By raising the reply's exception - the reply has been returned and future queries will raise the standard exception OBJECT_NOT_EXIST with standard minor code 5. The base Poller's **is_from_poller** has a value of FALSE.
+3. By raising a system exception or **CORBA::WrongTransaction** due to a failure in the polling operation. The base Poller's **is_from_poller** has a value of TRUE. Two specific exceptions are worth noting:
     - TIMEOUT - If a non-zero timeout value is specified, this system exception is raised with standard minor code 1 to indicate that the specified timeout has expired and the reply has not yet been returned.
     - NO_RESPONSE - If a timeout with value 0 is specified, this system exception is raised with standard minor code 1 to indicate that the reply is not available.
 
@@ -14084,8 +14082,8 @@ When a polling call is made, the operation returns in one of the following ways:
 
 For each attribute declared in the interface, a polling operation with the following signature is declared. Setter polling operations are only generated for attributes that are not declared readonly: return type void followed by the name of the generated operation, which to distinguish between the getter and setter operations for an attribute is given by (respectively):
 
-- ```get_<attributeName>```, where **attributeName** is the name of the interface’s attribute, or
-- ```set_<attributeName>```, where **attributeName** is the name of the interface’s attribute that was not declared readonly.
+- ```get_<attributeName>```, where **attributeName** is the name of the interface's attribute, or
+- ```set_<attributeName>```, where **attributeName** is the name of the interface's attribute that was not declared readonly.
 
 A first parameter that is in unsigned long **ami_timeout** indicating how many milliseconds this call should wait until the response becomes available. If this timeout expires before a reply is available, the operation raises the system exception CORBA::TIMEOUT with the standard minor code 1. Any delegated invocations used by the implementation of this polling operation are subject to the single timeout parameter, which supersedes any ORB or thread-level timeout quality of service. Two specific values are of interest:
 
@@ -14103,8 +14101,8 @@ Raises (CORBA::WrongTransaction) - If the deferred synchronous model is being us
 When a polling call is made, the operation returns in one of the following ways:
 
 - With the out arguments set - the reply has been returned and future queries will raise the standard exception OBJECT_NOT_EXIST with standard minor code 5.
-- By raising the reply’s exception - the reply has been returned and future queries will raise the standard exception OBJECT_NOT_EXIST with standard minor code 5. The base Poller’s **is_from_poller** has a value of FALSE.
-- By raising a system exception or **CORBA::WrongTransaction** due to a failure in the polling operation. The base Poller’s **is_from_poller** has a value of TRUE. Two specific exceptions are worth noting:
+- By raising the reply's exception - the reply has been returned and future queries will raise the standard exception OBJECT_NOT_EXIST with standard minor code 5. The base Poller's **is_from_poller** has a value of FALSE.
+- By raising a system exception or **CORBA::WrongTransaction** due to a failure in the polling operation. The base Poller's **is_from_poller** has a value of TRUE. Two specific exceptions are worth noting:
 - TIMEOUT - If a non-zero timeout value is specified, this system exception is raised with standard minor code 1 to indicate that the specified timeout has expired and the reply has not yet been returned.
 - NO_RESPONSE - If a timeout with value 0 is specified, this system exception is raised with standard minor code 1 to indicate that the reply is not available.
 
@@ -14126,7 +14124,7 @@ Just as with any CORBA **valuetype** this **PersistentPoller** can be passed as 
 
 ### Example
 
-The example IDL causes the generation of the following additional IDL when asynchronous polling operations are to be used. This IDL is “real” in that the **valuetype**s described here are normal CORBA **valuetype**s.
+The example IDL causes the generation of the following additional IDL when asynchronous polling operations are to be used. This IDL is "real" in that the **valuetype**s described here are normal CORBA **valuetype**s.
 
 ```
 // AMI implied-IDL of type-specific Poller
@@ -14172,7 +14170,7 @@ valuetype AMI_StockManagerPersistentPoller : AMI_StockManagerPoller{
 
 ### Example Programmer Usage (Examples Mapped to C++)
 
-The following is an illustrative example of how the ideas from “II - Introduction” and other sub clauses come together from the programmer’s point of view. It contains no new definitions; Example Programmer Usage is solely meant to demonstrate an application use of Messaging. Since the example is implemented in C++, the expected C++ mapping of II - Introduction implied-IDL is shown in [Example Programmer Usage](#example-programmer-usage).
+The following is an illustrative example of how the ideas from "II - Introduction" and other sub clauses come together from the programmer's point of view. It contains no new definitions; Example Programmer Usage is solely meant to demonstrate an application use of Messaging. Since the example is implemented in C++, the expected C++ mapping of II - Introduction implied-IDL is shown in [Example Programmer Usage](#example-programmer-usage).
 
 ### Client-Side C++ Example for the Asynchronous Method Signatures
 
@@ -14288,7 +14286,7 @@ virtual void get_quote_excep(
 
 The programmer must now derive from the generated handler and implement the pure virtual methods. The following points should be considered when implementing these handler-derived reply handlers:
 
-- System and User exceptions are “raised” through invocations of the generated “_excep” operations. If a regular typespecific operation is invoked, the reply was not an exception.
+- System and User exceptions are "raised" through invocations of the generated "_excep" operations. If a regular typespecific operation is invoked, the reply was not an exception.
 - Any exception raised from a **ReplyHandler** method can only be visible to the messaging-aware ORB that is invoking that **ReplyHandler**. In most cases, this means that exceptions should never be raised. In the case of an Unshared
 Transaction, the **ReplyHandler** method may invoke **CosTransactions::Current::rollback_only** or **CosTransactions::coordinator::rollback_only** and then raise the CORBA::TRANSACTION_ROLLEDBACK system exception to roll back this attempted delivery of the reply.
 
@@ -14618,7 +14616,7 @@ public:
 
 #### C++ Example of Polling Client Program
 
-The following example client program demonstrates the use of the Polling model. The bulk of the program is exactly the same as the program demonstrated in C++ Example of Callback Client Program. Each invocation uses the polling “sendp_” in this program and the returned Pollers are then sequentially called to obtain the results. The following notes apply to this sample program:
+The following example client program demonstrates the use of the Polling model. The bulk of the program is exactly the same as the program demonstrated in C++ Example of Callback Client Program. Each invocation uses the polling "sendp_" in this program and the returned Pollers are then sequentially called to obtain the results. The following notes apply to this sample program:
 
 - All polling calls are fully blocking (no timeouts are used).
 - Since transactions are not used in this example, the polling program does not catch **CORBA::WrongTransaction** exceptions.
@@ -14733,9 +14731,9 @@ int main(int argc, char ** argv)
 
 #### C++ Example of Using PollableSet in a Client Program
 
-The following example client program demonstrates the use of the **PollableSet** and wait for multiple requests to finish. The program would be exactly the same as that of the previous sub clause, as far as the comment “// Now obtain each result.”
+The following example client program demonstrates the use of the **PollableSet** and wait for multiple requests to finish. The program would be exactly the same as that of the previous sub clause, as far as the comment "// Now obtain each result."
 
-In this example, after the **PollableSet::get_ready_pollable** indicates that a particular **Poller** has finished, the code makes the call on the type-specific poller in a non-blocking manner and doesn’t bother checking for completion in the return value. Checking isn’t necessary when only a single client is using the **Poller**, but it is the safe practice if multiple clients are waiting.
+In this example, after the **PollableSet::get_ready_pollable** indicates that a particular **Poller** has finished, the code makes the call on the type-specific poller in a non-blocking manner and doesn't bother checking for completion in the return value. Checking isn't necessary when only a single client is using the **Poller**, but it is the safe practice if multiple clients are waiting.
 
 ```
 // Obtain results in any order. First set up the PollableSet.
@@ -14860,17 +14858,17 @@ _Sub clause III - Message Routing Interoperability_
 
 ## Introduction to Message Routing Interoperability
 
-Asynchronous method invocation and time-independent delivery of requests and responses cannot be handled in a firstclass manner within the synchronous dialog of the GIOP 1.1. The basic requirement for Messaging is that individual request and reply messages (and their components) can be discussed by routing agents. These agents, or *Routers*, explicitly pass messages between them and interact with clients and targets of asynchronous operations. This sub clause describes the interactions between a client and the first Router to handle its request, between successive Routers as the request is passed along the path to the target, and between the target and the Router that actually makes the request on behalf of the original client. This Router closest to the Target then turns the reply into a Request on a **ReplyHandler**, allowing the Reply to be routed using the same mechanism as the original request. The reply is finally delivered to an application’s **ReplyHandler** or through an application’s use of the Polling APIs.
+Asynchronous method invocation and time-independent delivery of requests and responses cannot be handled in a firstclass manner within the synchronous dialog of the GIOP 1.1. The basic requirement for Messaging is that individual request and reply messages (and their components) can be discussed by routing agents. These agents, or *Routers*, explicitly pass messages between them and interact with clients and targets of asynchronous operations. This sub clause describes the interactions between a client and the first Router to handle its request, between successive Routers as the request is passed along the path to the target, and between the target and the Router that actually makes the request on behalf of the original client. This Router closest to the Target then turns the reply into a Request on a **ReplyHandler**, allowing the Reply to be routed using the same mechanism as the original request. The reply is finally delivered to an application's **ReplyHandler** or through an application's use of the Polling APIs.
 
 **NOTE:** This Introduction specifies Routing interoperability for CORBA Messaging products. The information presented in this sub clause is not required for building applications that make Asynchronous operation invocations.
 
-Throughout this Introduction a configuration is assumed in which the Client is separated from the Target by the Internet. Using this “most complex” scenario, all the details of the Routing procedure are exposed. To help understand this design, consider [[Routing Interoperability Overview](Images/figure17-1.svg)].
+Throughout this Introduction a configuration is assumed in which the Client is separated from the Target by the Internet. Using this "most complex" scenario, all the details of the Routing procedure are exposed. To help understand this design, consider [[Routing Interoperability Overview](Images/figure17-1.svg)].
 
 ![Routing Interoperability Overview](Images/figure17-1.svg)
 
 ## Routing Object References
 
-This specification is designed to support scenarios in which a target may be disconnected for a long period of time. It would be inefficient for a client’s router to need to monitor the availability of all targets for which it holds outstanding requests. To make this scenario scalable, it is possible for the target to specify a more highly available temporary destination for its asynchronous requests. This destination is a Router, and the natural place for the target to specify this Router’s location is within a component of the Target’s IOR. For extensibility, this specification defines a **TaggedComponent** that contains a sequence of Router IORs.
+This specification is designed to support scenarios in which a target may be disconnected for a long period of time. It would be inefficient for a client's router to need to monitor the availability of all targets for which it holds outstanding requests. To make this scenario scalable, it is possible for the target to specify a more highly available temporary destination for its asynchronous requests. This destination is a Router, and the natural place for the target to specify this Router's location is within a component of the Target's IOR. For extensibility, this specification defines a **TaggedComponent** that contains a sequence of Router IORs.
 
 ```
 module MessageRouting {
@@ -14885,9 +14883,9 @@ A **TaggedComponent** containing Target routing hints is built by setting the ta
 
 **MessageRouting::TAG_MESSAGE_ROUTERS** and the **component_data** to a CDR encapsulation of a **MessageRouting::RouterList**. This component can appear in **TAG_INTERNET_IOP** and **TAG_MULTIPLE_COMPONENTS** profiles.
 
-Routers are listed in this sequence in order from most highly available to least highly available. It is expected that the least highly available Router will be “closest” to the Target, whereas the most highly available Target Router will be
+Routers are listed in this sequence in order from most highly available to least highly available. It is expected that the least highly available Router will be "closest" to the Target, whereas the most highly available Target Router will be
 
-“closest” to the Internet. For example, the target in the reference example of [Introduction to Message Routing Interoperability](#introduction-to-message-routing-interoperability) would have an IOR containing a **TAG_MESSAGE_ROUTERS** Component containing a sequence of two Router IORs. The first element in this sequence would be the reference of **TargetRouter1** and the second element would be the reference of **TargetRouter**.
+"closest" to the Internet. For example, the target in the reference example of [Introduction to Message Routing Interoperability](#introduction-to-message-routing-interoperability) would have an IOR containing a **TAG_MESSAGE_ROUTERS** Component containing a sequence of two Router IORs. The first element in this sequence would be the reference of **TargetRouter1** and the second element would be the reference of **TargetRouter**.
 
 ## Message Routing
 
@@ -15012,8 +15010,8 @@ The **RequestMessage** has the following members:
 - **iop_version** - the version of the GIOP that was used when the message was marshaled.
 - **service_contexts** - the sequence of service contexts selected for this request. Routers must propagate all Service Contexts with unknown tags.
 - **response_flags** - As explained further in the General Inter-ORB Protocol clause, the meaning of the two least significant bits is defined as:
-- the least significant bit (bit-0) indicates whether or not a response may be returned. If this bit is “1”, then the server-side ORB shall always send a **ReplyMessage**. If the bit-0 is “0”, no **ReplyMessage** will be sent. This replicates the function of the **response_expected** boolean in *CORBA*.
-- Bit-1 is considered if and only if bit-0 is “1.” If bit-1 is “0” the server sends a **ReplyMessage** before invoking the target. If bit-1 is “1,” the **ReplyMessage** is sent after the target has completed the invocation reserved.
+- the least significant bit (bit-0) indicates whether or not a response may be returned. If this bit is "1", then the server-side ORB shall always send a **ReplyMessage**. If the bit-0 is "0", no **ReplyMessage** will be sent. This replicates the function of the **response_expected** boolean in *CORBA*.
+- Bit-1 is considered if and only if bit-0 is "1." If bit-1 is "0" the server sends a **ReplyMessage** before invoking the target. If bit-1 is "1," the **ReplyMessage** is sent after the target has completed the invocation reserved.
 - **object_key** - the opaque object key of the target. This may change if a GIOP object forwarding occurs for this request.
 - **operation** - the operation name of the request being made.
 - **body** - the CDR stream message payload and marshaling byte order for repackaging within a new GIOP request once the routed message can be synchronously invoked on the target.
@@ -15032,7 +15030,7 @@ This structure contains the information required for an intermediate Router to g
 - **visited** - the sequence of Routers through which the message has been sent already. Each router may add its reference to this sequence before forwarding the request to another Router. This sequence can be used by a Router to detect cycles in a network of Routers, but this is not a requirement step in the Routing protocol.
 - **to_visit** - the suggested sequence of Routers to which the message should be sent if the target is not available. This sequence may be modified as the request is sent from Router to Router.
 - **profile_index** - the index of the profile in the target IOR that is being used for this request. This is necessary so the target router can choose the correct object key when composing the final GIOP request.
-- **target** - the full IOR of this message’s target.
+- **target** - the full IOR of this message's target.
 - **reply_destination** - a reference to the **ReplyHandler** for this request along with the disposition of that
 **ReplyHandler**. If the **handler_type** is **UNTYPED**, the destination is an untyped **ReplyHandler** (meaning that it was created when **create_persistent_request** was called and is implemented by the **ClientRouter**). If the **handler_type** is **TYPED**, the reply destination is a type-specific **ReplyHandler** implemented by an application using the callback model. If the reply destination is **nil**, no reply will be sent and the **handler_type** can be ignored.
 
@@ -15071,7 +15069,7 @@ The reply operation is invoked when the reply to a **PersistentRequest** becomes
 
 #### PersistentRequest
 
-Instances of this interface are created by the Client Router for polling model invocations, and is queried to obtain the status of a request, including the reply’s data if available.
+Instances of this interface are created by the Client Router for polling model invocations, and is queried to obtain the status of a request, including the reply's data if available.
 
 #### readonly attribute reply_available
 
@@ -15104,7 +15102,7 @@ When a **PersistentRequest** is created for a message, no reply destination is s
 
 - **profile_index** - the index of the profile in the target IOR that is being used for this request. This is necessary so the target router can choose the correct object key when composing the final GIOP request.
 - **to_visit** - the suggested sequence of Routers to which the message should be sent if the target is not available. This sequence may be modified as the request is sent from Router to Router.
-- **target** - the full IOR of this message’s target.
+- **target** - the full IOR of this message's target.
 - **selected_qos** - the list of QoS that was selected for this message.
 - **message** - the payload (arguments, return value, raised exception) for this message.
 
@@ -15131,26 +15129,26 @@ The client application makes an asynchronous invocation either by specifying a *
 
 Depending on QoS requirements, the client ORB may try to synchronously invoke the operation on the target object, using IIOP or some other synchronous protocol. This attempt will not be made if the client is part of an active transaction and the target has a **TransactionPolicy** of **Requires_unshared**.
 
-If the target is unreachable via a synchronous protocol, the client ORB tries to find an initial router to use. If the target IOR has a **TAG_MESSAGE_ROUTERS** component, its list of routers may be tried, starting from the one closest to the target, which is the last in the list. If none of these are reachable, or there is no **TAG_MESSAGE_ROUTERS** component, then the client ORB’s default router closest to the target may be chosen. The order in which the client ORB attempts to contact an initial router is not mandated by this specification. The client ORB may choose to send the request to any Router (such as its own closest Router in all cases) according to implementation-specific configuration. If the client application used the polling interface and a quality of service requiring the request to be persistent, the client ORB attempts to narrow the initial request router to a **PersistentRequestRouter**, and if this fails, a different router must be selected. If no router can be found meeting the required quality of service, the system exception CORBA::INV_POLICY is raised.
+If the target is unreachable via a synchronous protocol, the client ORB tries to find an initial router to use. If the target IOR has a **TAG_MESSAGE_ROUTERS** component, its list of routers may be tried, starting from the one closest to the target, which is the last in the list. If none of these are reachable, or there is no **TAG_MESSAGE_ROUTERS** component, then the client ORB's default router closest to the target may be chosen. The order in which the client ORB attempts to contact an initial router is not mandated by this specification. The client ORB may choose to send the request to any Router (such as its own closest Router in all cases) according to implementation-specific configuration. If the client application used the polling interface and a quality of service requiring the request to be persistent, the client ORB attempts to narrow the initial request router to a **PersistentRequestRouter**, and if this fails, a different router must be selected. If no router can be found meeting the required quality of service, the system exception CORBA::INV_POLICY is raised.
 
-Once an initial request router is identified, the client ORB delivers the request to it by invoking **send_request** if a **ReplyHandler** was specified, or **create_persistent_request** if the polling API and persistent QoS was used. The client application’s active transaction context, if any, is used for this invocation. Only service context information that is meaningful to the target in a time-independent invocation, such as **CodeSet**s (but not **TransactionContext**), is included in the **RequestMessage** argument to **send_request**. Future ORB service specifications must state whether their service contexts are to be considered end-to-end (and therefore included within the **RequestMessage**) or are only for a
+Once an initial request router is identified, the client ORB delivers the request to it by invoking **send_request** if a **ReplyHandler** was specified, or **create_persistent_request** if the polling API and persistent QoS was used. The client application's active transaction context, if any, is used for this invocation. Only service context information that is meaningful to the target in a time-independent invocation, such as **CodeSet**s (but not **TransactionContext**), is included in the **RequestMessage** argument to **send_request**. Future ORB service specifications must state whether their service contexts are to be considered end-to-end (and therefore included within the **RequestMessage**) or are only for a
 single hop (and therefore used by the ORB when invoking the initial router but not included with the **RequestMessage**).
 
-An empty sequence is passed by the client ORB as the visited parameter. The list of routers from the target IOR’s **TAG_MESSAGE_ROUTERS** component is used as the **to_visit** parameter. This list may have additional routers added to it by the client ORB depending on administration of the network of routers. If the callback model is being used, the type-specific **ReplyHandler** is passed as the **reply_destination**. If the request was originated using **create_persistent_request**, the untyped **ReplyHandler** is passed as the **reply_destination**. For the reply to be able to be delivered asynchronously, these **ReplyHandler** IORs must contain enough routing information (e.g.,**TAG_MESSAGE_ROUTERS** component).
+An empty sequence is passed by the client ORB as the visited parameter. The list of routers from the target IOR's **TAG_MESSAGE_ROUTERS** component is used as the **to_visit** parameter. This list may have additional routers added to it by the client ORB depending on administration of the network of routers. If the callback model is being used, the type-specific **ReplyHandler** is passed as the **reply_destination**. If the request was originated using **create_persistent_request**, the untyped **ReplyHandler** is passed as the **reply_destination**. For the reply to be able to be delivered asynchronously, these **ReplyHandler** IORs must contain enough routing information (e.g.,**TAG_MESSAGE_ROUTERS** component).
 
 #### Initial Request Router
 
-The initial request router’s role depends on whether the **ReplyHandler** or polling API was used by the client.
+The initial request router's role depends on whether the **ReplyHandler** or polling API was used by the client.
 
-If the client ORB passed the request message, along with a **ReplyHandler** reference, to the initial router using the **send_request** operation, the initial request router saves the request message to stable storage within the client application’s transaction context, and then processes the request using the request routing algorithm described below.
+If the client ORB passed the request message, along with a **ReplyHandler** reference, to the initial router using the **send_request** operation, the initial request router saves the request message to stable storage within the client application's transaction context, and then processes the request using the request routing algorithm described below.
 
 If **create_persistent_request** was called, the initial request router must instantiate a **PersistentRequest** object and return its reference to the client ORB, which will return it to the client application. Until the response for the request is delivered to the client, or the request times out, such an initial request router must keep an association between the identity of this **PersistentRequest** object and the state of the request. When routing the request (as described below), this first router passes a **reply_destination**, which is an **UntypedReplyHandler** implemented by the first router itself.
 
-This **UntypedReplyHandler** may be created either before or after the **PersistentRequest** and request state is committed to stable storage. After returning the **PersistentRequest** object and committing the request state to stable storage, all within the transaction context of the client application, the initial router processes the request using the routing algorithm described below. The routing process does not continue until the client’s initial transaction has been committed.
+This **UntypedReplyHandler** may be created either before or after the **PersistentRequest** and request state is committed to stable storage. After returning the **PersistentRequest** object and committing the request state to stable storage, all within the transaction context of the client application, the initial router processes the request using the routing algorithm described below. The routing process does not continue until the client's initial transaction has been committed.
 
 #### Request Routing Algorithm
 
-Any router that has received a request message and committed it to stable storage processes it in the same way. If it can invoke the operation directly on the target object, the router serves as the target router for the invocation, as described below. If not, it tries to deliver the request to another router closer to the target object. If it can’t do either of these, it queues the request and tries again later, either after some period of time has elapsed, or in response to an announcement of availability from another router closer to the target as described in [Router Administration](#router-administration).
+Any router that has received a request message and committed it to stable storage processes it in the same way. If it can invoke the operation directly on the target object, the router serves as the target router for the invocation, as described below. If not, it tries to deliver the request to another router closer to the target object. If it can't do either of these, it queues the request and tries again later, either after some period of time has elapsed, or in response to an announcement of availability from another router closer to the target as described in [Router Administration](#router-administration).
 
 A router typically picks another router closer to the target by selecting from the list of routers passed to it as the **to_visit** parameter to either **send_request** or **create_persistent_request**. Routers later in the list are given preference as being closer to synchronous connection with the target. The next router can also be selected from some set of known Routers based on an implementation-specific configuration. If QoS attributes of the request message require persistence of requests, a transaction is first initiated. Then **send_request** is called on the selected router. The **to_visit** parameter is formed by removing the callee from the **to_visit** list received with the original request. Any routers further from the target than the callee (earlier in the **to_visit** list) are also removed. The **target**, **reply_destination**, **selected_qos**, and **message** parameters are copied from the received request. After invoking **send_request**, the router removes the request message from its stable storage, and commits the transaction if it initiated one.
 
@@ -15158,26 +15156,26 @@ A router must ensure that exactly-once semantics are preserved. If delivering a 
 
 #### Intermediate Request Router
 
-An intermediate router is simply a router that accepts a request message via **send_request** from one router and then, eventually, delivers it to another router, again using **send_request**. The **send_multiple_requests** operation may also be used to allow batching of requests between Routers. The intermediate routers may take a request’s
+An intermediate router is simply a router that accepts a request message via **send_request** from one router and then, eventually, delivers it to another router, again using **send_request**. The **send_multiple_requests** operation may also be used to allow batching of requests between Routers. The intermediate routers may take a request's
 **QueueOrderPolicy** (if present) into account when prioritizing the delivery of requests to destination routers, but is not required to do so.
 
 #### Target Router
 
-The target router for an invocation is a router that accepts a request message, delivers it to the target object, and, if a response is expected, routes the target’s reply back to the client. The target router may have to queue the request message before the invocation and/or may have to queue the response message after the invocation.
+The target router for an invocation is a router that accepts a request message, delivers it to the target object, and, if a response is expected, routes the target's reply back to the client. The target router may have to queue the request message before the invocation and/or may have to queue the response message after the invocation.
 
 The target router may be collocated with the target, or may deliver the request to the target via a synchronous GIOP-based protocol. The target router is responsible for processing any **LOCATION_FORWARD** replies that may be generated in making the invocation on the target, so only NO_EXCEPTION, USER_EXCEPTION, or SYSTEM_EXCEPTION replies are routed back to the client. When making the synchronous GIOP request on the target, the **TargetRouter** must marshal its request with the same byte order with which the original message body was marshaled. This byte order is recorded in the **MessageBody** structure. No Router is expected to remarshal the request body with a new byte order.
 
-If persistence of requests is required, the target router ensures that the request message is removed from stable storage and the reply message is committed to stable storage within the scope of a single transaction. If the target object’s IOR indicates that it supports time-independent transactions (through a **TransactionPolicy** of **Allows_unshared**, **Allows_either**, **Requires_unshared**, or **Requires_either**), then that same transaction context is propagated to the server application. Otherwise no transaction context is propagated to the target when the request is invoked.
+If persistence of requests is required, the target router ensures that the request message is removed from stable storage and the reply message is committed to stable storage within the scope of a single transaction. If the target object's IOR indicates that it supports time-independent transactions (through a **TransactionPolicy** of **Allows_unshared**, **Allows_either**, **Requires_unshared**, or **Requires_either**), then that same transaction context is propagated to the server application. Otherwise no transaction context is propagated to the target when the request is invoked.
 
-When guaranteed delivery is required, there may be one, two, or three distinct transactions involved in the target router’s processing of the invocation. The target router receives the request message within the context of a transaction initiated by a previous router or possibly the client ORB. If the target is accessible at that time, the operation can be invoked on the target and the reply message either stored or sent back toward the reply destination using the transaction context within which the request was received. If the target is not accessible, the request message is committed to stable storage and queued for later delivery to the target under a second transaction. When the target operation is invoked and its reply is received, the target router may deliver the reply to another router, or possibly to the client ORB. The router may deliver the reply in the same transaction as it invoked the operation, or the router may commit the reply to stable storage and later deliver it in yet another transaction. The completion of the transaction in which the **TargetRouter** actually delivers the request to the target is governed by the following cases:
+When guaranteed delivery is required, there may be one, two, or three distinct transactions involved in the target router's processing of the invocation. The target router receives the request message within the context of a transaction initiated by a previous router or possibly the client ORB. If the target is accessible at that time, the operation can be invoked on the target and the reply message either stored or sent back toward the reply destination using the transaction context within which the request was received. If the target is not accessible, the request message is committed to stable storage and queued for later delivery to the target under a second transaction. When the target operation is invoked and its reply is received, the target router may deliver the reply to another router, or possibly to the client ORB. The router may deliver the reply in the same transaction as it invoked the operation, or the router may commit the reply to stable storage and later deliver it in yet another transaction. The completion of the transaction in which the **TargetRouter** actually delivers the request to the target is governed by the following cases:
 
 A NO_EXCEPTION reply is returned and the transaction commits. This committed reply is the one that will be returned to the client. Since the reply committed, the request is no longer waiting in some queue pending delivery.
 
-A **NO_EXCEPTION** reply is returned but the transaction raises TRANSACTION_ROLLEDBACK with standard minor code 4 upon commit. In this case the router must ensure that the request not be considered pending delivery anymore (logically the request must be removed from some queue), and that a suitable reply be generated so that the client knows that the target’s transaction rolled back. The router starts a new transaction in which it removes the request from its “to be delivered” queue and generates a reply with the system exception TRANSACTION_ROLLEDBACK with standard minor code 4. This reply is then committed as the reply for the request.
+A **NO_EXCEPTION** reply is returned but the transaction raises TRANSACTION_ROLLEDBACK with standard minor code 4 upon commit. In this case the router must ensure that the request not be considered pending delivery anymore (logically the request must be removed from some queue), and that a suitable reply be generated so that the client knows that the target's transaction rolled back. The router starts a new transaction in which it removes the request from its "to be delivered" queue and generates a reply with the system exception TRANSACTION_ROLLEDBACK with standard minor code 4. This reply is then committed as the reply for the request.
 
 A user or system exception is returned. The Router should rollback the transaction so no work has been done in the target server. There are two subcases here:
 
-- the target was unreachable. In this case, since the transaction has rolled back, the request is still waiting in the Router’s queue of pending requests. The retry policy is used to determine when next to attempt delivery.
+- the target was unreachable. In this case, since the transaction has rolled back, the request is still waiting in the Router's queue of pending requests. The retry policy is used to determine when next to attempt delivery.
 - the target was reachable but an exception was raised. As in the **TRANSACTION_ROLLEDBACK** case above, the Router starts a new transaction to remove the request from the queue of pending requests, and commits the exception reply that it received from the target as the reply for this operation.
 
 If the request has a **QueueOrderPolicy** associated with it, the target router is responsible for making invocations in the proper order. Depending on the Ordering requested (e.g., **PRIORITY**, **TEMPORAL**), the appropriate request is selected for delivery. Note that end-to-end ordering guarantees cannot be made when client and target are decoupled, so this ordering is really only a guideline. If multiple threads are used in the router for request delivery, it is certainly possible for delivery of requests to be out of order. The specification of **QueueOrderPolicy** does not require a router or server ORB to limit its use of threads in delivering requests.
@@ -15192,14 +15190,14 @@ Regardless of destination, the new reply must be marshaled with the same byte or
 
 If the client originally supplied a type-specific **ReplyHandler**, the reply must be converted into a typed request invocation on the **ReplyHandler**. The Target Router determines this by verifying that the **handler_type** disposition of the **reply_destination** argument has the value **TYPED**. The format of the generated request depends on the **reply_status**:
 
-- **NO_EXCEPTION** - the generated reply operation has the same operation name as the request. Its **RequestBody** is exactly the same as the marshaled **ReplyBody** from the target’s GIOP reply.
+- **NO_EXCEPTION** - the generated reply operation has the same operation name as the request. Its **RequestBody** is exactly the same as the marshaled **ReplyBody** from the target's GIOP reply.
 - **SYSTEM_EXCEPTION** or **USER_EXCEPTION** - the generated reply operation has the same name as the request operation, with the string **_excep** appended. The single argument to this request is the **Messaging::ExceptionHolder** valuetype.
 
 A reply with status **LOCATION_FORWARD** is handled as described below.
 
 #### Replying to an UntypedReplyHandler
 
-If the client originally created a **PersistentRequest** (such as by using the Polling model), the reply must be converted into the generic request operation supported by the **UntypedReplyHandler** interface. The Target Router determines this by verifying that the **handler_type** disposition of the **reply_destination** argument has the value **UNTYPED**. The generated reply operation has the name “reply” and takes as arguments the original operation name, the **reply_status** (**NO_EXCEPTION**, **SYSTEM_EXCEPTION**, or **USER_EXCEPTION**) and a sequence of octet containing the reply data. The length is set to the size of the marshaled **ReplyBody** and the data is the marshaled body itself.
+If the client originally created a **PersistentRequest** (such as by using the Polling model), the reply must be converted into the generic request operation supported by the **UntypedReplyHandler** interface. The Target Router determines this by verifying that the **handler_type** disposition of the **reply_destination** argument has the value **UNTYPED**. The generated reply operation has the name "reply" and takes as arguments the original operation name, the **reply_status** (**NO_EXCEPTION**, **SYSTEM_EXCEPTION**, or **USER_EXCEPTION**) and a sequence of octet containing the reply data. The length is set to the size of the marshaled **ReplyBody** and the data is the marshaled body itself.
 
 #### Handling of Service Contexts
 
@@ -15211,23 +15209,23 @@ When a **TargetRouter** receives a Reply with status **LOCATION_FORWARD**, it mu
 
 #### Routing of Replies
 
-As described above, the GIOP reply is turned into a request message targeted to the original **reply_destination**. Since this reply is now a request, it may be sent to its destination using the message routing protocol described in this sub clause. For example, if the **ReplyHandler**’s reference contains Routing information, the **TargetRouter** may invoke the new request using some Router’s **send_request** operation. In this case, the specified routing protocol should be followed for this new request, with the **response_expected** flags all set to 0 and the **reply_destination** set to nil.
+As described above, the GIOP reply is turned into a request message targeted to the original **reply_destination**. Since this reply is now a request, it may be sent to its destination using the message routing protocol described in this sub clause. For example, if the **ReplyHandler**'s reference contains Routing information, the **TargetRouter** may invoke the new request using some Router's **send_request** operation. In this case, the specified routing protocol should be followed for this new request, with the **response_expected** flags all set to 0 and the **reply_destination** set to nil.
 
 #### UntypedReplyHandler
 
-When an **UntypedReplyHandler**’s reply operation is invoked, several things may happen. The specific correlation of a Router’s **UntypedReplyHandler** with the **PersistentRequests** it supports is not visible to this interoperability layer, but at a high level one of the following occurs:
+When an **UntypedReplyHandler**'s reply operation is invoked, several things may happen. The specific correlation of a Router's **UntypedReplyHandler** with the **PersistentRequests** it supports is not visible to this interoperability layer, but at a high level one of the following occurs:
 
-- A type-specific **ReplyHandler** has been associated with the corresponding **PersistentRequest**. If a callback has been registered for this reply (the **associated_handler** is non-nil), the type-specific callback operation may be invoked directly as described in [Replying to a Type-specific ReplyHandler](#replying-to-a-type-specific-replyhandler). For persistent delivery of replies, the Router starts a transaction in which the reply is delivered. Once the client returns, the Router commits and the reply is deleted. As with any transactional request, the application’s **ReplyHandler** implementation may choose to invoke **CosTransactions::Current::rollback_only** or **CosTransactions::coordinator::rollback_only** and then raise the CORBA::TRANSACTION_ROLLEDBACK system exception if it wishes to rollback the Router’s transaction.
-- A **PersistentRequest::get_reply** is pending for this request. The reply data may be immediately returned to the waiting client. The reply is returned within the client’s transaction context and when that transaction is committed the reply is deleted.
+- A type-specific **ReplyHandler** has been associated with the corresponding **PersistentRequest**. If a callback has been registered for this reply (the **associated_handler** is non-nil), the type-specific callback operation may be invoked directly as described in [Replying to a Type-specific ReplyHandler](#replying-to-a-type-specific-replyhandler). For persistent delivery of replies, the Router starts a transaction in which the reply is delivered. Once the client returns, the Router commits and the reply is deleted. As with any transactional request, the application's **ReplyHandler** implementation may choose to invoke **CosTransactions::Current::rollback_only** or **CosTransactions::coordinator::rollback_only** and then raise the CORBA::TRANSACTION_ROLLEDBACK system exception if it wishes to rollback the Router's transaction.
+- A **PersistentRequest::get_reply** is pending for this request. The reply data may be immediately returned to the waiting client. The reply is returned within the client's transaction context and when that transaction is committed the reply is deleted.
 - The reply data may be saved to stable storage (for guaranteed delivery this is made durable when the sending Router commits the transaction in which the reply has been delivered) or recorded in-process (if the reply is not guaranteed). The **UntypedReplyHandler::reply** then returns. The reply is obtained by a client at a later time.
 
 ## Router Administration
 
-One basic function of a Router is to forward a request to another Router, which is “closer” to the eventual target of a client’s original request. In terms of the relationship between these two routers, the first Router can be thought of as the “source Router,” and the second can be called the “destination Router.” In the case where the network is partitioned or the destination Router has temporarily or permanently become unavailable, the source Router will be unable to forward its message. When this occurs, the Router must determine when and how to retry the request to the destination Router.
+One basic function of a Router is to forward a request to another Router, which is "closer" to the eventual target of a client's original request. In terms of the relationship between these two routers, the first Router can be thought of as the "source Router," and the second can be called the "destination Router." In the case where the network is partitioned or the destination Router has temporarily or permanently become unavailable, the source Router will be unable to forward its message. When this occurs, the Router must determine when and how to retry the request to the destination Router.
 
-To enable scalable networks of routers, a **RouterAdmin** interface has been specified. The interface is defined mainly for the purpose of avoiding the non-scaling scenario where a source Router has no choice but to consume network resources by continuously “pinging” its destination Router.
+To enable scalable networks of routers, a **RouterAdmin** interface has been specified. The interface is defined mainly for the purpose of avoiding the non-scaling scenario where a source Router has no choice but to consume network resources by continuously "pinging" its destination Router.
 
-This problem is analogous to the one faced by the target router when attempting delivery of the request to the message’s target. Therefore, the mechanism specified here generically supports registrations of destination routers as well as actual target object references.
+This problem is analogous to the one faced by the target router when attempting delivery of the request to the message's target. Therefore, the mechanism specified here generically supports registrations of destination routers as well as actual target object references.
 
 ```
 module MessageRouting {
@@ -15299,30 +15297,30 @@ When a request arrives at a Router (source router) that must either be delivered
 
 1. A source router gets a request that should be sent to a destination router. Since the source router has no registration for that destination router, it attempts to send the message.
 2. Upon receipt of the message, the destination router realizes that it has never registered back with the source router and calls back to the source router's **RouterAdmin** (independent of the processing of the message - this is purely an optional administrative request to avoid poor routing behavior in the future). By calling back to the **RouterAdmin**, the destination router registers itself with its desired retry policy and decay policy for future messages. On subsequent messages, the destination router knows that it has already registered and need perform no administrative processing at this step.
-3. At some time, the destination router knows it is being separated from the network. This case is termed “graceful disconnection.”
+3. At some time, the destination router knows it is being separated from the network. This case is termed "graceful disconnection."
 
      - The destination router notifies the source router that the registration should be suspended.
      - Upon subsequent requests, the source router consults its list of registrations. Since the destination router is currently **SUSPENDED**, no send is attempted (depending on the **ResumePolicy** at the time of suspension).
      - At some later time, the destination router becomes reconnected. It resumes its registration and can now receive stored (and later) messages.
 
-4. At some time, the destination router becomes disconnected without any advanced warning (it may not know that it is disconnected). This case is termed “unexpected disconnection.”
+4. At some time, the destination router becomes disconnected without any advanced warning (it may not know that it is disconnected). This case is termed "unexpected disconnection."
 
      - Upon subsequent requests, the source router consults its list of registrations. Since the destination router is currently **ACTIVE**, a send is attempted. When the send fails, the source router follows its **RetryPolicy** and keeps pinging until the **RetryPolicy** indicates the registration should be suspended (immediately if the **RetryPolicy** is **ImmediateSuspend** or never if the **RetryPolicy** is **UnlimitedPing**).
      - At some time, the destination router becomes reconnected. If the source router discovers this due to pinging, the pending requests can now be delivered. If the source router has **SUSPENDED** the registration or is in the midst of the interval between pings when the destination router re-registers itself, the registration can immediately be set to an **ACTIVE** state and pending requests can be sent to the destination router.
 
-The “target router” is the one that synchronously delivers requests to the target. The **RouterAdmin** is also used for the administration of policies that determine when this target router will actually attempt to deliver its request. A target’s use of this interface is very similar to the way it is used for router-to-router administration described above. The analogous scenarios are re-described here for clarity:
+The "target router" is the one that synchronously delivers requests to the target. The **RouterAdmin** is also used for the administration of policies that determine when this target router will actually attempt to deliver its request. A target's use of this interface is very similar to the way it is used for router-to-router administration described above. The analogous scenarios are re-described here for clarity:
 
-1. An object instance is activated with support for TII. Since the target is now ready to receive requests, it is registered with some router’s **RouterAdmin** with the target’s desired retry policy and decay policy. Typically, a reference to
-this router will also be contained in a **MessageRouting::TAG_MESSAGE_ROUTERS** component of the target’s object reference.
+1. An object instance is activated with support for TII. Since the target is now ready to receive requests, it is registered with some router's **RouterAdmin** with the target's desired retry policy and decay policy. Typically, a reference to
+this router will also be contained in a **MessageRouting::TAG_MESSAGE_ROUTERS** component of the target's object reference.
 
-2. A router gets a request that it can deliver directly to the target (therefore this router is considered a “target router”). Since the target router has a registration for that object, it attempts to invoke the request.
-3. At some time, the target knows it is being separated from the network. This case is termed “graceful disconnection.”
+2. A router gets a request that it can deliver directly to the target (therefore this router is considered a "target router"). Since the target router has a registration for that object, it attempts to invoke the request.
+3. At some time, the target knows it is being separated from the network. This case is termed "graceful disconnection."
 
      - The target notifies the target router that the registration should be suspended.
      - Upon subsequent requests, the target router consults its list of registrations. Since the target is currently **SUSPENDED**, no invocation is attempted (depending on the **ResumePolicy** at the time of suspension).
      - At some later time, the target becomes reconnected. It resumes its registration and can now receive stored (and later) requests.
 
-3. At some time, the target becomes disconnected without any advanced warning (it may not know that it is disconnected). This case is termed “unexpected disconnection.”
+3. At some time, the target becomes disconnected without any advanced warning (it may not know that it is disconnected). This case is termed "unexpected disconnection."
 
      - Upon subsequent requests, the target router consults its list of registrations. Since the target is currently **ACTIVE**, an invocation is attempted. When this invocation fails, the target router follows its **RetryPolicy** and keeps pinging until the **RetryPolicy** indicates the registration should be suspended (immediately if the **RetryPolicy** is **ImmediateSuspend** or never if the **RetryPolicy** is **UnlimitedPing**).
      
@@ -15394,7 +15392,7 @@ A registration is added for the specified target with the given policies. If the
 
 #### suspend_destination
 
-The specified registration is suspended. If that target is not in an **ACTIVE** state, an InvalidState exception is raised. The suspended destination will be returned to the **ACTIVE** state if an explicit **resume_destination** or **register_destination** operation is performed for that destination. If the **resume_policy** allows for **TimedResume**, this transition will occur in, at most, the specified amount of time (e.g., if an explicit resumption doesn’t happen first).
+The specified registration is suspended. If that target is not in an **ACTIVE** state, an InvalidState exception is raised. The suspended destination will be returned to the **ACTIVE** state if an explicit **resume_destination** or **register_destination** operation is performed for that destination. If the **resume_policy** allows for **TimedResume**, this transition will occur in, at most, the specified amount of time (e.g., if an explicit resumption doesn't happen first).
 
 #### resume_destination
 
@@ -15805,7 +15803,7 @@ module Compression {
 
 ### CompressionException
 
-This exception is thrown when compress or decompress fails. The reason can be used by the concrete compressor implementation to give some feedback on the technical reason of the failure. This could be used by application mode when they are aware of the concrete compressor and their list of possible reasons. Because there are a lot of different compression algorithms with different possible error reasons we don’t want to attempt to list all possible error reasons. When the underlying compression algorithm has the possibility to retrieve an error string this will be put in the description field.
+This exception is thrown when compress or decompress fails. The reason can be used by the concrete compressor implementation to give some feedback on the technical reason of the failure. This could be used by application mode when they are aware of the concrete compressor and their list of possible reasons. Because there are a lot of different compression algorithms with different possible error reasons we don't want to attempt to list all possible error reasons. When the underlying compression algorithm has the possibility to retrieve an error string this will be put in the description field.
 
 ### compress
 
@@ -15825,11 +15823,11 @@ This attribute represents, for the specific algorithm, the compression level tha
 
 ### compressed_bytes
 
-This attribute represents the total number of compressed bytes written by this compressor during compression (i.e., the “target” argument of Compressor::compress). This information could be useful for statistical purposes.
+This attribute represents the total number of compressed bytes written by this compressor during compression (i.e., the "target" argument of Compressor::compress). This information could be useful for statistical purposes.
 
 ### uncompressed_bytes
 
-This attribute represents the total number of uncompressed bytes read by this compressor during compression (i.e., the “source” argument of Compressor::compress). This information could be useful for statistical purposes.
+This attribute represents the total number of uncompressed bytes read by this compressor during compression (i.e., the "source" argument of Compressor::compress). This information could be useful for statistical purposes.
 
 ### compression_ratio
 
@@ -15858,7 +15856,7 @@ This operation retrieves a Compressor instance with the given compression level.
 
 ## CompressionManager Interface
 
-This is the interface to register and unregister CompressorFactories objects with an ORB. It is obtained by resolving initial references: “CompressionManager.”
+This is the interface to register and unregister CompressorFactories objects with an ORB. It is obtained by resolving initial references: "CompressionManager."
 
 ```
 // IDL
