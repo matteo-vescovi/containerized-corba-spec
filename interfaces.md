@@ -3730,7 +3730,7 @@ For most data types, **len** is the actual number of bytes that the value occupi
 | struct S { };| sizeof (S)|
 | Object| 1|
 | array N of type T1    | Length (T1) * N|
-| sequence V of type T2 | Length (T2) *V /* V is the actual, dynamic, number of elements */   |
+| sequence V of type T2 | Length (T2) * V /* V is the actual, dynamic, number of elements */   |
 
 The **arg_mode** field is of type **Flags** which is an **unsigned long**. This field is used as follows in this structure. It should be noted that **Flags** type is used as parameter type in many operations and the meaning of the constants passed in those cases are specific to those operations. Those values should not be confused with the specific use of this type in the context of the **NamedValue** structure. These values are reserved, as are the high order 16 bits of the **unsigned long**.:
 
